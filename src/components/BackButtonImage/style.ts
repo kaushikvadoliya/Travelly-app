@@ -1,12 +1,16 @@
-import { StyleSheet } from "react-native";
+import { StyleSheet } from 'react-native';
 
 const styles = StyleSheet.create({
-    back:{
-        height:23,
-        width:23,
-        left:10,
-        top:10
-    }
-})
+  backButton: {
+    alignSelf: 'flex-start',
+    marginLeft: 5,
+  },
+  back: {
+    height: 23,
+    width: 23,
+    left: 10,
+    top: 10,
+  },
+});
 
-export default styles
+export default styles;

@@ -1,19 +1,10 @@
 import { StyleSheet } from 'react-native';
 
 const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    alignItems: 'center',
-    backgroundColor: '#f5f5f5',
-  },
   text: {
     fontSize: 28,
     fontWeight: '700',
     marginTop: 50,
-  },
-  backButton: {
-    alignSelf: 'flex-start',
-    marginLeft: 10,
   },
   buttonContainer: {
     flexDirection: 'row',
@@ -25,8 +16,8 @@ const styles = StyleSheet.create({
     marginBottom: 100,
   },
   orline: {
-    // // width:'100%',
-    // marginTop:'80%'
+    width: '100%',
+    marginTop: '80%',
   },
   secondContainer: {
     flex: 1,

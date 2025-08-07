@@ -1,20 +1,18 @@
 import React from 'react';
-import { SafeAreaView } from 'react-native-safe-area-context';
 import NotificationsList from '../../components/NotificationsList';
-import { Text } from 'react-native-gesture-handler';
 import styles from './style';
 import { View } from 'react-native';
+import Layout from '../../components/Layout';
+import Header from '../../components/Header';
 
 const NotificationsScreen = () => {
   return (
-    <SafeAreaView edges={['top']} style={styles.container}>
-      <View style={styles.textContainer}>
-        <Text style={styles.text}>Notifications</Text>
-      </View>
+    <Layout stickyHeaderIndices={[0]}>
+      <Header text="Notifications" withoutBack />
       <View style={styles.sectionList}>
         <NotificationsList />
       </View>
-    </SafeAreaView>
+    </Layout>
   );
 };
 

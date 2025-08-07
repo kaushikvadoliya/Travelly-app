@@ -1,20 +1,20 @@
-
-import React from 'react'
-import { createNativeStackNavigator } from '@react-navigation/native-stack'
+import React from 'react';
+import { createNativeStackNavigator } from '@react-navigation/native-stack';
 import SplashScreen from '../screens/SplashScreen';
 import AuthStack from './AuthStack';
 import AppStack from './AppStack';
+import { Route } from './Route';
 
 const Stack = createNativeStackNavigator();
 
 const MainStask = () => {
   return (
-    <Stack.Navigator screenOptions={{headerShown:false}}>
-        <Stack.Screen name='Splash' component={SplashScreen}/>
-        <Stack.Screen name='AuthStack' component={AuthStack}/>
-        <Stack.Screen name='AppStack' component={AppStack}/>
+    <Stack.Navigator screenOptions={{ headerShown: false }}>
+      <Stack.Screen name={Route.Splash} component={SplashScreen} />
+      <Stack.Screen name={Route.AuthStack} component={AuthStack} />
+      <Stack.Screen name={Route.AppStack} component={AppStack} />
     </Stack.Navigator>
-  )
-}
+  );
+};
 
-export default MainStask
+export default MainStask;

@@ -8,11 +8,11 @@ const styles = StyleSheet.create({
   text: {
     fontWeight: '700',
     fontSize: 20,
+    marginVertical:10
   },
   textContainer: {
     alignItems: 'center',
     backgroundColor: '#f5f5f5',
-    marginVertical: 10,
   },
   sectionList: {
     backgroundColor: '#f5f5f5',

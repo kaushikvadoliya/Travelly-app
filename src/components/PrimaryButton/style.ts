@@ -1,11 +1,12 @@
 import { StyleSheet } from "react-native";
+import { color } from "../../utils/color";
 
 const styles  = StyleSheet.create({
     container:{
         alignItems:'center',
     },
     button:{
-        backgroundColor:'#fea36b',
+        backgroundColor:color.primary,
         width:'92%',
         // height:'7%',
         padding:20,

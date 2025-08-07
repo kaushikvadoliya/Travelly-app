@@ -1,16 +1,34 @@
-import { ScrollView} from 'react-native'
-import React from 'react'
-import { SafeAreaView } from 'react-native-safe-area-context'
-import Bookingcard from '../../components/BookingCard'
+import React from 'react';
+import Layout from '../../components/Layout';
+import { Images } from '../../utils/Images';
+import BookingButton from '../../components/BookingButton';
+import { View } from 'react-native';
+import styles from './style';
+import { useNavigation } from '@react-navigation/native';
+import { Route } from '../../navigation/Route';
+import Header from '../../components/Header';
 
 const BookingScreen = () => {
+  const navigation = useNavigation<any>();
   return (
-    <ScrollView>
-        <SafeAreaView>
-          <Bookingcard/>
-        </SafeAreaView>
-    </ScrollView>
-  )
-}
+    // eslint-disable-next-line react-native/no-inline-styles
+    <Layout style={{ paddingHorizontal: 16 }}>
+      <Header text="Booking" />
+      <View style={styles.container}>
+        <BookingButton
+          image={Images.trips}
+          text="Trips"
+          onPress={() => navigation.navigate(Route.TripBooking)}
+        />
+        <BookingButton
+          image={Images.hotels}
+          text="Hotels"
+          onPress={() => navigation.navigate(Route.ApartmentBooking)}
+        />
+        <BookingButton image={Images.transport} text="Transportaions" />
+      </View>
+    </Layout>
+  );
+};
 
-export default BookingScreen
+export default BookingScreen;

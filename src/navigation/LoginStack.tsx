@@ -1,30 +1,38 @@
-import { createNativeStackNavigator } from "@react-navigation/native-stack"
-import LoginScreen from "../screens/LoginScreen";
-import ForgotPhoneScreen1 from "../screens/ForgotPhoneScreen1";
-import ForgotPhoneScreen2 from "../screens/ForgotPhoneScreen2";
-import ForgotPhoneScreen3 from "../screens/ForgotPhoneScreen3";
-import LoginPhoneScreen from "../screens/LoginPhoneScreen";
-import LoginEmailScreen from "../screens/LoginEmailScreen";
-import ForgotEmailScreen1 from "../screens/ForgotEmailScreen1";
-import ForgotEmailScreen2 from "../screens/ForgotEmailScreen2";
-import ForgotEmailScreen3 from "../screens/ForgotEmailScreen3";
+import { createNativeStackNavigator } from '@react-navigation/native-stack';
+import LoginScreen from '../screens/LoginScreen';
+import RestorePasswordPhoneScreen from '../screens/RestorePasswordPhoneScreen';
+import SmscodeScreen from '../screens/SmscodeScreen';
+import LoginPhoneScreen from '../screens/LoginPhoneScreen';
+import LoginEmailScreen from '../screens/LoginEmailScreen';
+import RestorePasswordEmailScreen from '../screens/RestorePasswordEmailScreen';
+import ConfigurationScreen from '../screens/ConfigurationLinkScreen';
+import NewPasswordScreen from '../screens/NewPasswordScreen';
+import { Route } from './Route';
 
 const Stack = createNativeStackNavigator();
 
 const LoginStack = () => {
   return (
-    <Stack.Navigator screenOptions={{headerShown:false}}>
-      <Stack.Screen name="LoginPage" component={LoginScreen}/>
-      <Stack.Screen name="LoginPhone" component={LoginPhoneScreen}/>
-      <Stack.Screen name="ForgotPhonePage1" component={ForgotPhoneScreen1}/>
-      <Stack.Screen name="ForgotPhonePage2" component={ForgotPhoneScreen2}/>
-      <Stack.Screen name="ForgotPhonePage3" component={ForgotPhoneScreen3}/>
-      <Stack.Screen name="LoginEmail" component={LoginEmailScreen}/>
-      <Stack.Screen name="ForgotEmailPage1" component={ForgotEmailScreen1}/>
-      <Stack.Screen name="ForgotEmailPage2" component={ForgotEmailScreen2}/>
-      <Stack.Screen name="ForgotEmailPage3" component={ForgotEmailScreen3}/>
+    <Stack.Navigator screenOptions={{ headerShown: false }}>
+      <Stack.Screen name={Route.LoginPage} component={LoginScreen} />
+      <Stack.Screen name={Route.LoginPhone} component={LoginPhoneScreen} />
+      <Stack.Screen
+        name={Route.RestorePasswordPhone}
+        component={RestorePasswordPhoneScreen}
+      />
+      <Stack.Screen name={Route.Smscode} component={SmscodeScreen} />
+      <Stack.Screen name={Route.NewPassword} component={NewPasswordScreen} />
+      <Stack.Screen name={Route.LoginEmail} component={LoginEmailScreen} />
+      <Stack.Screen
+        name={Route.RestorePasswordEmail}
+        component={RestorePasswordEmailScreen}
+      />
+      <Stack.Screen
+        name={Route.ConfigurationLink}
+        component={ConfigurationScreen}
+      />
     </Stack.Navigator>
-  )
-}
+  );
+};
 
-export default LoginStack
+export default LoginStack;

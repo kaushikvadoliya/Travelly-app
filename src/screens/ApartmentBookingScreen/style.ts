@@ -1,0 +1,18 @@
+import { StyleSheet } from 'react-native';
+
+const styles = StyleSheet.create({
+  container: {
+    paddingHorizontal: 16,
+    marginTop: 30,
+    gap: 20,
+  },
+  iconContainer: {
+    marginVertical: 20,
+  },
+  buttonContainer: {
+    alignItems: 'center',
+    marginTop: 25,
+  },
+});
+
+export default styles;
