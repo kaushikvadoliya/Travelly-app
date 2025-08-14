@@ -1,5 +1,5 @@
 /* eslint-disable react-native/no-inline-styles */
-import { FlatList, ScrollView, Text } from 'react-native';
+import { FlatList, Text } from 'react-native';
 import React from 'react';
 import { View } from 'react-native';
 import styles from './style';
@@ -41,10 +41,7 @@ const HomeScreen = () => {
         </View>
       </>
 
-      <ScrollView
-        contentContainerStyle={styles.flatlistContainer}
-        showsVerticalScrollIndicator={false}
-      >
+      <View style={styles.flatlistContainer}>
         <Text style={styles.flatlistText}>All</Text>
         <FlatList
           data={data1}
@@ -69,7 +66,7 @@ const HomeScreen = () => {
           showsHorizontalScrollIndicator={false}
           horizontal
         />
-      </ScrollView>
+      </View>
     </Layout>
   );
 };

@@ -4,28 +4,18 @@ import styles from './style';
 import { Image, Text, View } from 'react-native';
 import { Images } from '../../utils/Images';
 import Header from '../../components/Header';
-import { RouteProp, useRoute } from '@react-navigation/native';
+import { RouteProp, useNavigation, useRoute } from '@react-navigation/native';
 import { BookinStackParams } from '../../navigation/types';
 import Barcode from '../../components/Barcode';
 import PrimaryButton from '../../components/PrimaryButton';
-import { useToast } from 'react-native-toast-notifications';
+import NameValue from '../../components/NameValue';
+import DashedLine from '../../components/DashedLine';
+import { Route } from '../../navigation/Route';
 
 const TripsBookingScreen = () => {
   const route = useRoute<RouteProp<BookinStackParams, 'TripsBooking'>>();
-  const { Data } = route.params;
-  const toast = useToast();
-
-  const Download = () => {
-    toast.show('Booking is Download', {
-      type: 'success',
-      placement: 'bottom',
-      duration: 2000,
-      animationType: 'slide-in',
-      style: {
-        marginBottom: 130,
-      },
-    });
-  };
+  const { item } = route.params;
+  const navigation = useNavigation<any>();
 
   return (
     <>
@@ -33,23 +23,28 @@ const TripsBookingScreen = () => {
         <Header back text="Booking" />
         <View style={styles.mainContainer}>
           <View style={styles.container}>
-            <Image style={styles.image} source={Images.paris} />
-            <Text style={styles.text}>{Data.title}</Text>
+            <Image
+              style={styles.image}
+              resizeMode="contain"
+              source={Images.paris}
+            />
+            <Text style={styles.text}>{item.title}</Text>
           </View>
-          <View style={styles.dashed} />
+          <DashedLine />
           <View style={styles.barcodeContainer}>
             <View style={styles.detailsContainer}>
-              <Text style={styles.heading}>Date</Text>
-              <Text style={styles.date}>{Data.date}</Text>
-              <Text style={styles.heading}>Place</Text>
-              <Text style={styles.date}>{Data.location}</Text>
+              <NameValue name="Date" value={item.date as string} />
+              <NameValue name="Place" value={item.location} />
             </View>
             <Barcode />
           </View>
         </View>
       </Layout>
       <View style={styles.buttonContainer}>
-        <PrimaryButton title="Download booking" onPress={() => Download()} />
+        <PrimaryButton
+          title="Download booking"
+          onPress={() => navigation.navigate(Route.Confirmation)}
+        />
       </View>
     </>
   );

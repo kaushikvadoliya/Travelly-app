@@ -1,5 +1,6 @@
 import React from 'react';
 import { OtpInput } from 'react-native-otp-entry';
+import { color } from '../../utils/color';
 
 const Otp = () => {
   return (
@@ -7,17 +8,17 @@ const Otp = () => {
       numberOfDigits={4}
       placeholder="*"
       type="numeric"
-      focusColor={'white'}
+      focusColor={color.white}
       theme={{
         pinCodeTextStyle: {
           fontSize: 30,
         },
         pinCodeContainerStyle: {
-          backgroundColor: 'white',
+          backgroundColor: color.white,
           width: '44%',
         },
         focusStickStyle: {
-          borderBottomColor: 'black',
+          borderBottomColor: color.black,
           borderBottomWidth: 30,
         },
         containerStyle: {

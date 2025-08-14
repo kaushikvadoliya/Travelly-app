@@ -29,6 +29,11 @@ const styles = StyleSheet.create({
     width: width * 0.9,
     marginTop: Platform.OS === 'ios' ? 10 : 5,
   },
+  icon: {
+    position: 'absolute',
+    right: '1%',
+    top: Platform.OS === 'ios' ? '10%' : '15%',
+  },
 });
 
 export default styles;

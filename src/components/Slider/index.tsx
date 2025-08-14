@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { View, Text } from 'react-native';
+import { View, Text, Platform } from 'react-native';
 import MultiSlider from '@ptomasroos/react-native-multi-slider';
 import { color } from '../../utils/color';
 import styles from './style';
@@ -9,10 +9,10 @@ type SliderProps = {
 };
 
 const Slider = ({ text }: SliderProps) => {
-  const [range, setRange] = useState([300, 1000]);
+  const [range, setRange] = useState([250, 1700]);
 
   return (
-    <View style={styles.container}>
+    <View>
       <Text style={styles.label}>{text}</Text>
 
       <MultiSlider
@@ -22,9 +22,9 @@ const Slider = ({ text }: SliderProps) => {
         step={10}
         onValuesChange={setRange}
         selectedStyle={{ backgroundColor: color.secondary }}
-        unselectedStyle={{ backgroundColor: '#B2DFDB' }}
+        unselectedStyle={{ backgroundColor: color.lightGreen }}
         markerStyle={styles.marker}
-        sliderLength={370}
+        sliderLength={Platform.OS === 'ios' ? 370 : 410}
       />
     </View>
   );

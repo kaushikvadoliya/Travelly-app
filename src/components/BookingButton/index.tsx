@@ -3,6 +3,7 @@ import React from 'react';
 import styles from './style';
 import { View } from 'react-native';
 import { ImageSourcePropType } from 'react-native';
+import DashedLine from '../DashedLine';
 type ImageType = {
   image: ImageSourcePropType;
   text: string;
@@ -13,9 +14,7 @@ const BookingButton = ({ image, text, onPress }: ImageType) => {
   return (
     <TouchableOpacity onPress={onPress}>
       <Image style={styles.image} source={image} />
-      <View style={styles.borderContainer}>
-        <View style={styles.dashed} />
-      </View>
+      <DashedLine />
       <View style={styles.container}>
         <Text style={styles.text}>{text}</Text>
       </View>

@@ -8,15 +8,19 @@ const styles = StyleSheet.create({
   },
   people: {
     padding: 16,
-    marginTop: 20,
+    marginTop: 25,
   },
   secondContainer: {
     paddingHorizontal: 16,
-    marginTop: 30,
+    marginTop: 25,
   },
   buttonContainer: {
     marginTop: 25,
     alignItems: 'center',
+  },
+  smallFieldContainer: {
+    flexDirection: 'row',
+    gap: 15,
   },
 });
 

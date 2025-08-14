@@ -4,6 +4,7 @@ const styles = StyleSheet.create({
   container: {
     gap: 20,
     marginTop: 25,
+    marginBottom: 20,
   },
 });
 

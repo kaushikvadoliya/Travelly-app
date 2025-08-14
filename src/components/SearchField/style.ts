@@ -5,7 +5,7 @@ import { color } from '../../utils/color';
 const styles = StyleSheet.create({
   container: {
     flexDirection: 'row',
-    backgroundColor: 'white',
+    backgroundColor: color.white,
     padding: 2,
     borderRadius: 16,
     width: '92%',
@@ -17,7 +17,7 @@ const styles = StyleSheet.create({
     marginLeft: 5,
   },
   input: {
-    backgroundColor: 'white',
+    backgroundColor: color.white,
     width: '90%',
     paddingLeft: 10,
     fontSize: 17,

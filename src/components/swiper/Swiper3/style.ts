@@ -1,18 +1,21 @@
-import { StyleSheet } from "react-native";
+import { Platform, StyleSheet } from 'react-native';
 
 const styles = StyleSheet.create({
-    conatiner:{
-    flex: 1,
-    paddingTop: '25%', 
-    alignItems:'center',
-    backgroundColor:'#f5f5f5'
-    },
-    image:{
-        height:400,
-        width:350,
-        borderRadius:20,
-        marginBottom:'50%'
-    }
-})
+  conatiner: {
+    paddingTop: '25%',
+    alignItems: 'center',
+    paddingHorizontal: 16,
+  },
+  image: {
+    height: Platform.OS === 'ios' ? 400 : 500,
+    width: '100%',
+    borderRadius: 20,
+    marginBottom: '50%',
+  },
+  buttonContainer: {
+    marginTop: 25,
+    alignItems: 'center',
+  },
+});
 
-export default styles
+export default styles;

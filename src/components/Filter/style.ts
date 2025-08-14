@@ -6,8 +6,7 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-between',
-    paddingHorizontal:16,
-    backgroundColor:color.backgroudcolor
+    backgroundColor: color.backgroudcolor,
   },
   icon: {
     padding: 10,
@@ -17,7 +16,7 @@ const styles = StyleSheet.create({
     borderRadius: 13,
   },
   text: {
-    color: 'black',
+    color: color.black,
     fontWeight: '400',
     fontSize: 15,
   },

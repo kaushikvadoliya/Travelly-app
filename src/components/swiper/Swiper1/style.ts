@@ -1,16 +1,20 @@
-import { StyleSheet } from 'react-native';
+import { Platform, StyleSheet } from 'react-native';
 
 const styles = StyleSheet.create({
   conatiner: {
     paddingTop: '25%',
     alignItems: 'center',
-    backgroundColor: '#f5f5f5',
+    paddingHorizontal: 16,
   },
   image: {
-    height: 400,
-    width: 350,
+    height: Platform.OS === 'ios' ? 400 : 500,
+    width: '100%',
     borderRadius: 20,
     marginBottom: '50%',
+  },
+  buttonContainer: {
+    marginTop: 25,
+    alignItems: 'center',
   },
 });
 

@@ -25,7 +25,16 @@ const BookingScreen = () => {
           text="Hotels"
           onPress={() => navigation.navigate(Route.ApartmentBooking)}
         />
-        <BookingButton image={Images.transport} text="Transportaions" />
+        <BookingButton
+          image={Images.transport}
+          text="Transportaions"
+          onPress={() => navigation.navigate(Route.TransportBooking)}
+        />
+        <BookingButton
+          image={Images.event}
+          text="Event Booking"
+          onPress={() => navigation.navigate(Route.EventBooking)}
+        />
       </View>
     </Layout>
   );

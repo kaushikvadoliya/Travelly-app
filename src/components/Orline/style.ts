@@ -1,22 +1,23 @@
-import { StyleSheet } from "react-native";
+import { StyleSheet } from 'react-native';
+import { color } from '../../utils/color';
 
 const styles = StyleSheet.create({
-    container:{
-        flexDirection:'row',
-        // position:'absolute',
-        alignItems:'center',
-        gap:5,
-        justifyContent:'center',
-    },
-    line:{
-        width:'48%',
-        height:'2%',
-        backgroundColor:'black'
-    },
-    text:{
-        fontSize:15,
-        color:'black'
-    }
-})
+  container: {
+    flexDirection: 'row',
+    // position:'absolute',
+    alignItems: 'center',
+    gap: 5,
+    justifyContent: 'center',
+  },
+  line: {
+    width: '48%',
+    height: '2%',
+    backgroundColor: color.black,
+  },
+  text: {
+    fontSize: 15,
+    color: color.black,
+  },
+});
 
-export default styles
+export default styles;

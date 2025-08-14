@@ -1,9 +1,6 @@
 import { StyleSheet } from 'react-native';
 
 const styles = StyleSheet.create({
-  container: {
-    paddingHorizontal: 16,
-  },
   label: {
     fontSize: 16,
     marginBottom: 10,

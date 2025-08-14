@@ -1,11 +1,11 @@
 import { StyleSheet } from 'react-native';
+import { color } from '../../utils/color';
 
 const styles = StyleSheet.create({
   activeColor: {
-    backgroundColor: '#069083',
+    backgroundColor: color.secondary,
   },
   button: {
-    backgroundColor: '#f5f5f5',
     borderRadius: 10,
   },
   container: {
@@ -15,7 +15,7 @@ const styles = StyleSheet.create({
     height: 40,
   },
   activeText: {
-    color: 'white',
+    color: color.white,
     paddingHorizontal: 7,
     paddingVertical: 3,
     margin: 5,

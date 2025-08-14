@@ -4,9 +4,9 @@ import PrimaryButton from '../PrimaryButton';
 import styles from './style';
 
 type PriceType = {
-  price: number;
+  price?: string;
   text?: string;
-  onPress: () => void;
+  onPress?: () => void;
 };
 
 const BookingPrice = ({ price, text, onPress }: PriceType) => {
@@ -14,7 +14,7 @@ const BookingPrice = ({ price, text, onPress }: PriceType) => {
     <View style={styles.container}>
       <View style={styles.priceContainer}>
         <Text style={styles.price}>${price}</Text>
-        <Text style={styles.text}>/{text}</Text>
+        {text && <Text style={styles.text}>/{text}</Text>}
       </View>
       <View style={styles.button}>
         <PrimaryButton title="Booking" onPress={onPress} />

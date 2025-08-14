@@ -36,7 +36,6 @@ const SignupUserDetailsScreen = () => {
         </View>
 
         <View style={styles.buttonContainer}>
-          isPhone &&{' '}
           <PrimaryButton
             title="Sign Up"
             onPress={() => navigation.navigate(Route.AppStack)}

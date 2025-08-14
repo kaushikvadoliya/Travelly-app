@@ -1,13 +1,108 @@
-import { Text } from 'react-native'
-import React from 'react'
-import { SafeAreaView } from 'react-native-safe-area-context'
-
+import React from 'react';
+import Layout from '../../components/Layout';
+import Header from '../../components/Header';
+import { Image, Text, TouchableOpacity, View } from 'react-native';
+import { Images } from '../../utils/Images';
+import styles from './style';
+import { FontAwesomeIcon } from '@fortawesome/react-native-fontawesome';
+import {
+  faCreditCard,
+  faHeart,
+  faUser,
+} from '@fortawesome/free-regular-svg-icons';
+import { IconProp } from '@fortawesome/fontawesome-svg-core';
+import {
+  faGear,
+  faHistory,
+  faRightFromBracket,
+} from '@fortawesome/free-solid-svg-icons';
+import { color } from '../../utils/color';
+import PrimaryButton from '../../components/PrimaryButton';
+import { useNavigation } from '@react-navigation/native';
+import { Route } from '../../navigation/Route';
 const AccountScreen = () => {
+  const navigation = useNavigation<any>();
   return (
-    <SafeAreaView>
-      <Text>index</Text>
-    </SafeAreaView>
-  )
-}
+    <>
+      <Layout>
+        <Header text="Account" withoutBack />
+        <View style={styles.mainContainer}>
+          <View style={styles.container}>
+            <Image style={styles.image} source={Images.user} />
+            <Text style={styles.name}>Victoria Yoker</Text>
+          </View>
+          <View style={styles.optionsContainer}>
+            <TouchableOpacity
+              style={styles.rowContainer}
+              onPress={() => navigation.navigate(Route.PersonalInformation)}
+            >
+              <FontAwesomeIcon
+                icon={faUser as IconProp}
+                size={22}
+                color={color.primary}
+              />
+              <Text style={styles.text}>Personal Information</Text>
+            </TouchableOpacity>
 
-export default AccountScreen
+            <TouchableOpacity
+              style={styles.rowContainer}
+              onPress={() => navigation.navigate(Route.PaymentandCards)}
+            >
+              <FontAwesomeIcon
+                icon={faCreditCard as IconProp}
+                size={22}
+                color={color.primary}
+              />
+              <Text style={styles.text}>Payment and Cards</Text>
+            </TouchableOpacity>
+
+            <TouchableOpacity
+              style={styles.rowContainer}
+              onPress={() => navigation.navigate(Route.Saved)}
+            >
+              <FontAwesomeIcon
+                icon={faHeart as IconProp}
+                size={22}
+                color={color.primary}
+              />
+              <Text style={styles.text}>Saved</Text>
+            </TouchableOpacity>
+
+            <TouchableOpacity
+              style={styles.rowContainer}
+              onPress={() => navigation.navigate(Route.BookingHistory)}
+            >
+              <FontAwesomeIcon
+                icon={faHistory as IconProp}
+                size={22}
+                color={color.primary}
+              />
+              <Text style={styles.text}>bookking History</Text>
+            </TouchableOpacity>
+
+            <TouchableOpacity
+              style={styles.rowContainer}
+              onPress={() => navigation.navigate(Route.SettingPage)}
+            >
+              <FontAwesomeIcon
+                icon={faGear as IconProp}
+                size={22}
+                color={color.primary}
+              />
+              <Text style={styles.text}>Setting</Text>
+            </TouchableOpacity>
+          </View>
+        </View>
+      </Layout>
+      <View style={styles.buttonContainer}>
+        <PrimaryButton
+          title="End Session"
+          variant="destructive"
+          icon={faRightFromBracket}
+        />
+      </View>
+    </>
+  );
+};
+
+export default AccountScreen;

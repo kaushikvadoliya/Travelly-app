@@ -1,15 +1,20 @@
-import { TextInput } from 'react-native'
-import React from 'react'
-import styles from './style'
+import { TextInput } from 'react-native';
+import React from 'react';
+import styles from './style';
+import { color } from '../../utils/color';
 
 type PlaceholderProps = {
-    placeHolder : string
-}
+  placeHolder: string;
+};
 
-const InputField = ({placeHolder}:PlaceholderProps) => {
+const InputField = ({ placeHolder }: PlaceholderProps) => {
   return (
-    <TextInput style={styles.input} placeholder={placeHolder} placeholderTextColor={'#727272'}/>
-  )
-}
+    <TextInput
+      style={styles.input}
+      placeholder={placeHolder}
+      placeholderTextColor={color.lightGrey}
+    />
+  );
+};
 
-export default InputField
+export default InputField;

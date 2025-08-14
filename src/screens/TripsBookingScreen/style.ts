@@ -3,16 +3,15 @@ import { color } from '../../utils/color';
 
 const styles = StyleSheet.create({
   image: {
-    height: 180,
-    width: '100%',
-    paddingHorizontal: 80,
+    height: 220,
   },
   container: {
-    height: 250,
+    paddingHorizontal: 20,
     width: '100%',
     backgroundColor: 'white',
     marginTop: 20,
     borderRadius: 20,
+    alignItems: 'center',
   },
   mainContainer: {
     paddingHorizontal: 16,
@@ -30,10 +29,12 @@ const styles = StyleSheet.create({
     marginHorizontal: 16,
   },
   barcodeContainer: {
-    height: 250,
+    // height: '40%',
     width: '100%',
     backgroundColor: 'white',
     borderRadius: 20,
+    padding: 20,
+    flex: 1,
   },
   heading: {
     fontSize: 13,
@@ -41,8 +42,8 @@ const styles = StyleSheet.create({
     fontWeight: '600',
   },
   detailsContainer: {
-    paddingLeft: 25,
-    paddingTop: 25,
+    paddingVertical: 25,
+    gap: 25,
   },
   date: {
     fontSize: 17,
@@ -53,6 +54,7 @@ const styles = StyleSheet.create({
   buttonContainer: {
     alignItems: 'center',
     marginBottom: 36,
+    backgroundColor: color.backgroudcolor,
   },
 });
 

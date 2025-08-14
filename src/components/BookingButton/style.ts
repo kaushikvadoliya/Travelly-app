@@ -1,4 +1,5 @@
 import { StyleSheet } from 'react-native';
+import { color } from '../../utils/color';
 
 const styles = StyleSheet.create({
   image: {
@@ -8,7 +9,7 @@ const styles = StyleSheet.create({
   },
   container: {
     width: '100%',
-    backgroundColor: '#ffffff',
+    backgroundColor: color.white,
     paddingVertical: 20,
     borderRadius: 20,
     justifyContent: 'center',
@@ -17,7 +18,7 @@ const styles = StyleSheet.create({
   text: {
     fontSize: 20,
     fontWeight: '800',
-    color: 'black',
+    color: color.black,
   },
   borderContainer: {
     width: '100%',

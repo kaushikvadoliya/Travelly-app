@@ -13,6 +13,10 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     marginTop: 25,
   },
+  smallFieldContainer: {
+    flexDirection: 'row',
+    gap: 15,
+  },
 });
 
 export default styles;

@@ -38,12 +38,12 @@ const styles = StyleSheet.create({
     fontSize: 18,
     fontWeight: '500',
     color: '#232323',
-    marginBottom: 15,
+    marginVertical: 15,
   },
   flatlistContainer: {
-    width: '94%',
+    flex: 1,
+    paddingHorizontal: 16,
     backgroundColor: '#f5f5f5',
-    marginTop: 15,
   },
   homeName: {
     fontWeight: '700',

@@ -7,14 +7,14 @@ const styles = StyleSheet.create({
   },
   image: {
     width: '100%',
-    height: 280,
+    height: 270,
     borderRadius: 20,
     marginTop: 20,
   },
   container: {
     flexDirection: 'row',
     justifyContent: 'space-between',
-    marginTop: 20,
+    marginTop: 25,
     alignItems: 'center',
   },
   iconContainer: {
@@ -33,7 +33,7 @@ const styles = StyleSheet.create({
     color: color.primary,
   },
   title: {
-    fontSize: 17,
+    fontSize: 1,
     fontWeight: '700',
   },
   locationdateContainer: {
@@ -51,7 +51,6 @@ const styles = StyleSheet.create({
   },
   detailsContainer: {
     marginTop: 25,
-    height: 160,
   },
   what: {
     fontSize: 17,
@@ -69,7 +68,7 @@ const styles = StyleSheet.create({
     color: '#414141',
   },
   LocationText: {
-    marginTop: 25,
+    marginTop: 30,
     fontSize: 17,
     fontWeight: '700',
     marginBottom: 15,
@@ -82,7 +81,6 @@ const styles = StyleSheet.create({
   mapImage: {
     height: 500,
     width: '100%',
-    borderRadius: 20,
     marginBottom: 20,
   },
 });

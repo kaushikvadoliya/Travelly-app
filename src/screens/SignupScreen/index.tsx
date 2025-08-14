@@ -29,9 +29,7 @@ const SignupScreen = () => {
           />
         </View>
       </View>
-      <View style={styles.orline}>
-        <Orline />
-      </View>
+      <Orline />
       <View style={styles.logoContainer}>
         <Icons />
       </View>

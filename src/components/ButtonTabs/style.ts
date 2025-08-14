@@ -4,30 +4,30 @@ import { color } from '../../utils/color';
 export default StyleSheet.create({
   container: {
     flexDirection: 'row',
-    gap: 12,
-    marginVertical: 10,
+    gap: 8,
+    marginTop: 10,
   },
   label: {
     fontSize: 16,
     fontWeight: 'bold',
     marginLeft: 2,
     marginBottom: 5,
-    color: '#727272',
+    color: color.lightGrey,
   },
   activeButton: {
     backgroundColor: color.secondary,
-    paddingHorizontal: 20,
+    paddingHorizontal: 22,
     paddingVertical: 8,
     borderRadius: 13,
   },
   inactiveButton: {
-    backgroundColor: '#fff',
-    paddingHorizontal: 16,
+    backgroundColor: color.white,
+    paddingHorizontal: 22,
     paddingVertical: 8,
     borderRadius: 13,
   },
   activeText: {
-    color: 'white',
+    color: color.white,
     fontWeight: '600',
     fontSize: 15,
   },
@@ -35,5 +35,12 @@ export default StyleSheet.create({
     color: color.secondary,
     fontWeight: '600',
     fontSize: 15,
+  },
+  dark: {
+    fontSize: 16,
+    fontWeight: '700',
+    marginLeft: 2,
+    marginBottom: 5,
+    color: color.black,
   },
 });

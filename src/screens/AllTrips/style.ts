@@ -2,11 +2,12 @@ import { StyleSheet } from 'react-native';
 
 const styles = StyleSheet.create({
   flatlistContainer: {
-    paddingHorizontal: 13,
+    paddingHorizontal: 6,
   },
   filter: {
-    paddingTop: 20,
-    paddingBottom: 10,
+    paddingTop: 25,
+    paddingBottom: 15,
+    paddingHorizontal: 16,
   },
 });
 

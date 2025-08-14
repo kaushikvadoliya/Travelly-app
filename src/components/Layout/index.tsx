@@ -5,29 +5,40 @@ import styles from './style';
 
 type LayoutType = {
   children: ReactNode;
+  notScrolled?: boolean;
 } & ScrollViewProps;
 
 const Layout = ({
   children,
   style,
   contentContainerStyle,
+  notScrolled,
   ...rest
 }: LayoutType) => {
   return (
-    <SafeAreaView edges={['top']} style={styles.container}>
-      <ScrollView
-        style={[style]}
-        contentContainerStyle={[
-          styles.contenteContainerStyle,
-          contentContainerStyle,
-        ]}
-        showsVerticalScrollIndicator={false}
-        showsHorizontalScrollIndicator={false}
-        {...rest}
-      >
-        {children}
-      </ScrollView>
-    </SafeAreaView>
+    <>
+      {!notScrolled && (
+        <SafeAreaView edges={['top']} style={styles.container}>
+          <ScrollView
+            style={[style]}
+            contentContainerStyle={[
+              styles.contenteContainerStyle,
+              contentContainerStyle,
+            ]}
+            showsVerticalScrollIndicator={false}
+            showsHorizontalScrollIndicator={false}
+            {...rest}
+          >
+            {children}
+          </ScrollView>
+        </SafeAreaView>
+      )}
+      {notScrolled && (
+        <SafeAreaView edges={['top']} style={styles.container}>
+          {children}
+        </SafeAreaView>
+      )}
+    </>
   );
 };
 

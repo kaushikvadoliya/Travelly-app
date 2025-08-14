@@ -6,8 +6,8 @@ const styles = StyleSheet.create({
     marginLeft: 5,
   },
   back: {
-    height: 23,
-    width: 23,
+    height: 20,
+    width: 20,
     left: 10,
     top: 10,
   },

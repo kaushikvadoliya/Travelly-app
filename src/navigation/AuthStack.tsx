@@ -16,15 +16,7 @@ const AuthStack = () => {
       }}
     >
       <Stack.Screen name={Route.onBoarding} component={Onboarding} />
-      <Stack.Screen
-        name={Route.Welcome}
-        component={WelcomePage}
-        options={
-          {
-            // animation:'ios_from_left'
-          }
-        }
-      />
+      <Stack.Screen name={Route.Welcome} component={WelcomePage} />
       <Stack.Screen name={Route.Signup} component={SignupStack} />
       <Stack.Screen name={Route.Login} component={LoginStack} />
     </Stack.Navigator>

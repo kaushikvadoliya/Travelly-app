@@ -1,11 +1,56 @@
-import { View, Text } from 'react-native';
+import { Image, Text, View } from 'react-native';
 import React from 'react';
+import Layout from '../../components/Layout';
+import Header from '../../components/Header';
+import { RouteProp, useNavigation, useRoute } from '@react-navigation/native';
+import { BookinStackParams } from '../../navigation/types';
+import styles from './style';
+import Stars from '../../components/Stars';
+import ButtonTabs from '../../components/ButtonTabs';
+import PeopleandChild from '../../components/PeopleandChild';
+import { faBed } from '@fortawesome/free-solid-svg-icons/faBed';
+import ContinueContainer from '../../components/ContinueContainer';
+import { Route } from '../../navigation/Route';
 
 const BookingRoomScrren = () => {
+  const route = useRoute<RouteProp<BookinStackParams, 'BookingRoom'>>();
+  const { item } = route.params;
+  const navigation = useNavigation<any>();
   return (
-    <View>
-      <Text>index</Text>
-    </View>
+    <>
+      <Layout>
+        <Header back text="Booking a room" />
+        <View style={styles.container}>
+          <Image style={styles.image} source={{ uri: item.image }} />
+          <View style={styles.titleContainer}>
+            <Text style={styles.title}>{item.title}</Text>
+            <View style={styles.starLocationContainer}>
+              <Text style={styles.location}>{item.location}</Text>
+              <Stars />
+            </View>
+          </View>
+          <View style={styles.categoryContainer}>
+            <ButtonTabs
+              text="Room Category"
+              data={['Family', 'Standard', 'Business', 'party']}
+              defaultvalue="Family"
+            />
+          </View>
+          <PeopleandChild
+            text="Count of beds"
+            iconData={[{ icon: faBed, person: 2 }]}
+          />
+          <Text style={styles.countOfNights}>Count of nights</Text>
+        </View>
+      </Layout>
+      <ContinueContainer
+        firstField="Countof nights"
+        secondField="Total price"
+        firstValue="10"
+        secondValue="$300.00"
+        onPress={() => navigation.navigate(Route.HotelBooking, { item })}
+      />
+    </>
   );
 };
 

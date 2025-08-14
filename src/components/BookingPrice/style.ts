@@ -7,10 +7,10 @@ const styles = StyleSheet.create({
     gap: 20,
   },
   button: {
-    width: 250,
+    width: '70%',
   },
   priceContainer: {
-    width: 120,
+    width: '30%',
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'center',

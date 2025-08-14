@@ -10,7 +10,7 @@ const Onboarding = () => {
   const swiperRef = useRef<any>(null);
 
   return (
-    <Layout>
+    <Layout notScrolled>
       <Swiper
         ref={swiperRef}
         pagingEnabled

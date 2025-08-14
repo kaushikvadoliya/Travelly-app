@@ -1,17 +1,22 @@
 import { StyleSheet } from 'react-native';
 import { color } from '../../utils/color';
-
 const styles = StyleSheet.create({
   container: {
-    marginVertical: 32,
-    paddingHorizontal: 14,
+    marginVertical: 25,
+    paddingHorizontal: 16,
     gap: 18,
+  },
+  tripContainer: {
+    marginVertical: 25,
+    paddingHorizontal: 14,
+    gap: 35,
   },
   place: {
     paddingHorizontal: 14,
   },
   sliderContainer: {
-    marginTop: 40,
+    marginTop: 35,
+    paddingHorizontal: 16,
   },
   smallFiled: {
     paddingHorizontal: 16,
@@ -23,13 +28,16 @@ const styles = StyleSheet.create({
   },
   sortbyContainer: {
     paddingHorizontal: 16,
-    marginTop: 30,
+    marginTop: 35,
   },
   buttonContainer: {
     backgroundColor: color.backgroudcolor,
-    padding: 16,
-    height: 100,
-    marginBottom: 20,
+    paddingHorizontal: 16,
+    marginBottom: 36,
+  },
+  smallFieldContainer: {
+    flexDirection: 'row',
+    gap: 15,
   },
 });
 

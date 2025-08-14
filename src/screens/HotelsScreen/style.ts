@@ -2,12 +2,13 @@ import { StyleSheet } from 'react-native';
 
 const styles = StyleSheet.create({
   container: {
-    paddingHorizontal: 5,
-    marginTop: 17,
+    paddingHorizontal: 6,
+    marginBottom: 30,
   },
   filter: {
-    paddingBottom: 10,
-    paddingTop: 20,
+    paddingBottom: 15,
+    paddingTop: 25,
+    paddingHorizontal: 16,
   },
 });
 

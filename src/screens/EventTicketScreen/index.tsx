@@ -1,0 +1,51 @@
+import React from 'react';
+import Layout from '../../components/Layout';
+import Header from '../../components/Header';
+import { RouteProp, useNavigation, useRoute } from '@react-navigation/native';
+import { BookinStackParams } from '../../navigation/types';
+import { Image, Text, View } from 'react-native';
+import styles from './style';
+import DashedLine from '../../components/DashedLine';
+import NameValue from '../../components/NameValue';
+import { Images } from '../../utils/Images';
+import Barcode from '../../components/Barcode';
+import PrimaryButton from '../../components/PrimaryButton';
+import { Route } from '../../navigation/Route';
+
+const EventTicketScreen = () => {
+  const route = useRoute<RouteProp<BookinStackParams, 'Payment'>>();
+  const { item } = route.params;
+  const navigation = useNavigation<any>();
+  return (
+    <>
+      <Layout>
+        <Header back text="Booking" />
+        <View style={styles.mainContainer}>
+          <View style={styles.firstContainer}>
+            <Image style={styles.image} source={Images.event} />
+            <Text>{item.title}</Text>
+          </View>
+          <DashedLine />
+          <View style={styles.secondContainer}>
+            <View style={styles.upeerContainer}>
+              <NameValue name="Date" value={item.date} />
+              <NameValue name="Time" value={item.time} />
+            </View>
+            <View>
+              <NameValue name="Place" value={item.location} />
+            </View>
+            <Barcode />
+          </View>
+        </View>
+      </Layout>
+      <View style={styles.buttonContainer}>
+        <PrimaryButton
+          title="Download Booking"
+          onPress={() => navigation.navigate(Route.Confirmation)}
+        />
+      </View>
+    </>
+  );
+};
+
+export default EventTicketScreen;

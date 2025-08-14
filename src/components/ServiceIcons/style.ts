@@ -1,4 +1,5 @@
 import { StyleSheet, Platform } from 'react-native';
+import { color } from '../../utils/color';
 
 const styles = StyleSheet.create({
   container: {
@@ -7,7 +8,7 @@ const styles = StyleSheet.create({
     width: '92%',
   },
   icon: {
-    backgroundColor: '#00635d',
+    backgroundColor: color.darkGreen,
     padding: Platform.OS === 'ios' ? 20 : 25,
     borderRadius: 20,
   },

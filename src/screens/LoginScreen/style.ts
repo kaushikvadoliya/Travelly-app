@@ -15,10 +15,6 @@ const styles = StyleSheet.create({
     marginTop: 25,
     marginBottom: 100,
   },
-  orline: {
-    width: '100%',
-    marginTop: '80%',
-  },
   secondContainer: {
     flex: 1,
     alignItems: 'center',

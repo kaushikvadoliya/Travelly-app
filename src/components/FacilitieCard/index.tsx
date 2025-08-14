@@ -13,7 +13,7 @@ const FacilitieCard = ({ icon }: IconType) => {
   const [click, setClick] = useState(false);
 
   const iconColor = click ? styles.activeButton : styles.inActiveButton;
-  const setColor = click ? 'white' : color.secondary;
+  const setColor = click ? color.white : color.secondary;
 
   return (
     <TouchableOpacity style={iconColor} onPress={() => setClick(!click)}>

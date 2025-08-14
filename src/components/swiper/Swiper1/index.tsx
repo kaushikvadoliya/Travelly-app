@@ -14,10 +14,14 @@ const Swiper1 = ({ swiperRef }: SwiperProps) => {
   };
 
   return (
-    <View style={styles.conatiner}>
-      <Image style={styles.image} source={Images.swiper1} />
-      <PrimaryButton title="Next" onPress={nextPage} />
-    </View>
+    <>
+      <View style={styles.conatiner}>
+        <Image style={styles.image} source={Images.swiper1} />
+      </View>
+      <View style={styles.buttonContainer}>
+        <PrimaryButton title="Next" onPress={nextPage} />
+      </View>
+    </>
   );
 };
 

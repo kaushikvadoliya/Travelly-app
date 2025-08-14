@@ -11,23 +11,25 @@ import { View } from 'react-native';
 import { FontAwesomeIcon } from '@fortawesome/react-native-fontawesome';
 import { faHeart, faStar } from '@fortawesome/free-solid-svg-icons';
 import { IconProp } from '@fortawesome/fontawesome-svg-core';
-import { useNavigation } from '@react-navigation/native';
-import { Route } from '../../navigation/Route';
 
 type DataProps = {
   Data: TravelCardItem;
+  verticle?: boolean;
+  onPress?: () => void;
 };
 
-const CardItem = ({ Data }: DataProps) => {
-  const navigation = useNavigation<any>();
+const CardItem = ({ Data, verticle, onPress }: DataProps) => {
   const [favourite, setFavourite] = useState(false);
 
   return (
     <Pressable
-      onPress={() => navigation.navigate(Route.CulturalParis, { Data })}
+      style={verticle ? styles.mainContainer : undefined}
+      onPress={() => {
+        if (onPress) onPress();
+      }}
     >
       <ImageBackground
-        style={styles.image}
+        style={!verticle ? styles.image : styles.verticleScrollImage}
         borderRadius={20}
         source={{ uri: Data.image }}
       >

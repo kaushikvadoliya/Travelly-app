@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState } from 'react';
 import Layout from '../../components/Layout';
 import LargeInputField from '../../components/largeInputField';
 import Header from '../../components/Header';
@@ -17,29 +17,66 @@ import {
 } from '@fortawesome/free-solid-svg-icons';
 import Sortby from '../../components/SortBy';
 import ResetDoneButton from '../../components/ResetDoneButton';
+import { RouteProp, useRoute } from '@react-navigation/native';
+import { BookinStackParams } from '../../navigation/types';
 
 const FilterScreen = () => {
+  const route = useRoute<RouteProp<BookinStackParams, 'Filters'>>();
+  const { isTrip } = route.params;
+  const [place, setPlace] = useState('Paris');
+  const [arrival, setArrival] = useState('Jun 02,2022');
+  const [departure, setDeparture] = useState('Jun 12,2022');
+  const [from, setFrom] = useState('$50');
+  const [to, setTo] = useState('$250');
+
   return (
     <>
       <Layout>
         <Header back text="Filters" />
-        <View style={styles.container}>
-          <LargeInputField fieldName="Arrival" inputValue="Jun 02,2022" />
-          <LargeInputField fieldName="Diparture" inputValue="Jun 12,2022" />
+        <View style={!isTrip ? styles.tripContainer : styles.container}>
+          <LargeInputField
+            value={arrival}
+            onChangeText={setArrival}
+            fieldName="Arrival"
+            placeholder="Arrival"
+          />
+          <LargeInputField
+            value={departure}
+            onChangeText={setDeparture}
+            fieldName="Diparture"
+            placeholder="Departure"
+          />
         </View>
-        <View style={styles.place}>
-          <LargeInputField fieldName="Place" inputValue="Paris" />
-        </View>
-        <View style={styles.sliderContainer}>
+        {isTrip && (
+          <View style={styles.place}>
+            <LargeInputField
+              value={place}
+              onChangeText={setPlace}
+              placeholder="Place"
+              fieldName="Place"
+            />
+          </View>
+        )}
+        <View
+          style={isTrip ? styles.sliderContainer : { paddingHorizontal: 16 }}
+        >
           <Slider text="Price" />
         </View>
         <View style={styles.smallFiled}>
-          <SmallInputField
-            firstField="from"
-            secondField="to"
-            firstInput="$50"
-            secondnput="$250"
-          />
+          <View style={styles.smallFieldContainer}>
+            <SmallInputField
+              fieldName="From"
+              value={from}
+              onChangeText={setFrom}
+              placeholder="From"
+            />
+            <SmallInputField
+              fieldName="To"
+              value={to}
+              onChangeText={setTo}
+              placeholder="To"
+            />
+          </View>
         </View>
         <View style={styles.iconContainer}>
           <FacilitiesIcon
@@ -56,13 +93,8 @@ const FilterScreen = () => {
         </View>
         <View style={styles.sortbyContainer}>
           <Sortby
-            textArray={[
-              'Arrival Time',
-              'Departure Time',
-              'Price',
-              'Category',
-              'Location',
-            ]}
+            textArray={['Price', 'Rating', 'LowestFare']}
+            defaultValue="Price"
           />
         </View>
       </Layout>

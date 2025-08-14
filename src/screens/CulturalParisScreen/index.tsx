@@ -17,27 +17,28 @@ import { color } from '../../utils/color';
 import { faCalendar } from '@fortawesome/free-regular-svg-icons';
 import BookingPrice from '../../components/BookingPrice';
 import { Route } from '../../navigation/Route';
+import { Images } from '../../utils/Images';
 
 const CulturalParisScreen = () => {
   const route = useRoute<RouteProp<BookinStackParams, 'CulturalParis'>>();
-  const { Data } = route.params;
+  const { item } = route.params;
   const [favourite, setFavourite] = useState(false);
   const navigation = useNavigation<any>();
   return (
     <>
       <Layout>
-        <Header back text={Data.title} />
+        <Header back text={item.title} />
         <View style={styles.mainContainer}>
-          <Image style={styles.image} source={{ uri: Data.image }} />
+          <Image style={styles.image} source={{ uri: item.image }} />
           <View style={styles.container}>
-            <Text style={styles.title}>{Data.title}</Text>
+            <Text style={styles.title}>{item.title}</Text>
             <View style={styles.iconContainer}>
               <FontAwesomeIcon
                 icon={faStar as IconProp}
                 color={color.primary}
                 size={20}
               />
-              <Text style={styles.rating}>{Data.rating}</Text>
+              <Text style={styles.rating}>{item.rating}</Text>
               <TouchableOpacity
                 style={styles.heartContainer}
                 onPress={() => setFavourite(!favourite)}
@@ -57,7 +58,7 @@ const CulturalParisScreen = () => {
                 size={20}
                 color={color.darkGreen}
               />
-              <Text style={styles.location}>{Data.location}</Text>
+              <Text style={styles.location}>{item.location}</Text>
             </View>
             <View style={styles.locationContainer}>
               <FontAwesomeIcon
@@ -65,30 +66,25 @@ const CulturalParisScreen = () => {
                 size={20}
                 color={color.darkGreen}
               />
-              <Text style={styles.location}>{Data.date}</Text>
+              <Text style={styles.location}>{item.date}</Text>
             </View>
           </View>
           <View style={styles.detailsContainer}>
             <Text style={styles.what}>What is included?</Text>
-            <Text style={styles.included}>{Data.included}</Text>
+            <Text style={styles.included}>{item.included}</Text>
             <Text style={styles.description} numberOfLines={4}>
-              {Data.description}
+              {item.description}
             </Text>
           </View>
           <Text style={styles.LocationText}>Location</Text>
-          <Image
-            style={styles.mapImage}
-            source={{
-              uri: 'https://staticmapmaker.com/img/google-placeholder.png',
-            }}
-          />
+          <Image style={styles.mapImage} source={Images.map} />
         </View>
       </Layout>
       <View style={styles.bookingContainer}>
         <BookingPrice
-          price={300}
+          price="300"
           text="Person"
-          onPress={() => navigation.navigate(Route.TripsBooking, { Data })}
+          onPress={() => navigation.navigate(Route.TripsBooking, { item })}
         />
       </View>
     </>
