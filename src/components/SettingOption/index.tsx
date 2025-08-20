@@ -1,4 +1,4 @@
-import { Switch, Text, TouchableOpacity, View } from 'react-native';
+import { Pressable, Switch, Text, View } from 'react-native';
 import React, { useState } from 'react';
 import { FontAwesomeIcon } from '@fortawesome/react-native-fontawesome';
 import { color } from '../../utils/color';
@@ -25,7 +25,7 @@ const SettingOption = ({
 }: SettingOptionProps) => {
   const [isEnabled, setIsEnabled] = useState(false);
   return (
-    <View style={styles.container}>
+    <Pressable style={styles.container} onPress={onPress}>
       <View style={styles.firstContainer}>
         <FontAwesomeIcon icon={icon} size={22} color={color.darkGreen} />
         <Text style={styles.title}>{title}</Text>
@@ -43,16 +43,14 @@ const SettingOption = ({
         />
       )}
       {go && (
-        <TouchableOpacity onPress={onPress}>
-          <FontAwesomeIcon
-            icon={faRightLong as IconProp}
-            color={color.lightGrey}
-            size={20}
-          />
-        </TouchableOpacity>
+        <FontAwesomeIcon
+          icon={faRightLong as IconProp}
+          color={color.lightGrey}
+          size={20}
+        />
       )}
       {version && <Text style={styles.version}>{version}</Text>}
-    </View>
+    </Pressable>
   );
 };
 

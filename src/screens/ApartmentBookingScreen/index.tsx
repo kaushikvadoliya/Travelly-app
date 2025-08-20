@@ -8,18 +8,19 @@ import styles from './style';
 import PeopleandChild from '../../components/PeopleandChild';
 import ButtonTabs from '../../components/ButtonTabs';
 import PrimaryButton from '../../components/PrimaryButton';
-import { useNavigation } from '@react-navigation/native';
+import { NavigationProp, useNavigation } from '@react-navigation/native';
 import { Route } from '../../navigation/Route';
 import { faChild } from '@fortawesome/free-solid-svg-icons';
 import { faUser } from '@fortawesome/free-regular-svg-icons';
+import { BookingParams } from '../../navigation/types';
 
 const ApartmentBookingScreen = () => {
-  const navigation = useNavigation<any>();
+  const navigation = useNavigation<NavigationProp<BookingParams>>();
   const [location, setLocation] = useState('London');
   const [arrival, setArrival] = useState('Jun 02,2022');
   const [departure, setDeparture] = useState('Jun 12,2022');
   return (
-    <Layout>
+    <Layout notScrolled>
       <Header back text="Apartment Booking" />
       <View style={styles.container}>
         <LargeInputField
@@ -60,7 +61,9 @@ const ApartmentBookingScreen = () => {
       <View style={styles.buttonContainer}>
         <PrimaryButton
           title="Search"
-          onPress={() => navigation.navigate(Route.Hotels)}
+          onPress={() =>
+            navigation.navigate(Route.BookingStack, { screen: Route.Hotels })
+          }
         />
       </View>
     </Layout>

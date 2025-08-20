@@ -1,6 +1,11 @@
+import { NavigatorScreenParams } from '@react-navigation/native';
 import { Event, FlightTicket, HotelType, TravelCardItem } from '../types/data';
 
-export type BookinStackParams = {
+export type BookingParams = {
+  BookingStack: NavigatorScreenParams<BookingStackParams>;
+};
+
+export type BookingStackParams = {
   BookingScreen: undefined;
   CulturalParis: {
     item: TravelCardItem;
@@ -34,9 +39,11 @@ export type BookinStackParams = {
     item: FlightTicket;
   };
   EventBooking: undefined;
-  Events: undefined;
+  Events: {
+    selectedEvent: Event[];
+  };
   EventsFilters: undefined;
-  ParticularEvents: {
+  ParticularEvent: {
     item: Event;
   };
   EventTicket: {
@@ -46,4 +53,45 @@ export type BookinStackParams = {
     item: Event;
   };
   Confirmation: undefined;
+};
+export type MainStackParams = {
+  AppStack: undefined;
+  AuthStack: undefined;
+  Splash: undefined;
+  BookingStack: undefined;
+};
+
+export type AccountStackParams = {
+  PersonalInformation: undefined;
+  PaymentandCards: undefined;
+  Saved: undefined;
+  BookingHistory: undefined;
+  SettingPage: undefined;
+  AddCard: undefined;
+};
+
+export type SettingStackParams = {
+  Language: undefined;
+  ReportanIssue: undefined;
+  SupportCenter: undefined;
+  Faq: undefined;
+  TermOfUSe: undefined;
+  PrivacyPolicy: undefined;
+};
+
+export type AuthStackParams = {
+  Login: undefined;
+  LoginPhone: undefined;
+  Smscode: undefined;
+  NewPassword: undefined;
+  LoginEmail: undefined;
+  RestorePasswordEmail: undefined;
+  RestorePasswordPhone: undefined;
+  ConfigurationLink: undefined;
+  Signup: undefined;
+  EnterPhoneNumber: undefined;
+  SignupSMS: undefined;
+  EnterEmail: undefined;
+  SignupConfiguration: undefined;
+  SignupUserDetails: undefined;
 };

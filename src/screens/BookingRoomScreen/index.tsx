@@ -2,8 +2,13 @@ import { Image, Text, View } from 'react-native';
 import React from 'react';
 import Layout from '../../components/Layout';
 import Header from '../../components/Header';
-import { RouteProp, useNavigation, useRoute } from '@react-navigation/native';
-import { BookinStackParams } from '../../navigation/types';
+import {
+  NavigationProp,
+  RouteProp,
+  useNavigation,
+  useRoute,
+} from '@react-navigation/native';
+import { BookingStackParams } from '../../navigation/types';
 import styles from './style';
 import Stars from '../../components/Stars';
 import ButtonTabs from '../../components/ButtonTabs';
@@ -13,9 +18,9 @@ import ContinueContainer from '../../components/ContinueContainer';
 import { Route } from '../../navigation/Route';
 
 const BookingRoomScrren = () => {
-  const route = useRoute<RouteProp<BookinStackParams, 'BookingRoom'>>();
+  const route = useRoute<RouteProp<BookingStackParams, 'BookingRoom'>>();
   const { item } = route.params;
-  const navigation = useNavigation<any>();
+  const navigation = useNavigation<NavigationProp<BookingStackParams>>();
   return (
     <>
       <Layout>

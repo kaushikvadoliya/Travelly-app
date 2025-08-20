@@ -11,6 +11,7 @@ const HotelsHistoryScreen = () => {
         data={hotelData}
         contentContainerStyle={styles.flatlistStyle}
         showsVerticalScrollIndicator={false}
+        bounces={false}
         renderItem={({ item }) => (
           <HistoryItem
             title={item.title}

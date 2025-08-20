@@ -17,6 +17,7 @@ const styles = StyleSheet.create({
     textAlign: 'justify',
     lineHeight: 24,
     marginTop: 10,
+    color: color.black,
   },
 });
 

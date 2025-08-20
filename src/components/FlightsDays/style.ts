@@ -28,10 +28,12 @@ const styles = StyleSheet.create({
   label: {
     fontWeight: '400',
     fontSize: Platform.OS === 'ios' ? 15 : 18,
+    color: color.black,
   },
   date: {
     fontWeight: '700',
     fontSize: Platform.OS === 'ios' ? 17 : 20,
+    color: color.black,
   },
 });
 

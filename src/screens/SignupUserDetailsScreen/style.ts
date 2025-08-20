@@ -20,6 +20,9 @@ const styles = StyleSheet.create({
     fontSize: 18,
     fontWeight: '700',
   },
+  keyboard: {
+    flex: 1,
+  },
   inputFields: {
     width: '100%',
     marginTop: 50,

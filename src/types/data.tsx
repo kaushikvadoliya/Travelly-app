@@ -736,7 +736,7 @@ export const events: Event[] = [
   },
   {
     id: 10,
-    title: 'Watercolor painting class',
+    title: 'Watercolor painting',
     category: 'palette',
     location: 'SoHo House, New York',
     date: '20 June, 2022',

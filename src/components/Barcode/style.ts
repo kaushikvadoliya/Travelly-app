@@ -1,4 +1,5 @@
 import { StyleSheet } from 'react-native';
+import { color } from '../../utils/color';
 
 const styles = StyleSheet.create({
   barcode: {
@@ -8,6 +9,7 @@ const styles = StyleSheet.create({
   barcodeText: {
     alignSelf: 'center',
     marginTop: 10,
+    color: color.black,
   },
 });
 

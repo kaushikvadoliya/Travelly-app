@@ -9,6 +9,9 @@ const styles = StyleSheet.create({
     alignItems: 'flex-start',
     gap: 5,
   },
+  container: {
+    alignItems: 'center',
+  },
   header: {
     fontSize: 17,
     fontWeight: '400',
@@ -37,17 +40,26 @@ const styles = StyleSheet.create({
   flatlistText: {
     fontSize: 18,
     fontWeight: '500',
-    color: '#232323',
+    color: color.black,
     marginVertical: 15,
   },
   flatlistContainer: {
     flex: 1,
     paddingHorizontal: 16,
-    backgroundColor: '#f5f5f5',
+    backgroundColor: color.backgroudcolor,
   },
   homeName: {
     fontWeight: '700',
     fontSize: 23,
+  },
+  Nodata: {
+    alignSelf: 'center',
+    fontSize: 20,
+    paddingTop: 50,
+  },
+  mainContainer: { paddingBottom: 10 },
+  flatlist: {
+    gap: 20,
   },
 });
 

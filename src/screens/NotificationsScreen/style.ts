@@ -1,21 +1,9 @@
 import { StyleSheet } from 'react-native';
+import { color } from '../../utils/color';
 
 const styles = StyleSheet.create({
-  container: {
-    backgroundColor: '#f5f5f5',
-    flex: 1,
-  },
-  text: {
-    fontWeight: '700',
-    fontSize: 20,
-    marginVertical:10
-  },
-  textContainer: {
-    alignItems: 'center',
-    backgroundColor: '#f5f5f5',
-  },
   sectionList: {
-    backgroundColor: '#f5f5f5',
+    backgroundColor: color.backgroudcolor,
   },
 });
 

@@ -3,6 +3,7 @@ import React, { useState } from 'react';
 import { Icon } from '../../utils/Icons';
 import styles from './style';
 import { Text } from 'react-native-gesture-handler';
+import en from '../../translations/en';
 
 const TermsConditions = () => {
   const [check, setCheck] = useState(false);
@@ -16,17 +17,17 @@ const TermsConditions = () => {
   };
 
   return (
-    <View>
+    <View style={styles.mainContainer}>
       <View style={styles.container}>
         <TouchableOpacity onPress={() => setCheck(!check)}>
           {checkButton()}
         </TouchableOpacity>
-        <Text style={styles.normalText}>I accept</Text>
-        <Text style={styles.highlightText}>Terme and conditions</Text>
-        <Text style={styles.normalText}>and</Text>
+        <Text style={styles.normalText}>{en.common.accept}</Text>
+        <Text style={styles.highlightText}>{en.common.terms}</Text>
+        <Text style={styles.normalText}>{en.common.and}</Text>
       </View>
       <View style={styles.secondContainer}>
-        <Text style={styles.highlightText}>Privacy Policy</Text>
+        <Text style={styles.highlightText}>{en.common.privacy}</Text>
       </View>
     </View>
   );

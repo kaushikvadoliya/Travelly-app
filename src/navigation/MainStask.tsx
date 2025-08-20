@@ -4,6 +4,7 @@ import SplashScreen from '../screens/SplashScreen';
 import AuthStack from './AuthStack';
 import AppStack from './AppStack';
 import { Route } from './Route';
+import BookingStack from './BookingStack';
 
 const Stack = createNativeStackNavigator();
 
@@ -16,6 +17,7 @@ const MainStask = () => {
       <Stack.Screen name={Route.Splash} component={SplashScreen} />
       <Stack.Screen name={Route.AuthStack} component={AuthStack} />
       <Stack.Screen name={Route.AppStack} component={AppStack} />
+      <Stack.Screen name={Route.BookingStack} component={BookingStack} />
     </Stack.Navigator>
   );
 };

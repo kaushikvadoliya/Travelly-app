@@ -23,7 +23,7 @@ const BookingHistoryStack = () => {
           tabBarLabelStyle: {
             fontSize: Platform.OS === 'ios' ? 15 : 18,
             fontWeight: '800',
-            width: 100,
+            width: 80,
           },
           tabBarStyle: {
             backgroundColor: color.backgroudcolor,

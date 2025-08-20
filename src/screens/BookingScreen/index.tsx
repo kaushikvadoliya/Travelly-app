@@ -1,40 +1,46 @@
 import React from 'react';
-import Layout from '../../components/Layout';
-import { Images } from '../../utils/Images';
-import BookingButton from '../../components/BookingButton';
 import { View } from 'react-native';
-import styles from './style';
-import { useNavigation } from '@react-navigation/native';
-import { Route } from '../../navigation/Route';
+import { useNavigation, NavigationProp } from '@react-navigation/native';
+
+import Layout from '../../components/Layout';
 import Header from '../../components/Header';
+import BookingButton from '../../components/BookingButton';
+import { Images } from '../../utils/Images';
+import styles from './style';
+import { Route } from '../../navigation/Route';
+import { BookingStackParams } from '../../navigation/types';
+import en from '../../translations/en';
 
 const BookingScreen = () => {
-  const navigation = useNavigation<any>();
+  const navigation = useNavigation<NavigationProp<BookingStackParams>>();
+
+  const bookingOptions = [
+    { image: Images.trips, text: en.common.trips, route: Route.TripBooking },
+    {
+      image: Images.hotels,
+      text: en.common.hotel,
+      route: Route.ApartmentBooking,
+    },
+    {
+      image: Images.transport,
+      text: en.common.transport,
+      route: Route.TransportBooking,
+    },
+    { image: Images.event, text: en.common.events, route: Route.EventBooking },
+  ];
+
   return (
-    // eslint-disable-next-line react-native/no-inline-styles
-    <Layout style={{ paddingHorizontal: 16 }}>
-      <Header text="Booking" />
+    <Layout style={styles.mainContainer} bounces={false}>
+      <Header text={en.common.booking} />
       <View style={styles.container}>
-        <BookingButton
-          image={Images.trips}
-          text="Trips"
-          onPress={() => navigation.navigate(Route.TripBooking)}
-        />
-        <BookingButton
-          image={Images.hotels}
-          text="Hotels"
-          onPress={() => navigation.navigate(Route.ApartmentBooking)}
-        />
-        <BookingButton
-          image={Images.transport}
-          text="Transportaions"
-          onPress={() => navigation.navigate(Route.TransportBooking)}
-        />
-        <BookingButton
-          image={Images.event}
-          text="Event Booking"
-          onPress={() => navigation.navigate(Route.EventBooking)}
-        />
+        {bookingOptions.map((option, index) => (
+          <BookingButton
+            key={index}
+            image={option.image}
+            text={option.text}
+            onPress={() => navigation.navigate(option.route)}
+          />
+        ))}
       </View>
     </Layout>
   );

@@ -1,9 +1,15 @@
+/* eslint-disable @typescript-eslint/no-shadow */
 import React from 'react';
 import Layout from '../../components/Layout';
 import Header from '../../components/Header';
-import { RouteProp, useNavigation, useRoute } from '@react-navigation/native';
-import { BookinStackParams } from '../../navigation/types';
-import { Text, View } from 'react-native';
+import {
+  NavigationProp,
+  RouteProp,
+  useNavigation,
+  useRoute,
+} from '@react-navigation/native';
+import { BookingStackParams } from '../../navigation/types';
+import { FlatList, Text, View } from 'react-native';
 import { Image } from 'react-native';
 import styles from './style';
 import {
@@ -21,15 +27,26 @@ import Stars from '../../components/Stars';
 import FacilitiesIcon from '../../components/FacilitiesIcon';
 import BookingPrice from '../../components/BookingPrice';
 import { Route } from '../../navigation/Route';
+import { Category } from '../TransportBookingScrren';
+import { hotels } from './data';
+import GalleryItem from '../../components/GallaryItem';
+
+export const dataArray: Category[] = [
+  { id: 1, icon: faMugHot, name: 'Coffee', selected: false },
+  { id: 2, icon: faUtensils, name: 'Food', selected: false },
+  { id: 3, icon: faWifi, name: 'Wi-Fi', selected: false },
+  { id: 4, icon: faSnowflake, name: 'AC/Cold', selected: false },
+  { id: 5, icon: faDumbbell, name: 'Gym', selected: false },
+];
 
 const ParticularHotelScreen = () => {
-  const route = useRoute<RouteProp<BookinStackParams, 'ParticularHotel'>>();
+  const route = useRoute<RouteProp<BookingStackParams, 'ParticularHotel'>>();
   const { item } = route.params;
-  const navigation = useNavigation<any>();
+  const navigation = useNavigation<NavigationProp<BookingStackParams>>();
 
   return (
     <>
-      <Layout>
+      <Layout bounces={false}>
         <Header text={item.title} back />
         <View style={styles.mainContainer}>
           <Image style={styles.image} source={{ uri: item.image }} />
@@ -46,16 +63,7 @@ const ParticularHotelScreen = () => {
             <Text style={styles.location}>{item.location}</Text>
           </View>
           <View style={styles.facilitieContainer}>
-            <FacilitiesIcon
-              text="Facilities"
-              iconArray={[
-                faMugHot,
-                faUtensils,
-                faWifi,
-                faSnowflake,
-                faDumbbell,
-              ]}
-            />
+            <FacilitiesIcon text="Facilities" iconArray={dataArray} />
           </View>
           <View style={styles.descriptionContainer}>
             <Text style={styles.description}>Description</Text>
@@ -63,10 +71,20 @@ const ParticularHotelScreen = () => {
           </View>
           <Text style={styles.galleryText}>Gallery</Text>
         </View>
+        <View>
+          <FlatList
+            data={hotels}
+            renderItem={({ item }) => <GalleryItem image={item.image} />}
+            numColumns={3}
+            keyExtractor={item => item.id.toString()}
+            contentContainerStyle={styles.flatlist}
+            scrollEnabled={false}
+          />
+        </View>
       </Layout>
       <View style={styles.buttonContainer}>
         <BookingPrice
-          price={item.price}
+          price={item.price as number}
           text="night"
           onPress={() => navigation.navigate(Route.BookingRoom, { item })}
         />

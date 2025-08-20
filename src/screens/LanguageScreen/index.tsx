@@ -8,7 +8,8 @@ import { IconProp } from '@fortawesome/fontawesome-svg-core';
 import { faCircle } from '@fortawesome/free-solid-svg-icons';
 import { FontAwesomeIcon } from '@fortawesome/react-native-fontawesome';
 import PrimaryButton from '../../components/PrimaryButton';
-import { useNavigation } from '@react-navigation/native';
+import { NavigationProp, useNavigation } from '@react-navigation/native';
+import { SettingStackParams } from '../../navigation/types';
 
 type CountryData = {
   id: number;
@@ -43,7 +44,7 @@ const countrys: CountryData[] = [
 
 const LanguageScreen = () => {
   const [active, setActive] = useState(1);
-  const navigation = useNavigation<any>();
+  const navigation = useNavigation<NavigationProp<SettingStackParams>>();
   return (
     <>
       <Layout>

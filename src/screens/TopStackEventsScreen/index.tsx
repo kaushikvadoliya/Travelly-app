@@ -12,6 +12,7 @@ const TopStackEventsScreen = () => {
         data={events}
         renderItem={({ item }) => <EventCard event={item} />}
         numColumns={2}
+        bounces={false}
         contentContainerStyle={styles.flatlsitStyle}
         showsVerticalScrollIndicator={false}
       />

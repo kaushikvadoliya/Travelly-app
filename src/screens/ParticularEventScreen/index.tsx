@@ -1,8 +1,13 @@
 import React, { useState } from 'react';
 import Layout from '../../components/Layout';
 import Header from '../../components/Header';
-import { RouteProp, useNavigation, useRoute } from '@react-navigation/native';
-import { BookinStackParams } from '../../navigation/types';
+import {
+  NavigationProp,
+  RouteProp,
+  useNavigation,
+  useRoute,
+} from '@react-navigation/native';
+import { BookingStackParams } from '../../navigation/types';
 import { Text } from 'react-native-gesture-handler';
 import { Image } from 'react-native';
 import { View } from 'react-native';
@@ -27,9 +32,9 @@ import BookingPrice from '../../components/BookingPrice';
 import { Route } from '../../navigation/Route';
 
 const ParticularEventScreeen = () => {
-  const route = useRoute<RouteProp<BookinStackParams, 'ParticularEvents'>>();
+  const route = useRoute<RouteProp<BookingStackParams, 'ParticularEvent'>>();
   const { item } = route.params;
-  const navigation = useNavigation<any>();
+  const navigation = useNavigation<NavigationProp<BookingStackParams>>();
   const [favourite, setFavourite] = useState(false);
   return (
     <>

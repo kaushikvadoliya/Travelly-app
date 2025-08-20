@@ -1,0 +1,100 @@
+export const en = {
+  splash: {
+    text: 'Booking tickets for lanes and trains',
+  },
+  common: {
+    welcome: 'Welcome to',
+    greet: 'Great to meet You!',
+    or: 'or',
+    back: 'Back',
+    ok: 'OK',
+    cancel: 'Cancel',
+    send: 'Send',
+    resend: 'Resend',
+    openEmail: 'Open email',
+    accept: 'I accept',
+    terms: 'Terms and conditions',
+    privacy: 'Privacy Policy',
+    next: 'Next',
+    and: 'and',
+    search: 'Search',
+    all: 'All',
+    recommended: 'Recommended',
+    popular: 'Popular',
+    hot_offers: 'Hot Offers',
+    rating: 'Rating',
+    trips: 'Trips',
+    hotel: 'Hotel',
+    transport: 'Transport',
+    events: 'Events',
+    home: 'Home',
+    booking: 'Booking',
+    notifications: 'Notifications',
+    account: 'Account',
+  },
+
+  auth: {
+    signUp: 'Sign Up',
+    login: 'Login',
+    signIn: 'Sign In',
+    chooseMethod: 'Choose the sign up method',
+    chooseLogin: 'Choose the Login method',
+    phone: 'Phone',
+    email: 'Email',
+    haveAccount: 'Have an account?',
+    noAccount: "Haven't account?",
+    newUser: 'New?',
+    forgotPassword: 'Forgot password?',
+  },
+
+  phoneVerification: {
+    enterPhone: 'Enter the phone number',
+    phoneNote: 'This is required for identity verification',
+    enterCode: 'Enter the SMS code',
+    codeNote: 'We have sent the code to your phone',
+    noCode: 'Didn’t receive an SMS code?',
+  },
+
+  emailVerification: {
+    enterEmail: 'Enter the email address to get link',
+    emailNote: 'This is required for identity verification',
+    checkEmail: 'Check your email for a configuration link',
+    linkNote: 'We have sent the link to your email',
+    noLink: 'Didn’t receive a configuration link?',
+  },
+
+  signupForm: {
+    subText: 'Sign up and let’s get started',
+    firstName: 'First Name',
+    lastName: 'Last Name',
+    password: 'Password',
+    confirmPassword: 'Confirm password',
+    button: 'Sign Up',
+  },
+
+  signinForm: {
+    welcomeBack: 'Welcome back!',
+    subText: "Sign in and let's get going",
+    email: 'Email',
+    password: 'Password',
+    button: 'Sign In',
+  },
+
+  restorePassword: {
+    title: 'Restore password',
+    enterNewPassword: 'Enter a new password',
+    newPassword: 'New password',
+    confirmNewPassword: 'Confirm new password',
+    note: 'We have sent the code to your phone',
+    button: 'Save',
+    subTextPhone: 'Enter the phone number to get SMS code',
+  },
+  homeScreen: {
+    title: 'Discover',
+    subtitle: 'Explore the best places in the world!',
+    booking_services: 'Booking Services',
+    noFound: 'No Trips Found...',
+  },
+};
+
+export default en;

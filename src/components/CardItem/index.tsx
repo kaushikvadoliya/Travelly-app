@@ -11,6 +11,7 @@ import { View } from 'react-native';
 import { FontAwesomeIcon } from '@fortawesome/react-native-fontawesome';
 import { faHeart, faStar } from '@fortawesome/free-solid-svg-icons';
 import { IconProp } from '@fortawesome/fontawesome-svg-core';
+import { color } from '../../utils/color';
 
 type DataProps = {
   Data: TravelCardItem;
@@ -46,7 +47,7 @@ const CardItem = ({ Data, verticle, onPress }: DataProps) => {
             )}
           </TouchableOpacity>
           <View style={styles.ratingContainer}>
-            <FontAwesomeIcon icon={faStar as IconProp} color="#fea36b" />
+            <FontAwesomeIcon icon={faStar as IconProp} color={color.primary} />
             <Text style={styles.rating}>{Data.rating}</Text>
           </View>
         </View>

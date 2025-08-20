@@ -7,7 +7,7 @@ import styles from './style';
 import Layout from '../../components/Layout';
 
 const Onboarding = () => {
-  const swiperRef = useRef<any>(null);
+  const swiperRef = useRef<Swiper>(null);
 
   return (
     <Layout notScrolled>

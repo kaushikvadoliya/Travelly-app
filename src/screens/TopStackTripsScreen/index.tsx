@@ -11,6 +11,7 @@ const TopStackTripsScreen = () => {
         data={data1}
         renderItem={({ item }) => <CardItem verticle Data={item} />}
         numColumns={2}
+        bounces={false}
         contentContainerStyle={styles.flatlsitStyle}
         showsVerticalScrollIndicator={false}
       />

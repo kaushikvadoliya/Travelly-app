@@ -5,12 +5,17 @@ import Stars from '../Stars';
 
 type HotelProps = {
   Hotel: HotelType;
-  onPress: () => void;
+  onPress?: () => void;
 };
 
 const HotelItem = ({ Hotel, onPress }: HotelProps) => {
   return (
-    <Pressable onPress={() => onPress()} style={styles.container}>
+    <Pressable
+      onPress={() => {
+        if (onPress) onPress();
+      }}
+      style={styles.container}
+    >
       <ImageBackground
         borderRadius={20}
         style={styles.image}

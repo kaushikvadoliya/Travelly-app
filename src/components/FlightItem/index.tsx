@@ -8,12 +8,18 @@ import { Images } from '../../utils/Images';
 
 type Props = {
   flight: FlightTicket;
-  onPress: () => void;
+  onPress?: () => void;
 };
 
 const FlightItem = ({ flight, onPress }: Props) => {
   return (
-    <Pressable onPress={() => onPress()}>
+    <Pressable
+      onPress={() => {
+        if (onPress) {
+          onPress();
+        }
+      }}
+    >
       <View style={styles.firstContainer}>
         <NameValue name={flight.fromCode} value={flight.fromCity} />
         <Image source={Images.plane} style={styles.image} />

@@ -1,10 +1,6 @@
 import { StyleSheet } from 'react-native';
 
 const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    backgroundColor: '#f5f5f5',
-  },
   detailsContainer: {
     marginTop: 70,
     alignItems: 'center',
@@ -14,14 +10,13 @@ const styles = StyleSheet.create({
   text1: {
     fontSize: 27,
     fontWeight: '700',
+    textAlign: 'center',
   },
   text2: {
     fontSize: 18,
     fontWeight: '700',
   },
-  headerContainer: {
-    alignItems: 'center',
-  },
+
   buttonContainer: {
     alignItems: 'center',
     marginTop: 35,

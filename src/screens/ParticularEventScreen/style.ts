@@ -65,7 +65,7 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     marginTop: 20,
     lineHeight: 22,
-    color: '#414141',
+    color: color.lightGrey,
   },
   LocationText: {
     marginTop: 30,

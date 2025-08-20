@@ -1,4 +1,5 @@
 import { StyleSheet } from 'react-native';
+import { color } from '../../utils/color';
 
 const styles = StyleSheet.create({
   text: {
@@ -32,7 +33,7 @@ const styles = StyleSheet.create({
   text2: {
     fontSize: 17,
     fontWeight: '500',
-    color: '#317c77',
+    color: color.darkGreen,
   },
 });
 

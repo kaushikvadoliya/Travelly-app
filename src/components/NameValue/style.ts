@@ -6,6 +6,7 @@ const styles = StyleSheet.create({
     fontSize: 17,
     fontWeight: '500',
     marginTop: 2,
+    color: color.black,
   },
   name: {
     fontSize: 13,

@@ -11,6 +11,7 @@ const TopStackHotelsScreen = () => {
         data={hotelData}
         renderItem={({ item }) => <HotelItem Hotel={item} />}
         numColumns={2}
+        bounces={false}
         contentContainerStyle={styles.flatlsitStyle}
         showsVerticalScrollIndicator={false}
       />

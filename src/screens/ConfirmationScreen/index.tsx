@@ -9,11 +9,12 @@ import { color } from '../../utils/color';
 import styles from './style';
 import { Images } from '../../utils/Images';
 import PrimaryButton from '../../components/PrimaryButton';
-import { useNavigation } from '@react-navigation/native';
+import { NavigationProp, useNavigation } from '@react-navigation/native';
 import { Route } from '../../navigation/Route';
+import { BookingStackParams } from '../../navigation/types';
 
 const ConfirmationScreeen = () => {
-  const navigation = useNavigation<any>();
+  const navigation = useNavigation<any | NavigationProp<BookingStackParams>>();
   return (
     <>
       <Layout notScrolled>
@@ -41,7 +42,7 @@ const ConfirmationScreeen = () => {
         <PrimaryButton
           title="Return to Home"
           onPress={() => {
-            navigation.popToTop() || navigation.navigate(Route.Home);
+            navigation.replace(Route.AppStack);
           }}
         />
       </View>

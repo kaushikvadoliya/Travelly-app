@@ -10,6 +10,10 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     justifyContent: 'space-between',
   },
+  buttonStyle: {
+    width: '98%',
+    marginLeft: 10,
+  },
 });
 
 export default styles;

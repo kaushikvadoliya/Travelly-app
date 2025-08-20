@@ -4,7 +4,7 @@ import PrimaryButton from '../PrimaryButton';
 import styles from './style';
 
 type PriceType = {
-  price?: string;
+  price?: number;
   text?: string;
   onPress?: () => void;
 };

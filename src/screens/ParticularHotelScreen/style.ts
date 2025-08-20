@@ -43,20 +43,27 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     marginTop: 20,
     lineHeight: 22,
-    color: '#414141',
+    color: color.lightGrey,
   },
   descriptionContainer: {
     marginTop: 25,
   },
   buttonContainer: {
     paddingHorizontal: 16,
-    marginBottom: 36,
+    paddingBottom: 36,
+    paddingTop: 10,
     backgroundColor: color.backgroudcolor,
   },
   galleryText: {
     marginTop: 25,
     fontSize: 17,
     fontWeight: '700',
+  },
+  flatlist: {
+    gap: 10,
+    marginTop: 25,
+    marginBottom: 10,
+    paddingHorizontal: 10,
   },
 });
 

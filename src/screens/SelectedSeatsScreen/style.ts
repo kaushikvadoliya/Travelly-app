@@ -48,8 +48,8 @@ const styles = StyleSheet.create({
   seatContainer: {
     paddingHorizontal: 15,
     gap: 8,
-    marginTop: 25,
-    paddingBottom: Platform.OS === 'ios' ? 170 : 210,
+    marginTop: 20,
+    paddingBottom: Platform.OS === 'ios' ? 180 : 220,
   },
   rowContainer: {
     flexDirection: 'row',
@@ -70,6 +70,24 @@ const styles = StyleSheet.create({
     height: 30,
     width: Platform.OS === 'ios' ? 50 : 60,
     textAlign: 'center',
+  },
+  selected: {
+    backgroundColor: color.primary,
+    paddingHorizontal: 10,
+    borderRadius: 7,
+    paddingVertical: 4,
+  },
+  booked: {
+    backgroundColor: color.secondary,
+    paddingHorizontal: 10,
+    borderRadius: 7,
+    paddingVertical: 4,
+  },
+  available: {
+    backgroundColor: color.lightGreen,
+    paddingHorizontal: 10,
+    borderRadius: 7,
+    paddingVertical: 4,
   },
 });
 

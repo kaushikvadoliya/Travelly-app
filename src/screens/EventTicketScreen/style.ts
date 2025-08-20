@@ -6,6 +6,14 @@ const styles = StyleSheet.create({
     marginTop: 25,
     paddingHorizontal: 16,
   },
+  title: {
+    fontSize: 18,
+    fontWeight: '500',
+    letterSpacing: 1,
+    marginTop: 20,
+    marginBottom: 25,
+    color: color.black,
+  },
   image: {
     width: Platform.OS === 'ios' ? 200 : 250,
     paddingTop: 20,

@@ -1,4 +1,3 @@
-/* eslint-disable react-native/no-inline-styles */
 import React from 'react';
 import Layout from '../../components/Layout';
 import Filter from '../../components/Filter';
@@ -8,14 +7,15 @@ import { data1 } from '../../types/data';
 import CardItem from '../../components/CardItem';
 import { View } from 'react-native';
 import styles from './style';
-import { useNavigation } from '@react-navigation/native';
+import { NavigationProp, useNavigation } from '@react-navigation/native';
 import { Route } from '../../navigation/Route';
+import { BookingStackParams } from '../../navigation/types';
 
 const AllTrips = () => {
-  const navigation = useNavigation<any>();
+  const navigation = useNavigation<NavigationProp<BookingStackParams>>();
 
   return (
-    <Layout stickyHeaderIndices={[0]} notScrolled>
+    <Layout stickyHeaderIndices={[0]} notScrolled bounces={false}>
       <View>
         <Header back text="Trips" />
         <Filter
@@ -35,11 +35,9 @@ const AllTrips = () => {
             />
           )}
           numColumns={2}
-          contentContainerStyle={{
-            paddingBottom: 140,
-            gap: 25,
-          }}
+          contentContainerStyle={styles.flatlist}
           showsVerticalScrollIndicator={false}
+          bounces={false}
         />
       </View>
     </Layout>

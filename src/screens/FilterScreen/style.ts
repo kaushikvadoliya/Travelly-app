@@ -39,6 +39,9 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     gap: 15,
   },
+  slider: {
+    paddingHorizontal: 16,
+  },
 });
 
 export default styles;

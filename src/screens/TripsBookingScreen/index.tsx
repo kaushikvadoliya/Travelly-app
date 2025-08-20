@@ -4,8 +4,13 @@ import styles from './style';
 import { Image, Text, View } from 'react-native';
 import { Images } from '../../utils/Images';
 import Header from '../../components/Header';
-import { RouteProp, useNavigation, useRoute } from '@react-navigation/native';
-import { BookinStackParams } from '../../navigation/types';
+import {
+  NavigationProp,
+  RouteProp,
+  useNavigation,
+  useRoute,
+} from '@react-navigation/native';
+import { BookingStackParams } from '../../navigation/types';
 import Barcode from '../../components/Barcode';
 import PrimaryButton from '../../components/PrimaryButton';
 import NameValue from '../../components/NameValue';
@@ -13,9 +18,9 @@ import DashedLine from '../../components/DashedLine';
 import { Route } from '../../navigation/Route';
 
 const TripsBookingScreen = () => {
-  const route = useRoute<RouteProp<BookinStackParams, 'TripsBooking'>>();
+  const route = useRoute<RouteProp<BookingStackParams, 'TripsBooking'>>();
   const { item } = route.params;
-  const navigation = useNavigation<any>();
+  const navigation = useNavigation<NavigationProp<BookingStackParams>>();
 
   return (
     <>

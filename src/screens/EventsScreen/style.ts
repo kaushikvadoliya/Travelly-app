@@ -7,9 +7,10 @@ const styles = StyleSheet.create({
     marginBottom: 15,
   },
   container: {
-    marginBottom: 160,
+    paddingBottom: 150,
     paddingHorizontal: 6,
   },
+  flatlist: { gap: 25 },
 });
 
 export default styles;

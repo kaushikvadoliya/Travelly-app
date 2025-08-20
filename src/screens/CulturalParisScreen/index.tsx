@@ -1,7 +1,12 @@
 import { Image, Text, TouchableOpacity } from 'react-native';
 import React, { useState } from 'react';
-import { RouteProp, useNavigation, useRoute } from '@react-navigation/native';
-import { BookinStackParams } from '../../navigation/types';
+import {
+  NavigationProp,
+  RouteProp,
+  useNavigation,
+  useRoute,
+} from '@react-navigation/native';
+import { BookingStackParams } from '../../navigation/types';
 import Layout from '../../components/Layout';
 import Header from '../../components/Header';
 import styles from './style';
@@ -20,10 +25,10 @@ import { Route } from '../../navigation/Route';
 import { Images } from '../../utils/Images';
 
 const CulturalParisScreen = () => {
-  const route = useRoute<RouteProp<BookinStackParams, 'CulturalParis'>>();
+  const route = useRoute<RouteProp<BookingStackParams, 'CulturalParis'>>();
   const { item } = route.params;
   const [favourite, setFavourite] = useState(false);
-  const navigation = useNavigation<any>();
+  const navigation = useNavigation<NavigationProp<BookingStackParams>>();
   return (
     <>
       <Layout>
@@ -82,7 +87,7 @@ const CulturalParisScreen = () => {
       </Layout>
       <View style={styles.bookingContainer}>
         <BookingPrice
-          price="300"
+          price={300}
           text="Person"
           onPress={() => navigation.navigate(Route.TripsBooking, { item })}
         />

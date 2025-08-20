@@ -8,7 +8,7 @@ const styles = StyleSheet.create({
   container: {
     paddingHorizontal: 20,
     width: '100%',
-    backgroundColor: 'white',
+    backgroundColor: color.white,
     marginTop: 20,
     borderRadius: 20,
     alignItems: 'center',
@@ -18,38 +18,22 @@ const styles = StyleSheet.create({
   },
   text: {
     alignSelf: 'center',
-    fontSize: 17,
+    fontSize: 18,
     fontWeight: '500',
     letterSpacing: 1,
     marginVertical: 25,
-  },
-  dashed: {
-    borderWidth: 1,
-    borderStyle: 'dashed',
-    marginHorizontal: 16,
+    color: color.black,
   },
   barcodeContainer: {
-    // height: '40%',
     width: '100%',
-    backgroundColor: 'white',
+    backgroundColor: color.white,
     borderRadius: 20,
     padding: 20,
     flex: 1,
   },
-  heading: {
-    fontSize: 13,
-    color: color.darkGreen,
-    fontWeight: '600',
-  },
   detailsContainer: {
     paddingVertical: 25,
     gap: 25,
-  },
-  date: {
-    fontSize: 17,
-    fontWeight: '500',
-    marginTop: 2,
-    marginBottom: 30,
   },
   buttonContainer: {
     alignItems: 'center',

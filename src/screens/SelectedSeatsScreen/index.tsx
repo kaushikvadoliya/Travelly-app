@@ -1,24 +1,27 @@
-/* eslint-disable react-native/no-inline-styles */
 import React, { useState } from 'react';
 import Layout from '../../components/Layout';
 import Header from '../../components/Header';
 import ContinueContainer from '../../components/ContinueContainer';
-import { RouteProp, useNavigation, useRoute } from '@react-navigation/native';
+import {
+  NavigationProp,
+  RouteProp,
+  useNavigation,
+  useRoute,
+} from '@react-navigation/native';
 import { Route } from '../../navigation/Route';
 import { ScrollView, Text, TouchableOpacity, View } from 'react-native';
 import styles from './style';
-import { color } from '../../utils/color';
 import SelectedSeat from '../../components/SelectedSeat';
 import AvailableSeat from '../../components/AvailableSeat';
 import BookedSeat from '../../components/BookedSeat';
-import { BookinStackParams } from '../../navigation/types';
+import { BookingStackParams } from '../../navigation/types';
 
 const arr = new Array(10).fill(0).map((_, i) => i + 1);
 
 const SelectedSeatsScreen = () => {
-  const navigation = useNavigation<any>();
+  const navigation = useNavigation<NavigationProp<BookingStackParams>>();
   const [select, setSelect] = useState(1);
-  const route = useRoute<RouteProp<BookinStackParams, 'SelectedSeats'>>();
+  const route = useRoute<RouteProp<BookingStackParams, 'SelectedSeats'>>();
   const { item } = route.params;
   return (
     <>
@@ -45,40 +48,20 @@ const SelectedSeatsScreen = () => {
           </View>
           <View style={styles.nameContainer}>
             <View style={styles.miniContainer}>
-              <Text
-                style={{
-                  backgroundColor: color.primary,
-                  paddingHorizontal: 10,
-                  borderRadius: 7,
-                  paddingVertical: 4,
-                }}
-              />
+              <Text style={styles.selected} />
               <Text style={styles.nameText}>Selected</Text>
             </View>
             <View style={styles.miniContainer}>
-              <Text
-                style={{
-                  backgroundColor: color.secondary,
-                  paddingHorizontal: 10,
-                  paddingVertical: 4,
-                  borderRadius: 7,
-                }}
-              />
+              <Text style={styles.booked} />
               <Text style={styles.nameText}>Booked</Text>
             </View>
             <View style={styles.miniContainer}>
-              <Text
-                style={{
-                  backgroundColor: color.lightGreen,
-                  paddingHorizontal: 10,
-                  paddingVertical: 4,
-                  borderRadius: 7,
-                }}
-              />
+              <Text style={styles.available} />
               <Text style={styles.nameText}>Available</Text>
             </View>
           </View>
           <ScrollView
+            bounces={false}
             contentContainerStyle={styles.seatContainer}
             showsVerticalScrollIndicator={false}
           >

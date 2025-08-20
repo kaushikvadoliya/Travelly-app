@@ -6,10 +6,11 @@ import { View } from 'react-native';
 import styles from './style';
 import { color } from '../../utils/color';
 import PrimaryButton from '../../components/PrimaryButton';
-import { useNavigation } from '@react-navigation/native';
+import { NavigationProp, useNavigation } from '@react-navigation/native';
+import { SettingStackParams } from '../../navigation/types';
 
 const ReportanIssueScreen = () => {
-  const navigation = useNavigation<any>();
+  const navigation = useNavigation<NavigationProp<SettingStackParams>>();
   return (
     <>
       <Layout notScrolled>

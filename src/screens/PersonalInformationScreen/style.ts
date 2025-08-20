@@ -30,6 +30,9 @@ const styles = StyleSheet.create({
     paddingBottom: 15,
     backgroundColor: color.backgroudcolor,
   },
+  keyboardStyle: {
+    flex: 1,
+  },
 });
 
 export default styles;

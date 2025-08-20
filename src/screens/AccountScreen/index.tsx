@@ -99,6 +99,9 @@ const AccountScreen = () => {
           title="End Session"
           variant="destructive"
           icon={faRightFromBracket}
+          onPress={() =>
+            navigation.replace(Route.AuthStack, { screen: Route.Welcome })
+          }
         />
       </View>
     </>

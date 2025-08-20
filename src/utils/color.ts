@@ -14,4 +14,6 @@ export const color = {
   grey: '#a9a9a9',
   lightGrey: '#727272',
   silver: '#e5f3f3',
+  lightblue: '#00bfff',
+  red: 'red',
 };

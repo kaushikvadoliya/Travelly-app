@@ -1,4 +1,5 @@
 import { StyleSheet } from 'react-native';
+import { color } from '../../utils/color';
 
 const styles = StyleSheet.create({
   detailsContainer: {
@@ -26,13 +27,13 @@ const styles = StyleSheet.create({
   },
   otpText1: {
     fontSize: 15,
-    color: '#797979',
+    color: color.lightGrey,
     fontWeight: '500',
   },
   otpText2: {
     fontSize: 17,
     fontWeight: '500',
-    color: '#2c7e78',
+    color: color.darkGreen,
   },
   buttonContainer: {
     alignItems: 'center',

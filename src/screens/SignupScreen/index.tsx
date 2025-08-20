@@ -1,30 +1,33 @@
 import React from 'react';
 import { Text, TouchableOpacity, View } from 'react-native';
-import { useNavigation } from '@react-navigation/native';
+import { NavigationProp, useNavigation } from '@react-navigation/native';
 import styles from './style';
 import PrimaryIcon from '../../components/PrimaryIcon';
 import Orline from '../../components/Orline';
 import Icons from '../../components/Icons';
-import { Icon } from '../../utils/Icons';
 import { Route } from '../../navigation/Route';
 import Layout from '../../components/Layout';
 import Header from '../../components/Header';
+import { faEnvelope } from '@fortawesome/free-regular-svg-icons';
+import { faPhone } from '@fortawesome/free-solid-svg-icons/faPhone';
+import en from '../../translations/en';
+import { AuthStackParams } from '../../navigation/types';
 
 const SignupScreen = () => {
-  const navigation = useNavigation<any>();
+  const navigation = useNavigation<NavigationProp<AuthStackParams>>();
   return (
-    <Layout>
+    <Layout notScrolled>
       <Header pagination slide={1} back />
       <View style={styles.secondContainer}>
-        <Text style={styles.text}>Choose the sign up method</Text>
+        <Text style={styles.text}>{en.auth.chooseMethod}</Text>
 
         <View style={styles.buttonContainer}>
           <PrimaryIcon
-            icon={Icon.phone}
+            icon={faPhone}
             onPress={() => navigation.navigate(Route.EnterPhoneNumber)}
           />
           <PrimaryIcon
-            icon={Icon.email}
+            icon={faEnvelope}
             onPress={() => navigation.navigate(Route.EnterEmail)}
           />
         </View>
@@ -34,9 +37,9 @@ const SignupScreen = () => {
         <Icons />
       </View>
       <View style={styles.detailsContainer}>
-        <Text style={styles.text1}>Have an account?</Text>
+        <Text style={styles.text1}>{en.auth.haveAccount}</Text>
         <TouchableOpacity onPress={() => navigation.navigate(Route.Login)}>
-          <Text style={styles.text2}>Sign in</Text>
+          <Text style={styles.text2}>{en.auth.signIn}</Text>
         </TouchableOpacity>
       </View>
     </Layout>

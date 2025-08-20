@@ -23,7 +23,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
   },
   heartContainer: {
-    backgroundColor: 'white',
+    backgroundColor: color.white,
     padding: 6,
     borderRadius: 10,
   },
@@ -33,7 +33,7 @@ const styles = StyleSheet.create({
     color: color.primary,
   },
   title: {
-    fontSize: 1,
+    fontSize: 18,
     fontWeight: '700',
   },
   locationdateContainer: {
@@ -65,7 +65,7 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     marginTop: 20,
     lineHeight: 22,
-    color: '#414141',
+    color: color.lightGrey,
   },
   LocationText: {
     marginTop: 30,

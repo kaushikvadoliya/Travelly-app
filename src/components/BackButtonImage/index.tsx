@@ -1,8 +1,11 @@
-import { Image, TouchableOpacity } from 'react-native';
+import { TouchableOpacity } from 'react-native';
 import React from 'react';
 import styles from './style';
-import { Icon } from '../../utils/Icons';
 import { useNavigation } from '@react-navigation/native';
+import { FontAwesomeIcon } from '@fortawesome/react-native-fontawesome';
+import { faChevronLeft } from '@fortawesome/free-solid-svg-icons';
+import { IconProp } from '@fortawesome/fontawesome-svg-core';
+import { color } from '../../utils/color';
 
 const BackButton = () => {
   const navigation = useNavigation<any>();
@@ -12,7 +15,12 @@ const BackButton = () => {
   };
   return (
     <TouchableOpacity style={styles.backButton} onPress={backScreen}>
-      <Image style={styles.back} source={Icon.leftarrow} />
+      <FontAwesomeIcon
+        style={styles.back}
+        icon={faChevronLeft as IconProp}
+        size={25}
+        color={color.black}
+      />
     </TouchableOpacity>
   );
 };

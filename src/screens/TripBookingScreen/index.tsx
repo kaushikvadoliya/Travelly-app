@@ -8,13 +8,14 @@ import SmallInputField from '../../components/SmallInputField';
 import PeopleandChild from '../../components/PeopleandChild';
 import ButtonTabs from '../../components/ButtonTabs';
 import PrimaryButton from '../../components/PrimaryButton';
-import { useNavigation } from '@react-navigation/native';
+import { NavigationProp, useNavigation } from '@react-navigation/native';
 import { Route } from '../../navigation/Route';
 import { faUser } from '@fortawesome/free-regular-svg-icons';
 import { faChild } from '@fortawesome/free-solid-svg-icons';
+import { BookingParams } from '../../navigation/types';
 
 const TripBooking = () => {
-  const navigation = useNavigation<any>();
+  const navigation = useNavigation<NavigationProp<BookingParams>>();
   const [region, setRegion] = useState('Europe');
   const [location, setLocation] = useState('France');
   const [arrival, setArrival] = useState('Jun 02,2022');
@@ -69,7 +70,9 @@ const TripBooking = () => {
       <View style={styles.buttonContainer}>
         <PrimaryButton
           title="Search"
-          onPress={() => navigation.navigate(Route.AllTrips)}
+          onPress={() =>
+            navigation.navigate(Route.BookingStack, { screen: Route.AllTrips })
+          }
         />
       </View>
     </Layout>

@@ -10,7 +10,7 @@ export const panel: PanelProps[] = [
   },
   {
     id: 2,
-    title: 'Recomended',
+    title: 'Recommended',
   },
   {
     id: 3,
@@ -22,6 +22,6 @@ export const panel: PanelProps[] = [
   },
   {
     id: 5,
-    title: 'rating',
+    title: 'Rating',
   },
 ];

@@ -1,6 +1,7 @@
+/* eslint-disable react-native/no-inline-styles */
+/* eslint-disable react/no-unstable-nested-components */
 import React from 'react';
 import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
-import HomeScreen from '../screens/HomeScreen';
 import NotificationsScreen from '../screens/NotificationsScreen';
 import { FontAwesomeIcon } from '@fortawesome/react-native-fontawesome';
 import { faBell, faHome, faUser } from '@fortawesome/free-regular-svg-icons';
@@ -11,6 +12,8 @@ import { Route } from './Route';
 import { getFocusedRouteNameFromRoute } from '@react-navigation/native';
 import { color } from '../utils/color';
 import AccountStack from './AccountStack';
+import { Text } from 'react-native';
+import HomeStackNavigation from './HomeStackNavigation';
 
 const Tab = createBottomTabNavigator();
 
@@ -25,24 +28,20 @@ const AppStack = () => {
         tabBarItemStyle: {
           backgroundColor: color.yellow,
           borderColor: 'black',
-          borderRadius: 40,
+          borderRadius: 10,
           marginTop: 18,
+          height: '60%',
+        },
+        tabBarStyle: {
+          width: 'auto',
         },
         tabBarLabelPosition: 'beside-icon',
-        tabBarLabelStyle: {
-          fontWeight: '600',
-          fontSize: 15,
-        },
-
-        tabBarShowLabel: false,
       }}
     >
       <Tab.Screen
-        name={Route.Home}
-        component={HomeScreen}
+        name={Route.HomeStack}
+        component={HomeStackNavigation}
         options={{
-          title: 'Home',
-          // eslint-disable-next-line react/no-unstable-nested-components
           tabBarIcon: () => (
             <FontAwesomeIcon
               icon={faHome as IconProp}
@@ -50,13 +49,24 @@ const AppStack = () => {
               size={23}
             />
           ),
+          tabBarLabel: ({ focused }) =>
+            focused ? (
+              <Text
+                style={{
+                  fontWeight: '600',
+                  paddingLeft: 5,
+                }}
+              >
+                Home
+              </Text>
+            ) : undefined,
           tabBarStyle: {
             borderTopStartRadius: 20,
             borderTopEndRadius: 20,
-            backgroundColor: '#fefefe',
-            shadowOffset: { width: 5, height: 5 },
-            shadowOpacity: 0.1,
-            shadowColor: 'black',
+            shadowOffset: { width: 0, height: 0 },
+            shadowOpacity: 0.3,
+            shadowRadius: 3,
+            shadowColor: color.black,
           },
         }}
       />
@@ -94,12 +104,17 @@ const AppStack = () => {
               : {
                   borderTopStartRadius: 20,
                   borderTopEndRadius: 20,
-                  backgroundColor: '#fefefe',
-                  shadowOffset: { width: 5, height: 5 },
-                  shadowOpacity: 0.1,
-                  shadowColor: 'black',
+                  shadowOffset: { width: 0, height: 0 },
+                  shadowOpacity: 0.3,
+                  shadowRadius: 3,
+                  shadowColor: color.black,
                 },
-            // eslint-disable-next-line react/no-unstable-nested-components
+            tabBarLabel: ({ focused }) =>
+              focused ? (
+                <Text style={{ fontWeight: '600', paddingLeft: 5 }}>
+                  Booking
+                </Text>
+              ) : undefined,
             tabBarIcon: () => (
               <FontAwesomeIcon
                 icon={faTicket as IconProp}
@@ -115,7 +130,6 @@ const AppStack = () => {
         component={NotificationsScreen}
         options={{
           title: 'Notifications',
-          // eslint-disable-next-line react/no-unstable-nested-components
           tabBarIcon: () => (
             <FontAwesomeIcon
               icon={faBell as IconProp}
@@ -123,13 +137,19 @@ const AppStack = () => {
               size={23}
             />
           ),
+          tabBarLabel: ({ focused }) =>
+            focused ? (
+              <Text style={{ fontWeight: '600', paddingLeft: 5 }}>
+                Notifications
+              </Text>
+            ) : undefined,
           tabBarStyle: {
             borderTopStartRadius: 20,
             borderTopEndRadius: 20,
-            backgroundColor: '#fefefe',
-            shadowOffset: { width: 5, height: 5 },
-            shadowOpacity: 0.1,
-            shadowColor: 'black',
+            shadowOffset: { width: 0, height: 0 },
+            shadowOpacity: 0.3,
+            shadowRadius: 3,
+            shadowColor: color.black,
           },
         }}
       />
@@ -139,7 +159,6 @@ const AppStack = () => {
         component={AccountStack}
         options={{
           title: 'Account',
-          // eslint-disable-next-line react/no-unstable-nested-components
           tabBarIcon: () => (
             <FontAwesomeIcon
               icon={faUser as IconProp}
@@ -147,13 +166,17 @@ const AppStack = () => {
               size={23}
             />
           ),
+          tabBarLabel: ({ focused }) =>
+            focused ? (
+              <Text style={{ fontWeight: '600', paddingLeft: 5 }}>Account</Text>
+            ) : undefined,
           tabBarStyle: {
             borderTopStartRadius: 20,
             borderTopEndRadius: 20,
-            backgroundColor: '#fefefe',
-            shadowOffset: { width: 5, height: 5 },
-            shadowOpacity: 0.2,
-            shadowColor: 'black',
+            shadowOffset: { width: 0, height: 0 },
+            shadowOpacity: 0.3,
+            shadowRadius: 3,
+            shadowColor: color.black,
           },
         }}
       />

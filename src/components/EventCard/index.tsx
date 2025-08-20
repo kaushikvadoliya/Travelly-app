@@ -17,13 +17,18 @@ import { color } from '../../utils/color';
 
 type EventType = {
   event: Event;
-  onPress: () => void;
+  onPress?: () => void;
 };
 
 const EventCard = ({ event, onPress }: EventType) => {
   const [favourite, setFavourite] = useState(false);
   return (
-    <Pressable style={styles.container} onPress={() => onPress()}>
+    <Pressable
+      style={styles.container}
+      onPress={() => {
+        if (onPress) onPress();
+      }}
+    >
       <ImageBackground
         borderRadius={20}
         style={styles.image}
@@ -35,10 +40,10 @@ const EventCard = ({ event, onPress }: EventType) => {
             style={styles.heartContainer}
           >
             {!favourite && (
-              <FontAwesomeIcon icon={faHeart as IconProp} color="grey" />
+              <FontAwesomeIcon icon={faHeart as IconProp} color={color.grey} />
             )}
             {favourite && (
-              <FontAwesomeIcon icon={faHeart as IconProp} color="red" />
+              <FontAwesomeIcon icon={faHeart as IconProp} color={color.red} />
             )}
           </TouchableOpacity>
           <View style={styles.categoryContainer}>

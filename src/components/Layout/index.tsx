@@ -25,6 +25,7 @@ const Layout = ({
               styles.contenteContainerStyle,
               contentContainerStyle,
             ]}
+            bounces={false}
             showsVerticalScrollIndicator={false}
             showsHorizontalScrollIndicator={false}
             {...rest}

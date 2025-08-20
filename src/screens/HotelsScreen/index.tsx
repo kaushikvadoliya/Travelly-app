@@ -6,11 +6,12 @@ import { FlatList, View } from 'react-native';
 import styles from './style';
 import { hotelData } from '../../types/data';
 import HotelItem from '../../components/HotelItem';
-import { useNavigation } from '@react-navigation/native';
+import { NavigationProp, useNavigation } from '@react-navigation/native';
 import { Route } from '../../navigation/Route';
+import { BookingStackParams } from '../../navigation/types';
 
 const HotelsScreen = () => {
-  const navigation = useNavigation<any>();
+  const navigation = useNavigation<NavigationProp<BookingStackParams>>();
   return (
     <Layout stickyHeaderIndices={[0]} notScrolled>
       <View>
@@ -34,9 +35,9 @@ const HotelsScreen = () => {
           )}
           numColumns={2}
           keyExtractor={item => item.id.toString()}
-          // eslint-disable-next-line react-native/no-inline-styles
-          contentContainerStyle={{ gap: 25 }}
+          contentContainerStyle={styles.flatlsit}
           showsVerticalScrollIndicator={false}
+          bounces={false}
         />
       </View>
     </Layout>

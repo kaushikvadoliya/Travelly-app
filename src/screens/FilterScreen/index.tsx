@@ -18,10 +18,20 @@ import {
 import Sortby from '../../components/SortBy';
 import ResetDoneButton from '../../components/ResetDoneButton';
 import { RouteProp, useRoute } from '@react-navigation/native';
-import { BookinStackParams } from '../../navigation/types';
+import { BookingStackParams } from '../../navigation/types';
+import { Category } from '../TransportBookingScrren';
+
+export const dataArray: Category[] = [
+  { id: 1, icon: faCartShopping, name: 'Shopping', selected: false },
+  { id: 2, icon: faMugHot, name: 'Coffee', selected: true },
+  { id: 3, icon: faSnowflake, name: 'AC/Cold', selected: true },
+  { id: 4, icon: faSprayCanSparkles, name: 'Cleaning', selected: false },
+  { id: 5, icon: faUtensils, name: 'Food', selected: false },
+  { id: 6, icon: faWifi, name: 'Wi-Fi', selected: false },
+];
 
 const FilterScreen = () => {
-  const route = useRoute<RouteProp<BookinStackParams, 'Filters'>>();
+  const route = useRoute<RouteProp<BookingStackParams, 'Filters'>>();
   const { isTrip } = route.params;
   const [place, setPlace] = useState('Paris');
   const [arrival, setArrival] = useState('Jun 02,2022');
@@ -57,9 +67,7 @@ const FilterScreen = () => {
             />
           </View>
         )}
-        <View
-          style={isTrip ? styles.sliderContainer : { paddingHorizontal: 16 }}
-        >
+        <View style={isTrip ? styles.sliderContainer : styles.slider}>
           <Slider text="Price" />
         </View>
         <View style={styles.smallFiled}>
@@ -79,17 +87,7 @@ const FilterScreen = () => {
           </View>
         </View>
         <View style={styles.iconContainer}>
-          <FacilitiesIcon
-            text="Facilities"
-            iconArray={[
-              faMugHot,
-              faUtensils,
-              faWifi,
-              faSnowflake,
-              faCartShopping,
-              faSprayCanSparkles,
-            ]}
-          />
+          <FacilitiesIcon text="Facilities" iconArray={dataArray} />
         </View>
         <View style={styles.sortbyContainer}>
           <Sortby

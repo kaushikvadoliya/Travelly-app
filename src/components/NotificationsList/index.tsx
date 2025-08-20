@@ -11,6 +11,7 @@ const NotificationsList = () => {
       showsVerticalScrollIndicator={false}
       stickySectionHeadersEnabled={false}
       sections={notificationData}
+      bounces={false}
       renderSectionHeader={({ section: { title } }) => (
         <Text style={styles.header}>{title}</Text>
       )}

@@ -19,12 +19,11 @@ const PeopleandChild = ({ text, iconData }: Props) => {
       <Text style={styles.textlabel}>{text}</Text>
       <ScrollView horizontal>
         {iconData.map((item, index) => (
-          <View style={styles.container}>
+          <View style={styles.container} key={index}>
             <FontAwesomeIcon
-              key={index}
               icon={item.icon}
               size={20}
-              color={item.person ? color.darkGreen : '#727272'}
+              color={item.person ? color.darkGreen : color.lightGrey}
             />
             {item.person ? (
               <Text style={styles.text}>{item.person}</Text>

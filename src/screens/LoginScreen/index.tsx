@@ -3,27 +3,31 @@ import React from 'react';
 import PrimaryIcon from '../../components/PrimaryIcon';
 import Orline from '../../components/Orline';
 import Icons from '../../components/Icons';
-import { useNavigation } from '@react-navigation/native';
+import { NavigationProp, useNavigation } from '@react-navigation/native';
 import styles from './style';
-import { Icon } from '../../utils/Icons';
 import { Route } from '../../navigation/Route';
 import Layout from '../../components/Layout';
 import Header from '../../components/Header';
+import { faPhone } from '@fortawesome/free-solid-svg-icons/faPhone';
+import { faEnvelope } from '@fortawesome/free-regular-svg-icons';
+import { AuthStackParams } from '../../navigation/types';
+import en from '../../translations/en';
+
 const LoginScreen = () => {
-  const navigation = useNavigation<any>();
+  const navigation = useNavigation<NavigationProp<AuthStackParams>>();
   return (
     <Layout>
       <Header back />
       <View style={styles.secondContainer}>
-        <Text style={styles.text}>Choose the Login method</Text>
+        <Text style={styles.text}>{en.auth.chooseLogin}</Text>
 
         <View style={styles.buttonContainer}>
           <PrimaryIcon
-            icon={Icon.phone}
+            icon={faPhone}
             onPress={() => navigation.navigate(Route.LoginPhone)}
           />
           <PrimaryIcon
-            icon={Icon.email}
+            icon={faEnvelope}
             onPress={() => navigation.navigate(Route.LoginEmail)}
           />
         </View>
@@ -33,9 +37,9 @@ const LoginScreen = () => {
         <Icons />
       </View>
       <View style={styles.detailsContainer}>
-        <Text style={styles.text1}>Haven't account?</Text>
+        <Text style={styles.text1}>{en.auth.noAccount}</Text>
         <TouchableOpacity onPress={() => navigation.navigate(Route.Signup)}>
-          <Text style={styles.text2}>Sign Up</Text>
+          <Text style={styles.text2}>{en.auth.signUp}</Text>
         </TouchableOpacity>
       </View>
     </Layout>

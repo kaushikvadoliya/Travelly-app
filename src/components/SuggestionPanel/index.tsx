@@ -5,7 +5,7 @@ import styles from './style';
 import { Text } from 'react-native';
 
 const SuggestionPanel = () => {
-  const [active, setActive] = useState('');
+  const [active, setActive] = useState('Recommended');
 
   return (
     <ScrollView contentContainerStyle={styles.container} horizontal>

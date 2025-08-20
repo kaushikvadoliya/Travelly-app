@@ -1,28 +1,37 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import Layout from '../../components/Layout';
 import Header from '../../components/Header';
 import { View } from 'react-native';
 import LargeInputField from '../../components/largeInputField';
 import styles from './style';
 import FacilitiesIcon from '../../components/FacilitiesIcon';
-import {
-  faBook,
-  faFootball,
-  faMusic,
-  faPizzaSlice,
-} from '@fortawesome/free-solid-svg-icons';
-import { faPalette } from '@fortawesome/free-solid-svg-icons/faPalette';
+import { dataArray } from './data';
 import PrimaryButton from '../../components/PrimaryButton';
-import { useNavigation } from '@react-navigation/native';
+import { NavigationProp, useNavigation } from '@react-navigation/native';
 import { Route } from '../../navigation/Route';
+import { Event, events } from '../../types/data';
+import { BookingParams, BookingStackParams } from '../../navigation/types';
 
 const EventBookingScreen = () => {
-  const navigation = useNavigation<any>();
+  const navigation =
+    useNavigation<NavigationProp<BookingParams & BookingStackParams>>();
+  const [selected, setSelected] = useState<string[]>([]);
+  const [selectedEvent, setSelectedEvent] = useState<Event[]>([]);
+  console.log(selected);
+  const [city, setCity] = useState<string>('New York');
+  const [date, setDate] = useState<string>('Jun 05,2022');
 
-  const [city, setCity] = useState('New York');
-  const [date, setDate] = useState('Jun 05,2022');
+  useEffect(() => {
+    if (selected.length > 0) {
+      const data = events.filter(item => selected.includes(item.category));
+      setSelectedEvent(data);
+    } else {
+      setSelectedEvent(events);
+    }
+  }, [selected]);
+
   return (
-    <Layout>
+    <Layout notScrolled>
       <Header back text="Event Booking" />
       <View style={styles.container}>
         <LargeInputField
@@ -40,14 +49,20 @@ const EventBookingScreen = () => {
       </View>
       <View style={styles.secondContainer}>
         <FacilitiesIcon
-          iconArray={[faPizzaSlice, faFootball, faBook, faMusic, faPalette]}
+          iconArray={dataArray}
           text="Categories"
+          onChange={items => setSelected(items)}
         />
       </View>
       <View style={styles.buttonContainer}>
         <PrimaryButton
           title="Search"
-          onPress={() => navigation.navigate(Route.Events)}
+          onPress={() =>
+            navigation.navigate(Route.BookingStack, {
+              screen: Route.Events,
+              params: { selectedEvent },
+            })
+          }
         />
       </View>
     </Layout>

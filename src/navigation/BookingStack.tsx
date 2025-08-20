@@ -30,7 +30,6 @@ const BookingStack = () => {
     <Stack.Navigator
       screenOptions={{
         headerShown: false,
-        gestureEnabled: true,
         fullScreenGestureEnabled: true,
       }}
     >
@@ -40,7 +39,13 @@ const BookingStack = () => {
 
       <Stack.Screen name={Route.TripBooking} component={TripBooking} />
       <Stack.Screen name={Route.AllTrips} component={AllTrips} />
-      <Stack.Screen name={Route.Filters} component={FilterScreen} />
+      <Stack.Screen
+        name={Route.Filters}
+        component={FilterScreen}
+        options={{
+          fullScreenGestureEnabled: false,
+        }}
+      />
       <Stack.Screen
         name={Route.CulturalParis}
         component={CulturalParisScreen}
@@ -71,6 +76,9 @@ const BookingStack = () => {
       <Stack.Screen
         name={Route.TransportFilters}
         component={TransportFiltersScreen}
+        options={{
+          fullScreenGestureEnabled: false,
+        }}
       />
       <Stack.Screen
         name={Route.SelectedSeats}
@@ -84,6 +92,9 @@ const BookingStack = () => {
       <Stack.Screen
         name={Route.EventsFilters}
         component={EventsFiltersScreen}
+        options={{
+          fullScreenGestureEnabled: false,
+        }}
       />
       <Stack.Screen
         name={Route.ParticularEvent}

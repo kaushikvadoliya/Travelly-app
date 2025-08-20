@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-shadow */
 import React, { useState } from 'react';
 import Layout from '../../components/Layout';
 import Header from '../../components/Header';
@@ -9,9 +10,14 @@ import LargeInputField from '../../components/largeInputField';
 import SmallInputField from '../../components/SmallInputField';
 import DashedLine from '../../components/DashedLine';
 import PrimaryButton from '../../components/PrimaryButton';
-import { RouteProp, useNavigation, useRoute } from '@react-navigation/native';
+import {
+  NavigationProp,
+  RouteProp,
+  useNavigation,
+  useRoute,
+} from '@react-navigation/native';
 import { Route } from '../../navigation/Route';
-import { BookinStackParams } from '../../navigation/types';
+import { BookingStackParams } from '../../navigation/types';
 type imageType = {
   id: number;
   url: any;
@@ -34,8 +40,8 @@ const imageArray: imageType[] = [
 
 const PaymentScreen = () => {
   const [active, setActive] = useState(Images.masterCard);
-  const navigation = useNavigation<any>();
-  const route = useRoute<RouteProp<BookinStackParams, 'ParticularEvents'>>();
+  const navigation = useNavigation<NavigationProp<BookingStackParams>>();
+  const route = useRoute<RouteProp<BookingStackParams, 'ParticularEvent'>>();
   const { item } = route.params;
   const [card, setCard] = useState('8585 9595 7575 6565');
   const [date, setDate] = useState('08/24');

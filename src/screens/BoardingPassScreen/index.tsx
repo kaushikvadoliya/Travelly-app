@@ -6,16 +6,21 @@ import DashedLine from '../../components/DashedLine';
 import { Images } from '../../utils/Images';
 import styles from './style';
 import NameValue from '../../components/NameValue';
-import { BookinStackParams } from '../../navigation/types';
-import { RouteProp, useNavigation, useRoute } from '@react-navigation/native';
+import { BookingStackParams } from '../../navigation/types';
+import {
+  NavigationProp,
+  RouteProp,
+  useNavigation,
+  useRoute,
+} from '@react-navigation/native';
 import Barcode from '../../components/Barcode';
 import PrimaryButton from '../../components/PrimaryButton';
 import { Route } from '../../navigation/Route';
 
 const BoardingPassScreen = () => {
-  const route = useRoute<RouteProp<BookinStackParams, 'BoardingPass'>>();
+  const route = useRoute<RouteProp<BookingStackParams, 'BoardingPass'>>();
   const { item } = route.params;
-  const navigation = useNavigation<any>();
+  const navigation = useNavigation<NavigationProp<BookingStackParams>>();
 
   return (
     <>

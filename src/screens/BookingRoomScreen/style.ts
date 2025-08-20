@@ -1,5 +1,6 @@
 import { StyleSheet } from 'react-native';
 import { Platform } from 'react-native';
+import { color } from '../../utils/color';
 
 const styles = StyleSheet.create({
   image: {
@@ -16,7 +17,7 @@ const styles = StyleSheet.create({
     fontWeight: '700',
   },
   location: {
-    color: '#8b8b8b',
+    color: color.lightGrey,
   },
   starLocationContainer: {
     flexDirection: 'row',
@@ -32,7 +33,7 @@ const styles = StyleSheet.create({
   },
   countOfNights: {
     fontSize: 16,
-    color: '#727272',
+    color: color.lightGrey,
     fontWeight: '700',
     marginTop: 25,
   },

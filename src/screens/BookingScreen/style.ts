@@ -6,6 +6,7 @@ const styles = StyleSheet.create({
     marginTop: 25,
     marginBottom: 20,
   },
+  mainContainer: { paddingHorizontal: 16 },
 });
 
 export default styles;

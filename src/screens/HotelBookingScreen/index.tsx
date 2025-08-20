@@ -4,8 +4,13 @@ import Layout from '../../components/Layout';
 import Header from '../../components/Header';
 import { Images } from '../../utils/Images';
 import styles from './style';
-import { RouteProp, useNavigation, useRoute } from '@react-navigation/native';
-import { BookinStackParams } from '../../navigation/types';
+import {
+  NavigationProp,
+  RouteProp,
+  useNavigation,
+  useRoute,
+} from '@react-navigation/native';
+import { BookingStackParams } from '../../navigation/types';
 import NameValue from '../../components/NameValue';
 import Barcode from '../../components/Barcode';
 import DashedLine from '../../components/DashedLine';
@@ -13,9 +18,9 @@ import PrimaryButton from '../../components/PrimaryButton';
 import { Route } from '../../navigation/Route';
 
 const HotelBookingScreen = () => {
-  const route = useRoute<RouteProp<BookinStackParams, 'HotelBooking'>>();
+  const route = useRoute<RouteProp<BookingStackParams, 'HotelBooking'>>();
   const { item } = route.params;
-  const navigation = useNavigation<any>();
+  const navigation = useNavigation<NavigationProp<BookingStackParams>>();
 
   return (
     <>
@@ -24,7 +29,7 @@ const HotelBookingScreen = () => {
         <View style={styles.mainContainer}>
           <View style={styles.firstContainer}>
             <Image source={Images.hotels} style={styles.image} />
-            <Text>{item.title}</Text>
+            <Text style={styles.title}>{item.title}</Text>
           </View>
           <DashedLine />
           <View style={styles.secondContainer}>

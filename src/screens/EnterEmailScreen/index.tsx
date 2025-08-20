@@ -1,29 +1,29 @@
-import { View } from 'react-native';
+import { View, Text } from 'react-native';
 import React from 'react';
-import { Text } from 'react-native';
 import InputField from '../../components/InputField';
 import PrimaryButton from '../../components/PrimaryButton';
-import { useNavigation } from '@react-navigation/native';
+import { NavigationProp, useNavigation } from '@react-navigation/native';
 import styles from './style';
 import { Route } from '../../navigation/Route';
 import Layout from '../../components/Layout';
 import Header from '../../components/Header';
+import { AuthStackParams } from '../../navigation/types';
+import en from '../../translations/en';
 
 const EnterEmailScreen = () => {
-  const navigation = useNavigation<any>();
+  const navigation = useNavigation<NavigationProp<AuthStackParams>>();
+
   return (
     <Layout>
       <Header slide={2} back pagination />
       <View style={styles.detailsContainer}>
-        <Text style={styles.text1}>Enter the email address</Text>
-        <Text style={styles.text2}>
-          This is required for identity verificatiion
-        </Text>
+        <Text style={styles.text1}>{en.emailVerification.enterEmail}</Text>
+        <Text style={styles.text2}>{en.emailVerification.emailNote}</Text>
       </View>
       <View style={styles.secondContainer}>
-        <InputField placeHolder="Email" />
+        <InputField placeHolder={en.auth.email} />
         <PrimaryButton
-          title="send"
+          title={en.common.send}
           onPress={() => navigation.navigate(Route.SignupConfiguration)}
         />
       </View>

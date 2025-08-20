@@ -1,17 +1,20 @@
+/* eslint-disable react-native/no-inline-styles */
 import { FlatList, ScrollView, TouchableOpacity, View } from 'react-native';
 import React, { useState } from 'react';
 import { Text } from 'react-native';
 import styles from './style';
 import { FontAwesomeIcon } from '@fortawesome/react-native-fontawesome';
 import { color } from '../../utils/color';
-import { IconProp } from '@fortawesome/fontawesome-svg-core';
 import FacilitieCard from '../FacilitieCard';
+import { Category } from '../../screens/EventBookingScreen/data';
+import { IconProp } from '@fortawesome/fontawesome-svg-core';
 
 type FacilitieType = {
   text: string;
-  iconArray: any[];
+  iconArray: Category[];
   isTransport?: boolean;
-  defaultvalue?: any;
+  defaultvalue?: number;
+  onChange?: (value: string[]) => void;
 };
 
 const FacilitiesIcon = ({
@@ -19,16 +22,36 @@ const FacilitiesIcon = ({
   iconArray,
   defaultvalue,
   isTransport,
+  onChange,
 }: FacilitieType) => {
   const [click, setClick] = useState(defaultvalue);
+  const [selectedItems, setSelectedItems] = useState(iconArray);
+  const toggle = (id: number) => {
+    const update = selectedItems.map(item =>
+      item.id === id ? { ...item, selected: !item.selected } : item,
+    );
+    setSelectedItems(update);
+
+    const selectedIds = update
+      .filter(item => item.selected && item.id !== undefined)
+      .map(item => item.name as string);
+    onChange?.(selectedIds);
+  };
+
   return (
     <>
       <View>
         <Text style={isTransport ? styles.dark : styles.text}>{text}</Text>
         {!isTransport && (
           <FlatList
-            data={iconArray}
-            renderItem={({ item }) => <FacilitieCard icon={item} />}
+            data={selectedItems}
+            renderItem={({ item }) => (
+              <FacilitieCard
+                icon={item.icon}
+                select={item.selected as boolean}
+                onPress={() => toggle(item.id as number)}
+              />
+            )}
             showsHorizontalScrollIndicator={false}
             contentContainerStyle={{ gap: 17 }}
             horizontal
@@ -40,20 +63,22 @@ const FacilitiesIcon = ({
             showsHorizontalScrollIndicator={false}
             contentContainerStyle={{ gap: 17 }}
           >
-            {iconArray.map((item, index) => (
+            {iconArray.map(item => (
               <TouchableOpacity
-                key={index}
+                key={item.id}
                 style={
-                  click === item ? styles.activeButton : styles.inActiveButton
+                  click === item.id
+                    ? styles.activeButton
+                    : styles.inActiveButton
                 }
                 onPress={() => {
-                  setClick(item);
+                  setClick(item.id);
                 }}
               >
                 <FontAwesomeIcon
-                  icon={item as IconProp}
+                  icon={item.icon as IconProp}
                   size={25}
-                  color={click === item ? color.white : color.secondary}
+                  color={click === item.id ? color.white : color.secondary}
                 />
               </TouchableOpacity>
             ))}

@@ -2,33 +2,32 @@ import { View, Text, TouchableOpacity } from 'react-native';
 import React from 'react';
 import styles from './style';
 import PrimaryButton from '../../components/PrimaryButton';
-import { useNavigation } from '@react-navigation/native';
+import { NavigationProp, useNavigation } from '@react-navigation/native';
 import { Route } from '../../navigation/Route';
 import Layout from '../../components/Layout';
 import Header from '../../components/Header';
+import { AuthStackParams } from '../../navigation/types';
+import en from '../../translations/en';
 
 const ConfigurationScreen = () => {
-  const navigation = useNavigation<any>();
+  const navigation = useNavigation<NavigationProp<AuthStackParams>>();
   return (
     <Layout>
       <Header back />
       <View style={styles.detailsContainer}>
-        <View style={styles.headerContainer}>
-          <Text style={styles.text1}>Check your email for a</Text>
-          <Text style={styles.text1}>configuration link</Text>
-        </View>
-        <Text style={styles.text2}>We have send the link to your email</Text>
+        <Text style={styles.text1}>{en.emailVerification.checkEmail}</Text>
+        <Text style={styles.text2}>{en.emailVerification.linkNote}</Text>
       </View>
       <View style={styles.buttonContainer}>
         <PrimaryButton
-          title="Open email"
+          title={en.common.openEmail}
           onPress={() => navigation.navigate(Route.NewPassword)}
         />
       </View>
       <View style={styles.secondContainer}>
-        <Text style={styles.otpText1}>Didn't receive an configurtion link</Text>
+        <Text style={styles.otpText1}>{en.emailVerification.noLink}</Text>
         <TouchableOpacity>
-          <Text style={styles.otpText2}>Resend</Text>
+          <Text style={styles.otpText2}>{en.common.resend}</Text>
         </TouchableOpacity>
       </View>
     </Layout>

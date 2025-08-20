@@ -25,6 +25,7 @@ const styles = StyleSheet.create({
   valueText: {
     fontSize: 15,
     fontWeight: '800',
+    color: color.black,
   },
   buttonContainer: {
     alignItems: 'center',

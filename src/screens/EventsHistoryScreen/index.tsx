@@ -9,6 +9,7 @@ const EventsHistoryScreen = () => {
     <View style={styles.container}>
       <FlatList
         data={events}
+        bounces={false}
         showsVerticalScrollIndicator={false}
         contentContainerStyle={styles.flatlistStyle}
         renderItem={({ item }) => (

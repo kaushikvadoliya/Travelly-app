@@ -2,28 +2,30 @@ import { View, Text } from 'react-native';
 import React from 'react';
 import InputField from '../../components/InputField';
 import PrimaryButton from '../../components/PrimaryButton';
-import { useNavigation } from '@react-navigation/native';
+import { NavigationProp, useNavigation } from '@react-navigation/native';
 import styles from './style';
-import { Route } from '../../navigation/Route';
 import Layout from '../../components/Layout';
 import Header from '../../components/Header';
+import { MainStackParams } from '../../navigation/types';
+import { Route } from '../../navigation/Route';
+import en from '../../translations/en';
 
 const NewPasswordScreen = () => {
-  const navigation = useNavigation<any>();
+  const navigation = useNavigation<NavigationProp<MainStackParams>>();
   return (
     <Layout>
       <Header back />
       <View style={styles.detailsContainer}>
-        <Text style={styles.text1}>Enter a new password</Text>
-        <Text style={styles.text2}>We have send to code to your phone</Text>
+        <Text style={styles.text1}>{en.restorePassword.enterNewPassword}</Text>
+        <Text style={styles.text2}>{en.restorePassword.note}</Text>
       </View>
       <View style={styles.inputContainer}>
-        <InputField placeHolder="New password" />
-        <InputField placeHolder="Confirm new password" />
+        <InputField placeHolder={en.restorePassword.newPassword} />
+        <InputField placeHolder={en.restorePassword.confirmNewPassword} />
       </View>
       <View style={styles.buttonContainer}>
         <PrimaryButton
-          title="Save"
+          title={en.restorePassword.button}
           onPress={() => navigation.navigate(Route.AppStack)}
         />
       </View>

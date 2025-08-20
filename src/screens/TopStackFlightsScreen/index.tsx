@@ -10,10 +10,10 @@ const TopStackFlightsScreen = () => {
     <View style={styles.flatlistContainer}>
       <FlatList
         data={flightTickets}
+        bounces={false}
         renderItem={({ item }) => <FlightItem flight={item} />}
         showsVerticalScrollIndicator={false}
-        // eslint-disable-next-line react-native/no-inline-styles
-        contentContainerStyle={{ gap: 20 }}
+        contentContainerStyle={styles.flatlist}
       />
     </View>
   );

@@ -15,6 +15,14 @@ import {
 } from '@fortawesome/free-solid-svg-icons';
 import Sortby from '../../components/SortBy';
 import ResetDoneButton from '../../components/ResetDoneButton';
+import { Category } from '../TransportBookingScrren';
+
+export const dataArray: Category[] = [
+  { id: 1, icon: faMugHot, name: 'Coffee', selected: false },
+  { id: 2, icon: faUtensils, name: 'Food', selected: true },
+  { id: 3, icon: faWifi, name: 'Wi-Fi', selected: true },
+  { id: 4, icon: faSnowflake, name: 'AC/Cold', selected: false },
+];
 
 const TransportFiltersScreen = () => {
   const [from, setFrom] = useState('$50');
@@ -56,10 +64,7 @@ const TransportFiltersScreen = () => {
             </View>
           </View>
           <View style={styles.secondContainer}>
-            <FacilitiesIcon
-              iconArray={[faMugHot, faUtensils, faWifi, faSnowflake]}
-              text="Facilities"
-            />
+            <FacilitiesIcon iconArray={dataArray} text="Facilities" />
             <Sortby
               textArray={['Arrival Time', 'Departure Time', 'Price', 'Rating']}
               defaultValue="Price"

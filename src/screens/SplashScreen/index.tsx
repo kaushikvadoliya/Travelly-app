@@ -1,11 +1,11 @@
 import { Image } from 'react-native';
 import React, { useEffect } from 'react';
 import styles from './style';
-import { useNavigation } from '@react-navigation/native';
-// import { Route } from '../../navigation/Route'
+import { NavigationProp, useNavigation } from '@react-navigation/native';
+import { MainStackParams } from '../../navigation/types';
 
 const SplashScreen = () => {
-  const navigatin = useNavigation<any>();
+  const navigatin = useNavigation<NavigationProp<MainStackParams>>();
 
   useEffect(() => {
     setTimeout(() => {

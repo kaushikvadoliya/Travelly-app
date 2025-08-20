@@ -11,6 +11,7 @@ const TripsHistoryScreen = () => {
         data={data1}
         showsVerticalScrollIndicator={false}
         contentContainerStyle={styles.flatlistStyle}
+        bounces={false}
         renderItem={({ item }) => (
           <HistoryItem
             title={item.title}

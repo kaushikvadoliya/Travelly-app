@@ -1,18 +1,30 @@
-import { Platform, StyleSheet, View } from 'react-native';
-import React from 'react';
+import { Platform, Pressable, StyleSheet } from 'react-native';
+import React, { useState } from 'react';
 import { color } from '../../utils/color';
 
 const AvailableSeat = () => {
-  return <View style={styles.square} />;
+  const [select, setSelect] = useState(false);
+  return (
+    <Pressable
+      style={!select ? styles.squareselect : styles.squarenotSelect}
+      onPress={() => setSelect(!select)}
+    />
+  );
 };
 
 export default AvailableSeat;
 
 const styles = StyleSheet.create({
-  square: {
+  squareselect: {
     height: Platform.OS === 'ios' ? 50 : 60,
     width: Platform.OS === 'ios' ? 50 : 60,
     borderRadius: 10,
     backgroundColor: color.lightGreen,
+  },
+  squarenotSelect: {
+    height: Platform.OS === 'ios' ? 50 : 60,
+    width: Platform.OS === 'ios' ? 50 : 60,
+    borderRadius: 10,
+    backgroundColor: color.primary,
   },
 });

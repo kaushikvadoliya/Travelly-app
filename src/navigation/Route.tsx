@@ -69,4 +69,6 @@ export const Route = {
   Faq: 'Faq',
   TermOfUSe: 'TermOfUSe',
   PrivacyPolicy: 'PrivacyPolicy',
-};
+  BookingStack: 'BookingStack',
+  HomeStack: 'HomeStack',
+} as const;

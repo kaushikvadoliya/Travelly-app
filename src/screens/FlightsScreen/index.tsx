@@ -7,11 +7,13 @@ import styles from './style';
 import Filter from '../../components/Filter';
 import { flightTickets } from '../../types/data';
 import FlightItem from '../../components/FlightItem';
-import { useNavigation } from '@react-navigation/native';
+import { NavigationProp, useNavigation } from '@react-navigation/native';
 import { Route } from '../../navigation/Route';
+import { BookingStackParams } from '../../navigation/types';
 
 const FlightsScreen = () => {
-  const navigation = useNavigation<any>();
+  const navigation = useNavigation<NavigationProp<BookingStackParams>>();
+
   return (
     <Layout notScrolled>
       <Header back text="Flights" />
@@ -35,6 +37,7 @@ const FlightsScreen = () => {
           keyExtractor={item => item.id.toString()}
           showsVerticalScrollIndicator={false}
           contentContainerStyle={styles.flatList}
+          bounces={false}
         />
       </View>
     </Layout>

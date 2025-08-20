@@ -6,11 +6,12 @@ import { TouchableOpacity, View } from 'react-native';
 import styles from './style';
 import { color } from '../../utils/color';
 import { Images } from '../../utils/Images';
-import { useNavigation } from '@react-navigation/native';
+import { NavigationProp, useNavigation } from '@react-navigation/native';
 import { Route } from '../../navigation/Route';
+import { AccountStackParams } from '../../navigation/types';
 
 const PaymentandCardsScreen = () => {
-  const navigation = useNavigation<any>();
+  const navigation = useNavigation<NavigationProp<AccountStackParams>>();
   return (
     <Layout>
       <Header back text="Payment and Cards" />
@@ -40,7 +41,7 @@ const PaymentandCardsScreen = () => {
             cardType="Debit"
           />
           <TouchableOpacity
-            style={{ width: '98%', marginLeft: 10 }}
+            style={styles.buttonStyle}
             onPress={() => navigation.navigate(Route.AddCard)}
           >
             <PaymentCard color={color.darkGreen} addCard />

@@ -15,10 +15,6 @@ const styles = StyleSheet.create({
     fontSize: 18,
     fontWeight: '700',
   },
-  container: {
-    flex: 1,
-    backgroundColor: '#f5f5f5',
-  },
   inputContainer: {
     marginTop: '10%',
     alignItems: 'center',
@@ -29,10 +25,10 @@ const styles = StyleSheet.create({
     alignItems: 'center',
   },
   forgotSignupContainer: {
+    paddingHorizontal: 16,
     marginTop: '5%',
     flexDirection: 'row',
-    justifyContent: 'center',
-    gap: '22%',
+    justifyContent: 'space-between',
   },
   lineContainer: {
     marginTop: '35%',

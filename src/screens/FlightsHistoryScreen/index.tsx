@@ -12,6 +12,7 @@ const FlightsHistoryScreen = () => {
         data={flightTickets}
         showsVerticalScrollIndicator={false}
         contentContainerStyle={styles.flatlistStyle}
+        bounces={false}
         renderItem={({ item }) => (
           <HistoryItem
             title={item.airline}

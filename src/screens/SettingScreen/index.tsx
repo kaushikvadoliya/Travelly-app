@@ -15,11 +15,12 @@ import {
   faUserLock,
 } from '@fortawesome/free-solid-svg-icons';
 import { faBook } from '@fortawesome/free-solid-svg-icons/faBook';
-import { useNavigation } from '@react-navigation/native';
+import { NavigationProp, useNavigation } from '@react-navigation/native';
 import { Route } from '../../navigation/Route';
+import { SettingStackParams } from '../../navigation/types';
 
 const SettingScreeen = () => {
-  const navigation = useNavigation<any>();
+  const navigation = useNavigation<NavigationProp<SettingStackParams>>();
   return (
     <Layout notScrolled>
       <Header back text="Setting" />

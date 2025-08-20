@@ -22,15 +22,35 @@ import { faChild } from '@fortawesome/free-solid-svg-icons/faChild';
 import ButtonTabs from '../../components/ButtonTabs';
 import FacilitiesIcon from '../../components/FacilitiesIcon';
 import PrimaryButton from '../../components/PrimaryButton';
-import { useNavigation } from '@react-navigation/native';
+import { NavigationProp, useNavigation } from '@react-navigation/native';
 import { Route } from '../../navigation/Route';
+import { BookingParams } from '../../navigation/types';
+
+export type Category = {
+  id?: number;
+  name?: string;
+  icon?: any;
+  selected?: boolean;
+};
+
+export const dataArray: Category[] = [
+  { id: 1, name: 'Food', icon: faPlane, selected: false },
+  { id: 2, name: 'Sports', icon: faShip, selected: false },
+  { id: 3, name: 'Books', icon: faTrain, selected: false },
+  { id: 4, name: 'Music', icon: faBus, selected: false },
+];
 
 const TransportBookingScreen = () => {
-  const navigation = useNavigation<any>();
+  const navigation = useNavigation<NavigationProp<BookingParams>>();
   const [from, setfrom] = useState('New York (NYC)');
-  const [to, setTo] = useState('London (LDN))');
+  const [to, setTo] = useState('London (LDN)');
   const [arrival, setArrival] = useState('Jun 02,2022');
   const [departure, setDeparture] = useState('Jun 12,2022');
+
+  const toggle = () => {
+    setTo(from);
+    setfrom(to);
+  };
 
   return (
     <Layout>
@@ -66,7 +86,7 @@ const TransportBookingScreen = () => {
             />
           </View>
         </View>
-        <TouchableOpacity style={styles.icon}>
+        <TouchableOpacity style={styles.icon} onPress={toggle}>
           <FontAwesomeIcon
             icon={faUpDown as IconProp}
             size={20}
@@ -92,8 +112,8 @@ const TransportBookingScreen = () => {
         <View style={styles.fourthContainer}>
           <FacilitiesIcon
             text="Transport"
-            iconArray={[faPlane, faShip, faTrain, faBus]}
-            defaultvalue={faPlane}
+            iconArray={dataArray}
+            defaultvalue={1}
             isTransport
           />
         </View>
@@ -101,7 +121,11 @@ const TransportBookingScreen = () => {
       <View style={styles.buttonContainer}>
         <PrimaryButton
           title="Search"
-          onPress={() => navigation.navigate(Route.Flights)}
+          onPress={() =>
+            navigation.navigate(Route.BookingStack, {
+              screen: Route.Flights,
+            })
+          }
         />
       </View>
     </Layout>
