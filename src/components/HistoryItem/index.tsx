@@ -3,6 +3,7 @@ import React from 'react';
 import styles from './style';
 import DashedLine from '../DashedLine';
 import NameValue from '../NameValue';
+import en from '../../translations/en';
 
 type HistoryItemProps = {
   title?: string;
@@ -18,8 +19,8 @@ const HistoryItem = ({ title, location, date }: HistoryItemProps) => {
       </View>
       <DashedLine />
       <View style={styles.secondContainer}>
-        <NameValue name="Date" value={date as string} />
-        <NameValue name="Location" value={location as string} />
+        <NameValue name={en.common.date} value={date as string} />
+        <NameValue name={en.common.location} value={location as string} />
       </View>
     </View>
   );

@@ -2,6 +2,7 @@ import { ImageBackground, Pressable, Text, View } from 'react-native';
 import { HotelType } from '../../types/data';
 import styles from './style';
 import Stars from '../Stars';
+import en from '../../translations/en';
 
 type HotelProps = {
   Hotel: HotelType;
@@ -27,7 +28,9 @@ const HotelItem = ({ Hotel, onPress }: HotelProps) => {
         <View style={styles.detailsContainer}>
           <Text style={styles.title}>{Hotel.title}</Text>
           <Text style={styles.location}>{Hotel.location}</Text>
-          <Text style={styles.price}>${Hotel.price}/night</Text>
+          <Text style={styles.price}>
+            ${Hotel.price}/{en.common.night}
+          </Text>
         </View>
       </ImageBackground>
     </Pressable>

@@ -16,6 +16,7 @@ import {
 import Sortby from '../../components/SortBy';
 import ResetDoneButton from '../../components/ResetDoneButton';
 import { Category } from '../TransportBookingScrren';
+import en from '../../translations/en';
 
 export const dataArray: Category[] = [
   { id: 1, icon: faMugHot, name: 'Coffee', selected: false },
@@ -30,44 +31,44 @@ const TransportFiltersScreen = () => {
   return (
     <>
       <Layout>
-        <Header back text="Filters" />
+        <Header back text={en.transportFilterScreen.header} />
         <View style={styles.mainContainer}>
           <View style={styles.firstContainer}>
             <ButtonTabs
-              text="Departure"
+              text={en.common.departure}
               dark
-              data={['12AM - 06AM', '06AM - 12PM', '12PM - 06PM']}
-              defaultvalue="06AM - 12PM"
+              data={en.transportFilterScreen.departureoptions}
+              defaultvalue={en.transportFilterScreen.departuredefault}
             />
             <ButtonTabs
-              text="Arrival"
+              text={en.common.arrival}
               dark
-              data={['12AM - 06AM', '06AM - 12PM', '12PM - 06PM']}
-              defaultvalue="12AM - 06AM"
+              data={en.transportFilterScreen.arrivaloptions}
+              defaultvalue={en.transportFilterScreen.arrivaldefault}
             />
           </View>
           <View style={styles.sliderContainer}>
-            <Slider text="Price" />
+            <Slider text={en.common.price} />
             <View style={styles.smallFieldContainer}>
               <SmallInputField
-                fieldName="From"
+                fieldName={en.common.from}
                 value={from}
                 onChangeText={setFrom}
-                placeholder="From"
+                placeholder={en.common.from}
               />
               <SmallInputField
-                fieldName="To"
+                fieldName={en.common.to}
                 value={to}
                 onChangeText={setTo}
-                placeholder="To"
+                placeholder={en.common.to}
               />
             </View>
           </View>
           <View style={styles.secondContainer}>
-            <FacilitiesIcon iconArray={dataArray} text="Facilities" />
+            <FacilitiesIcon iconArray={dataArray} text={en.common.facilities} />
             <Sortby
-              textArray={['Arrival Time', 'Departure Time', 'Price', 'Rating']}
-              defaultValue="Price"
+              textArray={en.transportFilterScreen.options}
+              defaultValue={en.transportFilterScreen.default}
             />
           </View>
         </View>

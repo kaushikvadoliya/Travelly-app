@@ -16,6 +16,7 @@ import { Images } from '../../utils/Images';
 import Barcode from '../../components/Barcode';
 import PrimaryButton from '../../components/PrimaryButton';
 import { Route } from '../../navigation/Route';
+import en from '../../translations/en';
 
 const EventTicketScreen = () => {
   const route = useRoute<RouteProp<BookingStackParams, 'Payment'>>();
@@ -24,7 +25,7 @@ const EventTicketScreen = () => {
   return (
     <>
       <Layout>
-        <Header back text="Booking" />
+        <Header back text={en.common.booking} />
         <View style={styles.mainContainer}>
           <View style={styles.firstContainer}>
             <Image style={styles.image} source={Images.event} />
@@ -33,11 +34,11 @@ const EventTicketScreen = () => {
           <DashedLine />
           <View style={styles.secondContainer}>
             <View style={styles.upeerContainer}>
-              <NameValue name="Date" value={item.date} />
-              <NameValue name="Time" value={item.time} />
+              <NameValue name={en.common.time} value={item.date} />
+              <NameValue name={en.common.time} value={item.time} />
             </View>
             <View>
-              <NameValue name="Place" value={item.location} />
+              <NameValue name={en.common.place} value={item.location} />
             </View>
             <Barcode />
           </View>
@@ -45,7 +46,7 @@ const EventTicketScreen = () => {
       </Layout>
       <View style={styles.buttonContainer}>
         <PrimaryButton
-          title="Download Booking"
+          title={en.common.downloadBooking}
           onPress={() => navigation.navigate(Route.Confirmation)}
         />
       </View>

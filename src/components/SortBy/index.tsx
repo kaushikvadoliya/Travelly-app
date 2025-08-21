@@ -1,4 +1,3 @@
-/* eslint-disable react-native/no-inline-styles */
 import React, { useState } from 'react';
 import { ScrollView, Text, TouchableOpacity } from 'react-native';
 import { View } from 'react-native';
@@ -17,10 +16,8 @@ const Sortby = ({ textArray, defaultValue }: SortbyProps) => {
   const [active, setActive] = useState(defaultValue);
   return (
     <View>
-      <Text style={{ fontSize: 15, fontWeight: '700', marginBottom: 17 }}>
-        Sort By
-      </Text>
-      <ScrollView contentContainerStyle={{ rowGap: 10 }}>
+      <Text style={styles.sortText}>Sort By</Text>
+      <ScrollView contentContainerStyle={styles.scroll}>
         {textArray?.map(item => (
           <View style={styles.container}>
             <TouchableOpacity

@@ -16,6 +16,7 @@ import PeopleandChild from '../../components/PeopleandChild';
 import { faBed } from '@fortawesome/free-solid-svg-icons/faBed';
 import ContinueContainer from '../../components/ContinueContainer';
 import { Route } from '../../navigation/Route';
+import en from '../../translations/en';
 
 const BookingRoomScrren = () => {
   const route = useRoute<RouteProp<BookingStackParams, 'BookingRoom'>>();
@@ -24,7 +25,7 @@ const BookingRoomScrren = () => {
   return (
     <>
       <Layout>
-        <Header back text="Booking a room" />
+        <Header back text={en.bookingRoomScreen.title} />
         <View style={styles.container}>
           <Image style={styles.image} source={{ uri: item.image }} />
           <View style={styles.titleContainer}>
@@ -36,23 +37,25 @@ const BookingRoomScrren = () => {
           </View>
           <View style={styles.categoryContainer}>
             <ButtonTabs
-              text="Room Category"
-              data={['Family', 'Standard', 'Business', 'party']}
-              defaultvalue="Family"
+              text={en.bookingRoomScreen.roomCategory}
+              data={en.bookingRoomScreen.options}
+              defaultvalue={en.bookingRoomScreen.defaultValue}
             />
           </View>
           <PeopleandChild
-            text="Count of beds"
+            text={en.bookingRoomScreen.countBed}
             iconData={[{ icon: faBed, person: 2 }]}
           />
-          <Text style={styles.countOfNights}>Count of nights</Text>
+          <Text style={styles.countOfNights}>
+            {en.bookingRoomScreen.firstField}
+          </Text>
         </View>
       </Layout>
       <ContinueContainer
-        firstField="Countof nights"
-        secondField="Total price"
-        firstValue="10"
-        secondValue="$300.00"
+        firstField={en.bookingRoomScreen.firstField}
+        secondField={en.bookingRoomScreen.secondField}
+        firstValue={en.bookingRoomScreen.firstValue}
+        secondValue={en.bookingRoomScreen.secondValue}
         onPress={() => navigation.navigate(Route.HotelBooking, { item })}
       />
     </>

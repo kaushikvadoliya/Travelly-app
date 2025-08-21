@@ -2,6 +2,7 @@ import { Text, TouchableOpacity } from 'react-native';
 import React from 'react';
 import styles from './style';
 import { FontAwesomeIcon } from '@fortawesome/react-native-fontawesome';
+import { color } from '../../utils/color';
 
 type Variant = 'primary' | 'secondary' | 'inActive' | 'destructive';
 
@@ -42,7 +43,7 @@ const PrimaryButton = ({
       style={[styles.baseStyle, styles[variant]]}
       onPress={onPress}
     >
-      {icon && <FontAwesomeIcon icon={icon} size={20} color="red" />}
+      {icon && <FontAwesomeIcon icon={icon} size={20} color={color.red} />}
       <Text style={[styles.buttonText, getTextStyle()]}>{title}</Text>
     </TouchableOpacity>
   );

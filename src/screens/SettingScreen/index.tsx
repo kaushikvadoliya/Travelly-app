@@ -18,34 +18,43 @@ import { faBook } from '@fortawesome/free-solid-svg-icons/faBook';
 import { NavigationProp, useNavigation } from '@react-navigation/native';
 import { Route } from '../../navigation/Route';
 import { SettingStackParams } from '../../navigation/types';
+import en from '../../translations/en';
 
 const SettingScreeen = () => {
   const navigation = useNavigation<NavigationProp<SettingStackParams>>();
   return (
     <Layout notScrolled>
-      <Header back text="Setting" />
+      <Header back text={en.settingScreen.title} />
       <View style={styles.container}>
         <View style={styles.firstContainer}>
-          <Text style={styles.text}>System</Text>
-          <SettingOption title="Dark Mode" icon={faMoon} switchShow />
-          <SettingOption title="Notifications" icon={faBell} switchShow />
+          <Text style={styles.text}>{en.settingScreen.system}</Text>
           <SettingOption
-            title="Language"
+            title={en.settingScreen.darkMode}
+            icon={faMoon}
+            switchShow
+          />
+          <SettingOption
+            title={en.settingScreen.notifications}
+            icon={faBell}
+            switchShow
+          />
+          <SettingOption
+            title={en.settingScreen.language}
             icon={faGlobe}
             go
             onPress={() => navigation.navigate(Route.Language)}
           />
         </View>
         <View style={styles.firstContainer}>
-          <Text style={styles.text}>System</Text>
+          <Text style={styles.text}>{en.settingScreen.system}</Text>
           <SettingOption
-            title="Report an issue"
+            title={en.settingScreen.reportIssue}
             icon={faPen}
             go
             onPress={() => navigation.navigate(Route.ReportanIssue)}
           />
           <SettingOption
-            title="Support Center"
+            title={en.settingScreen.supportCenter}
             icon={faHeadphones}
             go
             onPress={() => navigation.navigate(Route.SupportCenter)}
@@ -54,27 +63,27 @@ const SettingScreeen = () => {
         <View style={styles.firstContainer}>
           <Text style={styles.text}>System</Text>
           <SettingOption
-            title="FAQ"
+            title={en.settingScreen.faq}
             icon={faCircleQuestion}
             go
             onPress={() => navigation.navigate(Route.Faq)}
           />
           <SettingOption
-            title="Term of Use"
+            title={en.settingScreen.terms}
             icon={faBook}
             go
             onPress={() => navigation.navigate(Route.TermOfUSe)}
           />
           <SettingOption
-            title="Privacy Policy"
+            title={en.settingScreen.privacy}
             icon={faUserLock}
             go
             onPress={() => navigation.navigate(Route.PrivacyPolicy)}
           />
           <SettingOption
-            title="Version"
+            title={en.settingScreen.version}
             icon={faExclamationCircle}
-            version="10.0.1"
+            version={en.settingScreen.current}
           />
         </View>
       </View>

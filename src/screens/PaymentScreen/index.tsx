@@ -18,6 +18,7 @@ import {
 } from '@react-navigation/native';
 import { Route } from '../../navigation/Route';
 import { BookingStackParams } from '../../navigation/types';
+import en from '../../translations/en';
 type imageType = {
   id: number;
   url: any;
@@ -49,7 +50,7 @@ const PaymentScreen = () => {
   return (
     <>
       <Layout>
-        <Header back text="Payment" />
+        <Header back text={en.paymentScreen.header} />
         <View style={styles.images}>
           {imageArray.map(item => (
             <TouchableOpacity
@@ -65,45 +66,47 @@ const PaymentScreen = () => {
           <LargeInputField
             value={card}
             onChangeText={setCard}
-            placeholder="Card Number"
-            fieldName="Card Number"
+            placeholder={en.paymentScreen.cardNumber}
+            fieldName={en.paymentScreen.cardNumber}
           />
           <View style={styles.smallFieldContainer}>
             <SmallInputField
-              fieldName="Date"
+              fieldName={en.common.date}
               value={date}
               onChangeText={setDate}
-              placeholder="Date"
+              placeholder={en.common.date}
             />
             <SmallInputField
-              fieldName="Cvv"
+              fieldName={en.paymentScreen.cvv}
               value={cvv}
               onChangeText={setCvv}
-              placeholder="Cvv"
+              placeholder={en.paymentScreen.cvv}
             />
           </View>
         </View>
         <View style={styles.secondContainer}>
           <View style={styles.upeerContainer}>
             <View style={styles.textcontainer}>
-              <Text style={styles.nameText}>Ticket Price</Text>
+              <Text style={styles.nameText}>
+                {en.paymentScreen.ticketPrice}
+              </Text>
               <Text style={styles.valueText}>${item.price}</Text>
             </View>
             <View style={styles.textcontainer}>
-              <Text style={styles.nameText}>Fare Tax</Text>
+              <Text style={styles.nameText}>{en.paymentScreen.fareTax}</Text>
               <Text style={styles.valueText}>${item.taxe}</Text>
             </View>
           </View>
           <DashedLine />
           <View style={styles.lowerContainer}>
-            <Text style={styles.nameText}>Total amount</Text>
+            <Text style={styles.nameText}>{en.paymentScreen.totalAmount}</Text>
             <Text style={styles.valueText}>${item.price + item.taxe}</Text>
           </View>
         </View>
       </Layout>
       <View style={styles.buttonContainer}>
         <PrimaryButton
-          title="Pay Ticket"
+          title={en.paymentScreen.payTicket}
           onPress={() => navigation.navigate(Route.EventTicket, { item })}
         />
       </View>

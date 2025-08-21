@@ -10,19 +10,20 @@ import FlightItem from '../../components/FlightItem';
 import { NavigationProp, useNavigation } from '@react-navigation/native';
 import { Route } from '../../navigation/Route';
 import { BookingStackParams } from '../../navigation/types';
+import en from '../../translations/en';
 
 const FlightsScreen = () => {
   const navigation = useNavigation<NavigationProp<BookingStackParams>>();
 
   return (
     <Layout notScrolled>
-      <Header back text="Flights" />
+      <Header back text={en.flightsScreen.header} />
       <View style={styles.mainContainer}>
         <View>
           <FlightDays />
         </View>
         <Filter
-          text="7 flighds available to New York to London"
+          text={en.flightsScreen.filter}
           style={styles.filter}
           onPress={() => navigation.navigate(Route.TransportFilters)}
         />

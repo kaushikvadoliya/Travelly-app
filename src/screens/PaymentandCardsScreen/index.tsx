@@ -9,36 +9,37 @@ import { Images } from '../../utils/Images';
 import { NavigationProp, useNavigation } from '@react-navigation/native';
 import { Route } from '../../navigation/Route';
 import { AccountStackParams } from '../../navigation/types';
+import en from '../../translations/en';
 
 const PaymentandCardsScreen = () => {
   const navigation = useNavigation<NavigationProp<AccountStackParams>>();
   return (
     <Layout>
-      <Header back text="Payment and Cards" />
+      <Header back text={en.paymentandCardScreen.header} />
       <View style={styles.mainContainer}>
         <View style={styles.container}>
           <PaymentCard
-            userName="Victoria Yoker"
+            userName={en.common.userName}
             color={color.visaColor}
-            cardNumber={'5142 2344 2343 2344'}
+            cardNumber={en.paymentandCardScreen.cardNumber}
             logo={Images.visaLogo}
-            cardType="Credit"
+            cardType={en.paymentandCardScreen.crdit}
           />
           <PaymentCard
-            userName="Victoria Yoker"
+            userName={en.common.userName}
             color={color.masterCardColor}
-            cardNumber={'3242 2764 7556 3455'}
+            cardNumber={en.paymentandCardScreen.cardNumber}
             logo={Images.masterCard}
-            cardType="Credit"
+            cardType={en.paymentandCardScreen.crdit}
           />
         </View>
         <View style={styles.container}>
           <PaymentCard
-            userName="Victoria Yoker"
+            userName={en.common.userName}
             color={color.paypalCard}
-            cardNumber={'0988 2434 6546 2345'}
+            cardNumber={en.paymentandCardScreen.cardNumber}
             logo={Images.payapl}
-            cardType="Debit"
+            cardType={en.paymentandCardScreen.debit}
           />
           <TouchableOpacity
             style={styles.buttonStyle}

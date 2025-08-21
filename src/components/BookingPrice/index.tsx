@@ -2,6 +2,7 @@ import { Text, View } from 'react-native';
 import React from 'react';
 import PrimaryButton from '../PrimaryButton';
 import styles from './style';
+import en from '../../translations/en';
 
 type PriceType = {
   price?: number;
@@ -17,7 +18,7 @@ const BookingPrice = ({ price, text, onPress }: PriceType) => {
         {text && <Text style={styles.text}>/{text}</Text>}
       </View>
       <View style={styles.button}>
-        <PrimaryButton title="Booking" onPress={onPress} />
+        <PrimaryButton title={en.common.booking} onPress={onPress} />
       </View>
     </View>
   );

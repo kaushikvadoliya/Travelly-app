@@ -5,11 +5,12 @@ import { View } from 'react-native';
 import styles from './style';
 import DropDown from '../../components/DropDown';
 import { faqData } from './data';
+import en from '../../translations/en';
 
 const FaqScreen = () => {
   return (
     <Layout notScrolled>
-      <Header back text="FAQ" />
+      <Header back text={en.faqScreen.header} />
       <View style={styles.mainContainer}>
         <DropDown
           title={faqData[0].title}

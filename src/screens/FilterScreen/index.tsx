@@ -20,6 +20,7 @@ import ResetDoneButton from '../../components/ResetDoneButton';
 import { RouteProp, useRoute } from '@react-navigation/native';
 import { BookingStackParams } from '../../navigation/types';
 import { Category } from '../TransportBookingScrren';
+import en from '../../translations/en';
 
 export const dataArray: Category[] = [
   { id: 1, icon: faCartShopping, name: 'Shopping', selected: false },
@@ -34,27 +35,27 @@ const FilterScreen = () => {
   const route = useRoute<RouteProp<BookingStackParams, 'Filters'>>();
   const { isTrip } = route.params;
   const [place, setPlace] = useState('Paris');
-  const [arrival, setArrival] = useState('Jun 02,2022');
-  const [departure, setDeparture] = useState('Jun 12,2022');
+  const [arrival, setArrival] = useState(en.common.arrivalTime);
+  const [departure, setDeparture] = useState(en.common.departureTime);
   const [from, setFrom] = useState('$50');
   const [to, setTo] = useState('$250');
 
   return (
     <>
       <Layout>
-        <Header back text="Filters" />
+        <Header back text={en.common.filters} />
         <View style={!isTrip ? styles.tripContainer : styles.container}>
           <LargeInputField
             value={arrival}
             onChangeText={setArrival}
-            fieldName="Arrival"
-            placeholder="Arrival"
+            fieldName={en.common.arrival}
+            placeholder={en.common.arrival}
           />
           <LargeInputField
             value={departure}
             onChangeText={setDeparture}
-            fieldName="Diparture"
-            placeholder="Departure"
+            fieldName={en.common.departure}
+            placeholder={en.common.departure}
           />
         </View>
         {isTrip && (
@@ -62,37 +63,37 @@ const FilterScreen = () => {
             <LargeInputField
               value={place}
               onChangeText={setPlace}
-              placeholder="Place"
-              fieldName="Place"
+              placeholder={en.common.place}
+              fieldName={en.common.place}
             />
           </View>
         )}
         <View style={isTrip ? styles.sliderContainer : styles.slider}>
-          <Slider text="Price" />
+          <Slider text={en.common.price} />
         </View>
         <View style={styles.smallFiled}>
           <View style={styles.smallFieldContainer}>
             <SmallInputField
-              fieldName="From"
+              fieldName={en.common.from}
               value={from}
               onChangeText={setFrom}
-              placeholder="From"
+              placeholder={en.common.from}
             />
             <SmallInputField
-              fieldName="To"
+              fieldName={en.common.to}
               value={to}
               onChangeText={setTo}
-              placeholder="To"
+              placeholder={en.common.to}
             />
           </View>
         </View>
         <View style={styles.iconContainer}>
-          <FacilitiesIcon text="Facilities" iconArray={dataArray} />
+          <FacilitiesIcon text={en.common.facilities} iconArray={dataArray} />
         </View>
         <View style={styles.sortbyContainer}>
           <Sortby
-            textArray={['Price', 'Rating', 'LowestFare']}
-            defaultValue="Price"
+            textArray={en.filterScreen.sortBy}
+            defaultValue={en.common.price}
           />
         </View>
       </Layout>

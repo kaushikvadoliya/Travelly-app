@@ -10,6 +10,7 @@ import styles from './style';
 import { NavigationProp, useNavigation } from '@react-navigation/native';
 import { Route } from '../../navigation/Route';
 import { BookingStackParams } from '../../navigation/types';
+import en from '../../translations/en';
 
 const AllTrips = () => {
   const navigation = useNavigation<NavigationProp<BookingStackParams>>();
@@ -17,9 +18,9 @@ const AllTrips = () => {
   return (
     <Layout stickyHeaderIndices={[0]} notScrolled bounces={false}>
       <View>
-        <Header back text="Trips" />
+        <Header back text={en.common.trips} />
         <Filter
-          text="9 trips available in paris"
+          text={en.allTrips.eightTripsAvailableInParis}
           onPress={() => navigation.navigate(Route.Filters, { isTrip: true })}
           style={styles.filter}
         />

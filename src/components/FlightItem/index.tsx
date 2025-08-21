@@ -5,6 +5,7 @@ import NameValue from '../NameValue';
 import styles from './style';
 import DashedLine from '../DashedLine';
 import { Images } from '../../utils/Images';
+import en from '../../translations/en';
 
 type Props = {
   flight: FlightTicket;
@@ -27,10 +28,10 @@ const FlightItem = ({ flight, onPress }: Props) => {
       </View>
       <DashedLine />
       <View style={styles.secondContainer}>
-        <NameValue name="Date" value={flight.date} />
-        <NameValue name="Departure" value={flight.departure} />
-        <NameValue name="Price" value={flight.price} />
-        <NameValue name="Number" value={flight.number} />
+        <NameValue name={en.common.date} value={flight.date} />
+        <NameValue name={en.common.departure} value={flight.departure} />
+        <NameValue name={en.common.price} value={flight.price} />
+        <NameValue name={en.common.number} value={flight.number} />
       </View>
     </Pressable>
   );

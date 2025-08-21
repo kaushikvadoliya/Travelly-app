@@ -9,13 +9,14 @@ import Layout from '../components/Layout';
 import Header from '../components/Header';
 import { color } from '../utils/color';
 import { Platform } from 'react-native';
+import en from '../translations/en';
 
 const Tab = createMaterialTopTabNavigator();
 
 const SavedStack = () => {
   return (
     <Layout notScrolled>
-      <Header back text="Saved" />
+      <Header back text={en.accountScreen.saved} />
       <Tab.Navigator
         screenOptions={{
           tabBarActiveTintColor: color.primary,
@@ -39,28 +40,28 @@ const SavedStack = () => {
           name={Route.TopStackTrips}
           component={TopStackTripsScreen}
           options={{
-            tabBarLabel: 'Trips',
+            tabBarLabel: en.common.trips,
           }}
         />
         <Tab.Screen
           name={Route.TopStackHotels}
           component={TopStackHotelsScreen}
           options={{
-            tabBarLabel: 'Hotels',
+            tabBarLabel: en.common.hotel,
           }}
         />
         <Tab.Screen
           name={Route.TopStackFlights}
           component={TopStackFlightsScreen}
           options={{
-            tabBarLabel: 'Transport',
+            tabBarLabel: en.common.transport,
           }}
         />
         <Tab.Screen
           name={Route.TopStackEvents}
           component={TopStackEventsScreen}
           options={{
-            tabBarLabel: 'Events',
+            tabBarLabel: en.common.events,
           }}
         />
       </Tab.Navigator>

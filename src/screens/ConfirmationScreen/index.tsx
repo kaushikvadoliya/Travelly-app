@@ -12,13 +12,14 @@ import PrimaryButton from '../../components/PrimaryButton';
 import { NavigationProp, useNavigation } from '@react-navigation/native';
 import { Route } from '../../navigation/Route';
 import { BookingStackParams } from '../../navigation/types';
+import en from '../../translations/en';
 
 const ConfirmationScreeen = () => {
   const navigation = useNavigation<any | NavigationProp<BookingStackParams>>();
   return (
     <>
       <Layout notScrolled>
-        <Header back text="Confirmation" />
+        <Header back text={en.confirmationScreen.title} />
         <View style={styles.mainContainer}>
           <View style={styles.iconContainer}>
             <FontAwesomeIcon
@@ -28,10 +29,10 @@ const ConfirmationScreeen = () => {
             />
           </View>
           <View style={styles.textContainer}>
-            <Text style={styles.doneText}>Done</Text>
+            <Text style={styles.doneText}>{en.common.done}</Text>
             <View style={styles.innerContainer}>
               <Text style={styles.text}>
-                Your ticket successfully downloaded
+                {en.confirmationScreen.yourTicket}
               </Text>
             </View>
           </View>
@@ -40,7 +41,7 @@ const ConfirmationScreeen = () => {
       </Layout>
       <View style={styles.buttonContainer}>
         <PrimaryButton
-          title="Return to Home"
+          title={en.confirmationScreen.returntoHome}
           onPress={() => {
             navigation.replace(Route.AppStack);
           }}

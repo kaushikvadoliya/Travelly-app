@@ -6,22 +6,21 @@ import { FontAwesomeIcon } from '@fortawesome/react-native-fontawesome';
 import { faEnvelope, faPhone } from '@fortawesome/free-solid-svg-icons';
 import { IconProp } from '@fortawesome/fontawesome-svg-core';
 import styles from './style';
+import en from '../../translations/en';
 
 const SupportCenterScreen = () => {
   return (
     <Layout>
-      <Header back text="Support Center" />
+      <Header back text={en.supportScreen.header} />
       <View style={styles.mainContainer}>
-        <Text style={styles.text}>
-          If you have any quetions or concerns, Please contact us
-        </Text>
+        <Text style={styles.text}>{en.supportScreen.description}</Text>
         <View style={styles.container}>
           <FontAwesomeIcon icon={faPhone as IconProp} size={22} />
-          <Text style={styles.text}>+38 (012) 345 67 89</Text>
+          <Text style={styles.text}>{en.supportScreen.phone}</Text>
         </View>
         <View style={styles.container}>
           <FontAwesomeIcon icon={faEnvelope as IconProp} size={22} />
-          <Text style={styles.text}>company.name@gmail.com</Text>
+          <Text style={styles.text}>{en.supportScreen.email}</Text>
         </View>
       </View>
     </Layout>

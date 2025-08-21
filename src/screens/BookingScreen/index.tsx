@@ -15,7 +15,11 @@ const BookingScreen = () => {
   const navigation = useNavigation<NavigationProp<BookingStackParams>>();
 
   const bookingOptions = [
-    { image: Images.trips, text: en.common.trips, route: Route.TripBooking },
+    {
+      image: Images.trips,
+      text: en.common.trips,
+      route: Route.TripBooking,
+    },
     {
       image: Images.hotels,
       text: en.common.hotel,
@@ -26,19 +30,23 @@ const BookingScreen = () => {
       text: en.common.transport,
       route: Route.TransportBooking,
     },
-    { image: Images.event, text: en.common.events, route: Route.EventBooking },
+    {
+      image: Images.event,
+      text: en.common.events,
+      route: Route.EventBooking,
+    },
   ];
 
   return (
     <Layout style={styles.mainContainer} bounces={false}>
       <Header text={en.common.booking} />
       <View style={styles.container}>
-        {bookingOptions.map((option, index) => (
+        {bookingOptions.map((item, index) => (
           <BookingButton
             key={index}
-            image={option.image}
-            text={option.text}
-            onPress={() => navigation.navigate(option.route)}
+            image={item.image}
+            text={item.text}
+            onPress={() => navigation.navigate(item.route)}
           />
         ))}
       </View>

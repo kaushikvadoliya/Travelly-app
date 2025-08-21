@@ -16,6 +16,7 @@ import Barcode from '../../components/Barcode';
 import DashedLine from '../../components/DashedLine';
 import PrimaryButton from '../../components/PrimaryButton';
 import { Route } from '../../navigation/Route';
+import en from '../../translations/en';
 
 const HotelBookingScreen = () => {
   const route = useRoute<RouteProp<BookingStackParams, 'HotelBooking'>>();
@@ -25,7 +26,7 @@ const HotelBookingScreen = () => {
   return (
     <>
       <Layout>
-        <Header back text="Booking" />
+        <Header back text={en.common.booking} />
         <View style={styles.mainContainer}>
           <View style={styles.firstContainer}>
             <Image source={Images.hotels} style={styles.image} />
@@ -33,14 +34,29 @@ const HotelBookingScreen = () => {
           </View>
           <DashedLine />
           <View style={styles.secondContainer}>
-            <NameValue name="Arrival" value="Jun 02,2022" />
-            <NameValue name="Departure" value="Jun 12 2022" />
+            <NameValue
+              name={en.common.arrival}
+              value={en.common.departureTime}
+            />
+            <NameValue
+              name={en.common.departure}
+              value={en.common.departureTime}
+            />
           </View>
           <DashedLine />
           <View style={styles.thirdContainer}>
-            <NameValue name="Residents" value="2 Adult & 1 Kid" />
-            <NameValue name="Room" value="Family" />
-            <NameValue name="Nights" value="10" />
+            <NameValue
+              name={en.apartmentBookingScreen.resident}
+              value={en.bookingHotelScreen.resident}
+            />
+            <NameValue
+              name={en.bookingHotelScreen.room}
+              value={en.bookingHotelScreen.family}
+            />
+            <NameValue
+              name={en.common.nights}
+              value={en.bookingHotelScreen.nights}
+            />
           </View>
           <View style={styles.barcodeContainer}>
             <Barcode />
@@ -49,7 +65,7 @@ const HotelBookingScreen = () => {
       </Layout>
       <View style={styles.buttonContainer}>
         <PrimaryButton
-          title="Download booking"
+          title={en.common.downloadBooking}
           onPress={() => navigation.navigate(Route.Confirmation)}
         />
       </View>

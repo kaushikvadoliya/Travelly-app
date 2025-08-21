@@ -23,6 +23,7 @@ import { faCalendar } from '@fortawesome/free-regular-svg-icons';
 import BookingPrice from '../../components/BookingPrice';
 import { Route } from '../../navigation/Route';
 import { Images } from '../../utils/Images';
+import en from '../../translations/en';
 
 const CulturalParisScreen = () => {
   const route = useRoute<RouteProp<BookingStackParams, 'CulturalParis'>>();
@@ -51,7 +52,7 @@ const CulturalParisScreen = () => {
                 <FontAwesomeIcon
                   icon={faHeart as IconProp}
                   size={20}
-                  color={favourite ? 'red' : 'darkgrey'}
+                  color={favourite ? color.red : color.grey}
                 />
               </TouchableOpacity>
             </View>
@@ -75,20 +76,20 @@ const CulturalParisScreen = () => {
             </View>
           </View>
           <View style={styles.detailsContainer}>
-            <Text style={styles.what}>What is included?</Text>
+            <Text style={styles.what}>{en.particularTripScreen.what}</Text>
             <Text style={styles.included}>{item.included}</Text>
             <Text style={styles.description} numberOfLines={4}>
               {item.description}
             </Text>
           </View>
-          <Text style={styles.LocationText}>Location</Text>
+          <Text style={styles.LocationText}>{en.common.location}</Text>
           <Image style={styles.mapImage} source={Images.map} />
         </View>
       </Layout>
       <View style={styles.bookingContainer}>
         <BookingPrice
           price={300}
-          text="Person"
+          text={en.common.person}
           onPress={() => navigation.navigate(Route.TripsBooking, { item })}
         />
       </View>

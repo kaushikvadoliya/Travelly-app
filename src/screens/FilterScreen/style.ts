@@ -2,17 +2,18 @@ import { StyleSheet } from 'react-native';
 import { color } from '../../utils/color';
 const styles = StyleSheet.create({
   container: {
-    marginVertical: 25,
+    marginTop: 25,
     paddingHorizontal: 16,
     gap: 18,
+    marginBottom: 35,
   },
   tripContainer: {
-    marginVertical: 25,
-    paddingHorizontal: 14,
+    marginTop: 25,
+    paddingHorizontal: 16,
     gap: 35,
   },
   place: {
-    paddingHorizontal: 14,
+    paddingHorizontal: 16,
   },
   sliderContainer: {
     marginTop: 35,
@@ -41,6 +42,7 @@ const styles = StyleSheet.create({
   },
   slider: {
     paddingHorizontal: 16,
+    marginTop: 35,
   },
 });
 

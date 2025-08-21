@@ -30,6 +30,7 @@ import { Route } from '../../navigation/Route';
 import { Category } from '../TransportBookingScrren';
 import { hotels } from './data';
 import GalleryItem from '../../components/GallaryItem';
+import en from '../../translations/en';
 
 export const dataArray: Category[] = [
   { id: 1, icon: faMugHot, name: 'Coffee', selected: false },
@@ -63,13 +64,13 @@ const ParticularHotelScreen = () => {
             <Text style={styles.location}>{item.location}</Text>
           </View>
           <View style={styles.facilitieContainer}>
-            <FacilitiesIcon text="Facilities" iconArray={dataArray} />
+            <FacilitiesIcon text={en.common.facilities} iconArray={dataArray} />
           </View>
           <View style={styles.descriptionContainer}>
-            <Text style={styles.description}>Description</Text>
+            <Text style={styles.description}>{en.common.description}</Text>
             <Text style={styles.text}>{item.description}</Text>
           </View>
-          <Text style={styles.galleryText}>Gallery</Text>
+          <Text style={styles.galleryText}>{en.common.gallery}</Text>
         </View>
         <View>
           <FlatList
@@ -85,7 +86,7 @@ const ParticularHotelScreen = () => {
       <View style={styles.buttonContainer}>
         <BookingPrice
           price={item.price as number}
-          text="night"
+          text={en.common.night}
           onPress={() => navigation.navigate(Route.BookingRoom, { item })}
         />
       </View>

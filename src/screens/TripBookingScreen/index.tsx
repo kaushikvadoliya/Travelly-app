@@ -13,63 +13,69 @@ import { Route } from '../../navigation/Route';
 import { faUser } from '@fortawesome/free-regular-svg-icons';
 import { faChild } from '@fortawesome/free-solid-svg-icons';
 import { BookingParams } from '../../navigation/types';
+import en from '../../translations/en';
 
 const TripBooking = () => {
   const navigation = useNavigation<NavigationProp<BookingParams>>();
   const [region, setRegion] = useState('Europe');
   const [location, setLocation] = useState('France');
-  const [arrival, setArrival] = useState('Jun 02,2022');
-  const [departure, setDeparture] = useState('Jun 12,2022');
+  const [arrival, setArrival] = useState(en.common.arrivalTime);
+  const [departure, setDeparture] = useState(en.common.departureTime);
+
   return (
     <Layout>
-      <Header text="Trip Booking" back={true} />
+      <Header text={en.tripBookingScreen.header} back={true} />
+
       <View style={styles.container}>
         <LargeInputField
           value={region}
-          placeholder="Region"
+          placeholder={en.tripBookingScreen.region}
           onChangeText={setRegion}
-          fieldName="Region"
+          fieldName={en.tripBookingScreen.region}
         />
         <LargeInputField
           value={location}
-          placeholder="Location"
+          placeholder={en.common.location}
           onChangeText={setLocation}
-          fieldName="Location"
+          fieldName={en.common.location}
         />
         <View style={styles.smallFieldContainer}>
           <SmallInputField
-            fieldName="Arival"
+            fieldName={en.common.arrival}
             value={arrival}
             onChangeText={setArrival}
-            placeholder="Arrival"
+            placeholder={en.common.arrival}
           />
           <SmallInputField
-            fieldName="Departure"
+            fieldName={en.common.departure}
             value={departure}
             onChangeText={setDeparture}
-            placeholder="Departure"
+            placeholder={en.common.departure}
           />
         </View>
       </View>
+
       <View style={styles.people}>
         <PeopleandChild
-          text="Passenger & Laggage"
+          text={en.common.passengerLuggage}
           iconData={[
             { icon: faUser, person: 2 },
             { icon: faChild, person: 1 },
           ]}
         />
       </View>
+
       <View style={styles.secondContainer}>
         <ButtonTabs
-          data={['Holiday', 'Weekends', 'Honeymoon trip']}
-          text="Type"
-          defaultvalue="Holiday"
+          data={en.tripBookingScreen.buttonTabs}
+          text={en.common.type}
+          defaultvalue={en.tripBookingScreen.buttonTabs[0]}
         />
       </View>
+
       <View style={styles.buttonContainer}>
         <PrimaryButton
-          title="Search"
+          title={en.common.search}
           onPress={() =>
             navigation.navigate(Route.BookingStack, { screen: Route.AllTrips })
           }

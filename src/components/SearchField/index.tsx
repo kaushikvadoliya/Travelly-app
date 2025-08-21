@@ -5,6 +5,8 @@ import { faSearch } from '@fortawesome/free-solid-svg-icons';
 import { IconProp } from '@fortawesome/fontawesome-svg-core';
 import styles from './style';
 import { TextInputProps } from 'react-native';
+import en from '../../translations/en';
+import { color } from '../../utils/color';
 
 type SearchProp = {
   onPress?: () => void;
@@ -16,13 +18,17 @@ const SearchField = ({ value, onPress, ...rest }: SearchProp) => {
     <View style={styles.container}>
       <TextInput
         style={styles.input}
-        placeholder="Search"
-        placeholderTextColor={'#929292'}
+        placeholder={en.common.search}
+        placeholderTextColor={color.grey}
         value={value}
         {...rest}
       />
       <TouchableOpacity style={styles.iconContainer} onPress={onPress}>
-        <FontAwesomeIcon icon={faSearch as IconProp} size={23} color="white" />
+        <FontAwesomeIcon
+          icon={faSearch as IconProp}
+          size={23}
+          color={color.white}
+        />
       </TouchableOpacity>
     </View>
   );

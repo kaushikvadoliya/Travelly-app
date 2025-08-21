@@ -25,6 +25,8 @@ import PrimaryButton from '../../components/PrimaryButton';
 import { NavigationProp, useNavigation } from '@react-navigation/native';
 import { Route } from '../../navigation/Route';
 import { BookingParams } from '../../navigation/types';
+import { color } from '../../utils/color';
+import en from '../../translations/en';
 
 export type Category = {
   id?: number;
@@ -44,8 +46,8 @@ const TransportBookingScreen = () => {
   const navigation = useNavigation<NavigationProp<BookingParams>>();
   const [from, setfrom] = useState('New York (NYC)');
   const [to, setTo] = useState('London (LDN)');
-  const [arrival, setArrival] = useState('Jun 02,2022');
-  const [departure, setDeparture] = useState('Jun 12,2022');
+  const [arrival, setArrival] = useState(en.common.arrivalTime);
+  const [departure, setDeparture] = useState(en.common.departureTime);
 
   const toggle = () => {
     setTo(from);
@@ -54,35 +56,35 @@ const TransportBookingScreen = () => {
 
   return (
     <Layout>
-      <Header back text="Transport Booking" />
+      <Header back text={en.transportBooking.title} />
       <View style={styles.mainContainer}>
         <View style={styles.firstContainer}>
           <LargeInputField
             value={from}
-            placeholder="From"
+            placeholder={en.common.from}
             onChangeText={setfrom}
-            fieldName="From"
+            fieldName={en.common.from}
           />
           <LargeInputField
             value={to}
-            placeholder="To"
-            fieldName="To"
+            placeholder={en.common.to}
+            fieldName={en.common.to}
             onChangeText={setTo}
           />
         </View>
         <View style={styles.secondContainer}>
           <View style={styles.smallFieldContainer}>
             <SmallInputField
-              fieldName="Arrival"
+              fieldName={en.common.arrival}
               value={arrival}
               onChangeText={setArrival}
-              placeholder="Arrival"
+              placeholder={en.common.arrival}
             />
             <SmallInputField
-              fieldName="Departure"
+              fieldName={en.common.departure}
               value={departure}
               onChangeText={setDeparture}
-              placeholder="Departure"
+              placeholder={en.common.departure}
             />
           </View>
         </View>
@@ -90,12 +92,12 @@ const TransportBookingScreen = () => {
           <FontAwesomeIcon
             icon={faUpDown as IconProp}
             size={20}
-            color="white"
+            color={color.white}
           />
         </TouchableOpacity>
         <View style={styles.thirdContainer}>
           <PeopleandChild
-            text="Passenger & Luggage"
+            text={en.common.passengerLuggage}
             iconData={[
               { icon: faUser, person: 1 },
               { icon: faChild },
@@ -105,13 +107,13 @@ const TransportBookingScreen = () => {
           />
         </View>
         <ButtonTabs
-          text="Class"
-          data={['Economy', 'Bussiness']}
-          defaultvalue="Bussiness"
+          text={en.transportBooking.label}
+          data={en.transportBooking.options}
+          defaultvalue={en.transportBooking.defaultValue}
         />
         <View style={styles.fourthContainer}>
           <FacilitiesIcon
-            text="Transport"
+            text={en.common.transport}
             iconArray={dataArray}
             defaultvalue={1}
             isTransport
@@ -120,7 +122,7 @@ const TransportBookingScreen = () => {
       </View>
       <View style={styles.buttonContainer}>
         <PrimaryButton
-          title="Search"
+          title={en.common.search}
           onPress={() =>
             navigation.navigate(Route.BookingStack, {
               screen: Route.Flights,

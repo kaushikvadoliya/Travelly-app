@@ -9,6 +9,7 @@ import PrimaryButton from '../../components/PrimaryButton';
 import { Images } from '../../utils/Images';
 import { NavigationProp, useNavigation } from '@react-navigation/native';
 import { AccountStackParams } from '../../navigation/types';
+import en from '../../translations/en';
 
 const AddCardScreen = () => {
   const [cardNumber, setCardNumber] = useState('');
@@ -18,7 +19,7 @@ const AddCardScreen = () => {
   return (
     <>
       <Layout>
-        <Header back text="Add Card" />
+        <Header back text={en.addCardScreen.header} />
         <View style={styles.mainContainer}>
           <View style={styles.firstContainer}>
             {cardNumber && (
@@ -27,10 +28,10 @@ const AddCardScreen = () => {
                 <View style={styles.inputwidth}>
                   <LargeInputField
                     textContentType="dateTime"
-                    fieldName="Card Number"
+                    fieldName={en.addCardScreen.cardNumber}
                     value={cardNumber}
                     onChangeText={setCardNumber}
-                    placeholder="Card Number"
+                    placeholder={en.addCardScreen.cardNumber}
                     maxLength={12}
                   />
                 </View>
@@ -38,25 +39,25 @@ const AddCardScreen = () => {
             )}
             {!cardNumber && (
               <LargeInputField
-                fieldName="Card Number"
+                fieldName={en.addCardScreen.cardNumber}
                 value={cardNumber}
                 onChangeText={setCardNumber}
-                placeholder="Card Number"
+                placeholder={en.addCardScreen.cardNumber}
                 maxLength={12}
               />
             )}
           </View>
           <View style={styles.secondContainer}>
             <SmallInputField
-              placeholder="Expiry Date"
-              fieldName="Expiry Date"
+              placeholder={en.addCardScreen.expiryDate}
+              fieldName={en.addCardScreen.expiryDate}
               maxLength={4}
               value={date}
               onChangeText={setDate}
             />
             <SmallInputField
-              placeholder="CVV"
-              fieldName="CVV"
+              placeholder={en.addCardScreen.cvv}
+              fieldName={en.addCardScreen.cvv}
               maxLength={3}
               value={cvv}
               onChangeText={setCvv}
@@ -66,7 +67,7 @@ const AddCardScreen = () => {
       </Layout>
       <View style={styles.buttonContainer}>
         <PrimaryButton
-          title="Save"
+          title={en.common.save}
           variant={
             cardNumber.length > 11 && date.length > 3 && cvv.length > 2
               ? 'primary'
@@ -75,7 +76,7 @@ const AddCardScreen = () => {
           onPress={() => {
             cardNumber && date && cvv
               ? navigation.goBack()
-              : Alert.alert('enter the all field');
+              : Alert.alert(en.addCardScreen.fillAll);
           }}
         />
       </View>

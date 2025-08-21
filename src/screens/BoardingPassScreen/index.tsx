@@ -16,6 +16,7 @@ import {
 import Barcode from '../../components/Barcode';
 import PrimaryButton from '../../components/PrimaryButton';
 import { Route } from '../../navigation/Route';
+import en from '../../translations/en';
 
 const BoardingPassScreen = () => {
   const route = useRoute<RouteProp<BookingStackParams, 'BoardingPass'>>();
@@ -25,7 +26,7 @@ const BoardingPassScreen = () => {
   return (
     <>
       <Layout>
-        <Header back text="Boarding Pass" />
+        <Header back text={en.boardingPassScreen.header} />
         <View style={styles.mainContainer}>
           <View style={styles.firstContainer}>
             <Image style={styles.image} source={Images.boardingPass} />
@@ -39,17 +40,29 @@ const BoardingPassScreen = () => {
               <NameValue name={item.toCode} value={item.toCity} />
             </View>
             <View style={styles.lowerContainer}>
-              <NameValue name="Date" value={item.date} />
-              <NameValue name="Departure" value={item.departure} />
+              <NameValue name={en.common.date} value={item.date} />
+              <NameValue name={en.common.departure} value={item.departure} />
             </View>
           </View>
           <DashedLine />
           <View style={styles.thirdContainer}>
             <View style={styles.upperContainer}>
-              <NameValue name="Passenger" value={item.passenger as string} />
-              <NameValue name="Ticket" value={item.ticket as string} />
-              <NameValue name="Class" value={item.class as string} />
-              <NameValue name="Seat" value={item.seat as string} />
+              <NameValue
+                name={en.boardingPassScreen.passenger}
+                value={item.passenger as string}
+              />
+              <NameValue
+                name={en.boardingPassScreen.ticket}
+                value={item.ticket as string}
+              />
+              <NameValue
+                name={en.boardingPassScreen.class}
+                value={item.class as string}
+              />
+              <NameValue
+                name={en.boardingPassScreen.seat}
+                value={item.seat as string}
+              />
             </View>
             <Barcode />
           </View>
@@ -57,7 +70,7 @@ const BoardingPassScreen = () => {
       </Layout>
       <View style={styles.buttonContainer}>
         <PrimaryButton
-          title="Download Ticket"
+          title={en.boardingPassScreen.button}
           onPress={() => {
             navigation.navigate(Route.Confirmation);
           }}

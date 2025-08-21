@@ -12,6 +12,7 @@ import { FontAwesomeIcon } from '@fortawesome/react-native-fontawesome';
 import { faHeart, faStar } from '@fortawesome/free-solid-svg-icons';
 import { IconProp } from '@fortawesome/fontawesome-svg-core';
 import { color } from '../../utils/color';
+import en from '../../translations/en';
 
 type DataProps = {
   Data: TravelCardItem;
@@ -40,10 +41,10 @@ const CardItem = ({ Data, verticle, onPress }: DataProps) => {
             style={styles.heartContainer}
           >
             {!favourite && (
-              <FontAwesomeIcon icon={faHeart as IconProp} color="grey" />
+              <FontAwesomeIcon icon={faHeart as IconProp} color={color.grey} />
             )}
             {favourite && (
-              <FontAwesomeIcon icon={faHeart as IconProp} color="red" />
+              <FontAwesomeIcon icon={faHeart as IconProp} color={color.red} />
             )}
           </TouchableOpacity>
           <View style={styles.ratingContainer}>
@@ -54,7 +55,10 @@ const CardItem = ({ Data, verticle, onPress }: DataProps) => {
         <View style={styles.container}>
           <Text style={styles.title}>{Data.title}</Text>
           <Text style={styles.title}>{Data.location}</Text>
-          <Text style={styles.price}>Starting at {Data.price}</Text>
+          <Text style={styles.price}>
+            {en.common.startingat}
+            {Data.price}
+          </Text>
         </View>
       </ImageBackground>
     </Pressable>

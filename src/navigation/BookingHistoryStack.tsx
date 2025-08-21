@@ -9,13 +9,14 @@ import TripsHistoryScreen from '../screens/TripsHistoryScreen';
 import HotelsHistoryScreen from '../screens/HotelsHistoryScreen';
 import FlightsHistoryScreen from '../screens/FlightsHistoryScreen';
 import EventsHistoryScreen from '../screens/EventsHistoryScreen';
+import en from '../translations/en';
 
 const Tab = createMaterialTopTabNavigator();
 
 const BookingHistoryStack = () => {
   return (
     <Layout notScrolled>
-      <Header back text="Booking History" />
+      <Header back text={en.accountScreen.bookingHistory} />
       <Tab.Navigator
         screenOptions={{
           tabBarActiveTintColor: color.primary,
@@ -39,28 +40,28 @@ const BookingHistoryStack = () => {
           name={Route.TripsHistory}
           component={TripsHistoryScreen}
           options={{
-            tabBarLabel: 'Trips',
+            tabBarLabel: en.common.trips,
           }}
         />
         <Tab.Screen
           name={Route.HotelsHistroy}
           component={HotelsHistoryScreen}
           options={{
-            tabBarLabel: 'Hotels',
+            tabBarLabel: en.common.hotel,
           }}
         />
         <Tab.Screen
           name={Route.FlightsHistory}
           component={FlightsHistoryScreen}
           options={{
-            tabBarLabel: 'Transport',
+            tabBarLabel: en.common.transport,
           }}
         />
         <Tab.Screen
           name={Route.EventsHistory}
           component={EventsHistoryScreen}
           options={{
-            tabBarLabel: 'Events',
+            tabBarLabel: en.common.events,
           }}
         />
       </Tab.Navigator>

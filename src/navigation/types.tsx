@@ -41,6 +41,7 @@ export type BookingStackParams = {
   EventBooking: undefined;
   Events: {
     selectedEvent: Event[];
+    length: number;
   };
   EventsFilters: undefined;
   ParticularEvent: {

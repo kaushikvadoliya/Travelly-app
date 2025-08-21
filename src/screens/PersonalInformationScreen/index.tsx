@@ -12,6 +12,7 @@ import LargeInputField from '../../components/largeInputField';
 import PrimaryButton from '../../components/PrimaryButton';
 import { NavigationProp, useNavigation } from '@react-navigation/native';
 import { AccountStackParams } from '../../navigation/types';
+import en from '../../translations/en';
 const PersonalInformationScreen = () => {
   const naviigation = useNavigation<NavigationProp<AccountStackParams>>();
   const [firstName, setFirstName] = useState('Victoria');
@@ -25,7 +26,7 @@ const PersonalInformationScreen = () => {
         behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
       >
         <Layout>
-          <Header back text="Personal Information" />
+          <Header back text={en.accountScreen.personalInformation} />
           <View style={styles.container}>
             <Image style={styles.image} source={Images.user} />
             <View style={styles.iconContainer}>
@@ -40,33 +41,33 @@ const PersonalInformationScreen = () => {
             <LargeInputField
               value={firstName}
               onChangeText={setFirstName}
-              placeholder="First Name"
-              fieldName="First Name"
+              placeholder={en.signupForm.firstName}
+              fieldName={en.signupForm.firstName}
             />
             <LargeInputField
               value={lastName}
               onChangeText={setLastName}
-              fieldName="Last Name"
-              placeholder="Last Name"
+              fieldName={en.signupForm.lastName}
+              placeholder={en.signupForm.lastName}
             />
             <LargeInputField
               value={phone}
-              fieldName="Phone"
+              fieldName={en.auth.phone}
               onChangeText={setPhone}
-              placeholder="Phone"
+              placeholder={en.auth.phone}
             />
             <LargeInputField
               value={email}
               onChangeText={setEmail}
-              fieldName="Email"
-              placeholder="Email"
+              fieldName={en.auth.email}
+              placeholder={en.auth.email}
             />
           </View>
         </Layout>
       </KeyboardAvoidingView>
       <View style={styles.buttonContainer}>
         <PrimaryButton
-          title="Save Changes"
+          title={en.personalInformationScreen.savechanges}
           onPress={() => naviigation.goBack()}
         />
       </View>

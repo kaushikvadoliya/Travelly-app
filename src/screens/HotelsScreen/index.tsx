@@ -9,15 +9,16 @@ import HotelItem from '../../components/HotelItem';
 import { NavigationProp, useNavigation } from '@react-navigation/native';
 import { Route } from '../../navigation/Route';
 import { BookingStackParams } from '../../navigation/types';
+import en from '../../translations/en';
 
 const HotelsScreen = () => {
   const navigation = useNavigation<NavigationProp<BookingStackParams>>();
   return (
     <Layout stickyHeaderIndices={[0]} notScrolled>
       <View>
-        <Header back text="Hotels" />
+        <Header back text={en.common.hotel} />
         <Filter
-          text="14 hotels avilable in london"
+          text={en.hotelsScreen.text}
           onPress={() => navigation.navigate(Route.Filters, { isTrip: false })}
           style={styles.filter}
         />

@@ -10,6 +10,7 @@ import { FontAwesomeIcon } from '@fortawesome/react-native-fontawesome';
 import PrimaryButton from '../../components/PrimaryButton';
 import { NavigationProp, useNavigation } from '@react-navigation/native';
 import { SettingStackParams } from '../../navigation/types';
+import en from '../../translations/en';
 
 type CountryData = {
   id: number;
@@ -20,23 +21,23 @@ type CountryData = {
 const countrys: CountryData[] = [
   {
     id: 1,
-    name: 'English',
+    name: en.languageScreen.english,
     image:
       'https://upload.wikimedia.org/wikipedia/commons/thumb/a/a4/Flag_of_the_United_States.svg/1200px-Flag_of_the_United_States.svg.png',
   },
   {
     id: 2,
-    name: 'Hindi',
+    name: en.languageScreen.hindi,
     image: 'https://cdn.britannica.com/97/1597-050-008F30FA/Flag-India.jpg',
   },
   {
     id: 3,
-    name: 'Chinese',
+    name: en.languageScreen.chinese,
     image: 'https://flagpedia.net/data/flags/w1600/cn.png',
   },
   {
     id: 4,
-    name: 'Ukraine',
+    name: en.languageScreen.ukrainian,
     image:
       'https://www.worldatlas.com/r/w2560-q80/upload/16/cd/63/shutterstock-200069432.jpg',
   },
@@ -48,7 +49,7 @@ const LanguageScreen = () => {
   return (
     <>
       <Layout>
-        <Header back text="Language" />
+        <Header back text={en.languageScreen.header} />
         <View style={styles.mainContainer}>
           {countrys.map(item => (
             <View key={item.id} style={styles.container}>
@@ -73,7 +74,10 @@ const LanguageScreen = () => {
         </View>
       </Layout>
       <View style={styles.buttonContainer}>
-        <PrimaryButton title="Save" onPress={() => navigation.goBack()} />
+        <PrimaryButton
+          title={en.common.save}
+          onPress={() => navigation.goBack()}
+        />
       </View>
     </>
   );

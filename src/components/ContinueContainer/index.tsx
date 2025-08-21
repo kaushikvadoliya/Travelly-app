@@ -2,6 +2,7 @@ import { View, Text } from 'react-native';
 import React from 'react';
 import PrimaryButton from '../PrimaryButton';
 import styles from './style';
+import en from '../../translations/en';
 
 type Props = {
   firstField?: string;
@@ -31,7 +32,7 @@ const ContinueContainer = ({
         </View>
       </View>
       <View style={styles.buttonContainer}>
-        <PrimaryButton title="Continue" onPress={onPress} />
+        <PrimaryButton title={en.common.continue} onPress={onPress} />
       </View>
     </View>
   );

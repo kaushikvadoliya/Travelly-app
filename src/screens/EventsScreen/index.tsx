@@ -13,17 +13,18 @@ import {
 } from '@react-navigation/native';
 import { Route } from '../../navigation/Route';
 import { BookingStackParams } from '../../navigation/types';
+import en from '../../translations/en';
 
 const EventsScreen = () => {
   const navigation = useNavigation<NavigationProp<BookingStackParams>>();
   const route = useRoute<RouteProp<BookingStackParams, 'Events'>>();
-  const { selectedEvent } = route.params;
+  const { selectedEvent, length } = route.params;
   return (
     <Layout notScrolled>
-      <Header back text="Events" />
+      <Header back text={en.eventsScreen.header} />
       <View style={styles.filterContainer}>
         <Filter
-          text="9 evetns available in New York"
+          text={`${length} ${en.eventsScreen.text}`}
           onPress={() => navigation.navigate(Route.EventsFilters)}
         />
       </View>

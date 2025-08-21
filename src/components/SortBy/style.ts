@@ -15,6 +15,10 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     marginRight: 10,
   },
+  scroll: {
+    rowGap: 10,
+  },
+  sortText: { fontSize: 15, fontWeight: '700', marginBottom: 17 },
   text: {
     fontSize: 15,
     fontWeight: '500',

@@ -15,6 +15,7 @@ import SelectedSeat from '../../components/SelectedSeat';
 import AvailableSeat from '../../components/AvailableSeat';
 import BookedSeat from '../../components/BookedSeat';
 import { BookingStackParams } from '../../navigation/types';
+import en from '../../translations/en';
 
 const arr = new Array(10).fill(0).map((_, i) => i + 1);
 
@@ -26,10 +27,12 @@ const SelectedSeatsScreen = () => {
   return (
     <>
       <Layout notScrolled>
-        <Header back text="Select Seats" />
+        <Header back text={en.selectSeatScreen.header} />
         <View style={styles.mainContainer}>
           <View>
-            <Text style={styles.scrollHeader}>Traveller</Text>
+            <Text style={styles.scrollHeader}>
+              {en.selectSeatScreen.traveller}
+            </Text>
             <ScrollView
               horizontal
               contentContainerStyle={styles.scrollviewContainer}
@@ -49,15 +52,19 @@ const SelectedSeatsScreen = () => {
           <View style={styles.nameContainer}>
             <View style={styles.miniContainer}>
               <Text style={styles.selected} />
-              <Text style={styles.nameText}>Selected</Text>
+              <Text style={styles.nameText}>
+                {en.selectSeatScreen.selected}
+              </Text>
             </View>
             <View style={styles.miniContainer}>
               <Text style={styles.booked} />
-              <Text style={styles.nameText}>Booked</Text>
+              <Text style={styles.nameText}>{en.selectSeatScreen.booked}</Text>
             </View>
             <View style={styles.miniContainer}>
               <Text style={styles.available} />
-              <Text style={styles.nameText}>Available</Text>
+              <Text style={styles.nameText}>
+                {en.selectSeatScreen.available}
+              </Text>
             </View>
           </View>
           <ScrollView
@@ -200,9 +207,9 @@ const SelectedSeatsScreen = () => {
         </View>
       </Layout>
       <ContinueContainer
-        firstField="Your Seats"
-        secondField="Total rice"
-        firstValue="Traveller 1 / Seat 2A"
+        firstField={en.selectSeatScreen.firstField}
+        secondField={en.selectSeatScreen.secondField}
+        firstValue={en.selectSeatScreen.firstvalue}
         secondValue={item.price}
         onPress={() => navigation.navigate(Route.BoardingPass, { item })}
       />

@@ -37,9 +37,7 @@ const PaymentCard = ({
         </View>
       )}
       {addCard && (
-        <View
-          style={[styles.addCard, { borderRadius: 20, borderColor: color }]}
-        >
+        <View style={[styles.addCard, { borderColor: color }]}>
           <FontAwesomeIcon icon={faPlus as IconProp} size={40} color={color} />
         </View>
       )}

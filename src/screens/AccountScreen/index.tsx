@@ -20,16 +20,17 @@ import { color } from '../../utils/color';
 import PrimaryButton from '../../components/PrimaryButton';
 import { useNavigation } from '@react-navigation/native';
 import { Route } from '../../navigation/Route';
+import en from '../../translations/en';
 const AccountScreen = () => {
   const navigation = useNavigation<any>();
   return (
     <>
       <Layout>
-        <Header text="Account" withoutBack />
+        <Header text={en.accountScreen.header} withoutBack />
         <View style={styles.mainContainer}>
           <View style={styles.container}>
             <Image style={styles.image} source={Images.user} />
-            <Text style={styles.name}>Victoria Yoker</Text>
+            <Text style={styles.name}>{en.common.userName}</Text>
           </View>
           <View style={styles.optionsContainer}>
             <TouchableOpacity
@@ -41,7 +42,9 @@ const AccountScreen = () => {
                 size={22}
                 color={color.primary}
               />
-              <Text style={styles.text}>Personal Information</Text>
+              <Text style={styles.text}>
+                {en.accountScreen.personalInformation}
+              </Text>
             </TouchableOpacity>
 
             <TouchableOpacity
@@ -53,7 +56,9 @@ const AccountScreen = () => {
                 size={22}
                 color={color.primary}
               />
-              <Text style={styles.text}>Payment and Cards</Text>
+              <Text style={styles.text}>
+                {en.accountScreen.paymentAndCards}
+              </Text>
             </TouchableOpacity>
 
             <TouchableOpacity
@@ -65,7 +70,7 @@ const AccountScreen = () => {
                 size={22}
                 color={color.primary}
               />
-              <Text style={styles.text}>Saved</Text>
+              <Text style={styles.text}>{en.accountScreen.saved}</Text>
             </TouchableOpacity>
 
             <TouchableOpacity
@@ -77,7 +82,7 @@ const AccountScreen = () => {
                 size={22}
                 color={color.primary}
               />
-              <Text style={styles.text}>bookking History</Text>
+              <Text style={styles.text}>{en.accountScreen.bookingHistory}</Text>
             </TouchableOpacity>
 
             <TouchableOpacity
@@ -89,14 +94,14 @@ const AccountScreen = () => {
                 size={22}
                 color={color.primary}
               />
-              <Text style={styles.text}>Setting</Text>
+              <Text style={styles.text}>{en.accountScreen.setting}</Text>
             </TouchableOpacity>
           </View>
         </View>
       </Layout>
       <View style={styles.buttonContainer}>
         <PrimaryButton
-          title="End Session"
+          title={en.accountScreen.endSession}
           variant="destructive"
           icon={faRightFromBracket}
           onPress={() =>

@@ -16,6 +16,7 @@ import PrimaryButton from '../../components/PrimaryButton';
 import NameValue from '../../components/NameValue';
 import DashedLine from '../../components/DashedLine';
 import { Route } from '../../navigation/Route';
+import en from '../../translations/en';
 
 const TripsBookingScreen = () => {
   const route = useRoute<RouteProp<BookingStackParams, 'TripsBooking'>>();
@@ -25,7 +26,7 @@ const TripsBookingScreen = () => {
   return (
     <>
       <Layout>
-        <Header back text="Booking" />
+        <Header back text={en.common.booking} />
         <View style={styles.mainContainer}>
           <View style={styles.container}>
             <Image
@@ -38,8 +39,8 @@ const TripsBookingScreen = () => {
           <DashedLine />
           <View style={styles.barcodeContainer}>
             <View style={styles.detailsContainer}>
-              <NameValue name="Date" value={item.date as string} />
-              <NameValue name="Place" value={item.location} />
+              <NameValue name={en.common.date} value={item.date as string} />
+              <NameValue name={en.common.place} value={item.location} />
             </View>
             <Barcode />
           </View>
@@ -47,7 +48,7 @@ const TripsBookingScreen = () => {
       </Layout>
       <View style={styles.buttonContainer}>
         <PrimaryButton
-          title="Download booking"
+          title={en.common.downloadBooking}
           onPress={() => navigation.navigate(Route.Confirmation)}
         />
       </View>

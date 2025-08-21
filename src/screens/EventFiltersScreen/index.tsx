@@ -8,6 +8,7 @@ import Slider from '../../components/Slider';
 import SmallInputField from '../../components/SmallInputField';
 import Sortby from '../../components/SortBy';
 import ResetDoneButton from '../../components/ResetDoneButton';
+import en from '../../translations/en';
 
 const EventsFiltersScreen = () => {
   const [location, setLocation] = useState('Astoria Park');
@@ -16,36 +17,36 @@ const EventsFiltersScreen = () => {
   return (
     <>
       <Layout>
-        <Header back text="Filters" />
+        <Header back text={en.common.filters} />
         <View style={styles.firstContainer}>
           <LargeInputField
-            placeholder="Location"
-            fieldName="Location"
+            placeholder={en.common.location}
+            fieldName={en.common.location}
             onChangeText={text => setLocation(text)}
             value={location}
           />
         </View>
         <View style={styles.sliderContainer}>
-          <Slider text="Price" />
+          <Slider text={en.common.price} />
           <View style={styles.smallFieldContainer}>
             <SmallInputField
-              fieldName="From"
+              fieldName={en.common.from}
               value={from}
               onChangeText={setFrom}
-              placeholder="From"
+              placeholder={en.common.from}
             />
             <SmallInputField
-              fieldName="To"
+              fieldName={en.common.to}
               value={to}
               onChangeText={setTo}
-              placeholder="To"
+              placeholder={en.common.to}
             />
           </View>
         </View>
         <View style={styles.sortByContainer}>
           <Sortby
-            textArray={['Price', 'Category', 'Location']}
-            defaultValue="Price"
+            textArray={en.eventsfilter.options}
+            defaultValue={en.common.price}
           />
         </View>
       </Layout>

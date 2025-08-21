@@ -30,6 +30,7 @@ import styles from './style';
 import { Images } from '../../utils/Images';
 import BookingPrice from '../../components/BookingPrice';
 import { Route } from '../../navigation/Route';
+import en from '../../translations/en';
 
 const ParticularEventScreeen = () => {
   const route = useRoute<RouteProp<BookingStackParams, 'ParticularEvent'>>();
@@ -89,7 +90,7 @@ const ParticularEventScreeen = () => {
                 <FontAwesomeIcon
                   icon={faHeart as IconProp}
                   size={22}
-                  color={favourite ? 'red' : 'darkgrey'}
+                  color={favourite ? color.red : color.grey}
                 />
               </TouchableOpacity>
             </View>
@@ -123,12 +124,14 @@ const ParticularEventScreeen = () => {
             </View>
           </View>
           <View style={styles.detailsContainer}>
-            <Text style={styles.descriptionHeading}>Description</Text>
+            <Text style={styles.descriptionHeading}>
+              {en.common.description}
+            </Text>
             <Text style={styles.description} numberOfLines={4}>
               {item.description}
             </Text>
           </View>
-          <Text style={styles.LocationText}>Location</Text>
+          <Text style={styles.LocationText}>{en.common.location}</Text>
           <Image style={styles.mapImage} source={Images.map} />
         </View>
       </Layout>

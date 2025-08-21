@@ -13,39 +13,42 @@ import { Route } from '../../navigation/Route';
 import { faChild } from '@fortawesome/free-solid-svg-icons';
 import { faUser } from '@fortawesome/free-regular-svg-icons';
 import { BookingParams } from '../../navigation/types';
+import en from '../../translations/en';
 
 const ApartmentBookingScreen = () => {
   const navigation = useNavigation<NavigationProp<BookingParams>>();
+
   const [location, setLocation] = useState('London');
-  const [arrival, setArrival] = useState('Jun 02,2022');
-  const [departure, setDeparture] = useState('Jun 12,2022');
+  const [arrival, setArrival] = useState(en.common.arrivalTime);
+  const [departure, setDeparture] = useState(en.common.departureTime);
+
   return (
     <Layout notScrolled>
-      <Header back text="Apartment Booking" />
+      <Header back text={en.apartmentBookingScreen.header} />
       <View style={styles.container}>
         <LargeInputField
           value={location}
-          placeholder="Location"
+          placeholder={en.common.location}
           onChangeText={setLocation}
-          fieldName="Location"
+          fieldName={en.common.location}
         />
         <View style={styles.smallFieldContainer}>
           <SmallInputField
-            fieldName="Arrival"
+            fieldName={en.common.arrival}
             value={arrival}
             onChangeText={setArrival}
-            placeholder="Arrival"
+            placeholder={en.common.arrival}
           />
           <SmallInputField
-            fieldName="Departure"
+            fieldName={en.common.departure}
             value={departure}
             onChangeText={setDeparture}
-            placeholder="Departure"
+            placeholder={en.common.departure}
           />
         </View>
         <View style={styles.iconContainer}>
           <PeopleandChild
-            text="Resident"
+            text={en.apartmentBookingScreen.resident}
             iconData={[
               { icon: faUser, person: 2 },
               { icon: faChild, person: 1 },
@@ -53,14 +56,14 @@ const ApartmentBookingScreen = () => {
           />
         </View>
         <ButtonTabs
-          data={['Hotel', 'Hostel', 'Flat', 'House', 'Camp']}
-          text="Type"
-          defaultvalue="Hotel"
+          data={en.apartmentBookingScreen.options}
+          text={en.common.type}
+          defaultvalue={en.apartmentBookingScreen.defaultValue}
         />
       </View>
       <View style={styles.buttonContainer}>
         <PrimaryButton
-          title="Search"
+          title={en.common.search}
           onPress={() =>
             navigation.navigate(Route.BookingStack, { screen: Route.Hotels })
           }

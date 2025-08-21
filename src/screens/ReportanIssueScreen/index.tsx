@@ -8,17 +8,18 @@ import { color } from '../../utils/color';
 import PrimaryButton from '../../components/PrimaryButton';
 import { NavigationProp, useNavigation } from '@react-navigation/native';
 import { SettingStackParams } from '../../navigation/types';
+import en from '../../translations/en';
 
 const ReportanIssueScreen = () => {
   const navigation = useNavigation<NavigationProp<SettingStackParams>>();
   return (
     <>
       <Layout notScrolled>
-        <Header back text="Report an Issue" icon />
+        <Header back text={en.reportAnIssueScreen.header} icon />
         <View style={styles.container}>
           <TextInput
             style={styles.inputText}
-            placeholder="Write your question or suggestion..."
+            placeholder={en.reportAnIssueScreen.placeholder}
             numberOfLines={10}
             placeholderTextColor={color.lightGrey}
             multiline={true}
@@ -26,7 +27,10 @@ const ReportanIssueScreen = () => {
         </View>
       </Layout>
       <View style={styles.buttonContainer}>
-        <PrimaryButton title="Save" onPress={() => navigation.goBack()} />
+        <PrimaryButton
+          title={en.common.save}
+          onPress={() => navigation.goBack()}
+        />
       </View>
     </>
   );

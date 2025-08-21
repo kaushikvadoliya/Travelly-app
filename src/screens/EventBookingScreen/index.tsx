@@ -11,6 +11,7 @@ import { NavigationProp, useNavigation } from '@react-navigation/native';
 import { Route } from '../../navigation/Route';
 import { Event, events } from '../../types/data';
 import { BookingParams, BookingStackParams } from '../../navigation/types';
+import en from '../../translations/en';
 
 const EventBookingScreen = () => {
   const navigation =
@@ -32,17 +33,17 @@ const EventBookingScreen = () => {
 
   return (
     <Layout notScrolled>
-      <Header back text="Event Booking" />
+      <Header back text={en.eventBookingScreen.header} />
       <View style={styles.container}>
         <LargeInputField
-          fieldName="City"
-          placeholder="City"
+          fieldName={en.eventBookingScreen.city}
+          placeholder={en.eventBookingScreen.city}
           value={city}
           onChangeText={setCity}
         />
         <LargeInputField
-          fieldName="Date"
-          placeholder="Date"
+          fieldName={en.common.date}
+          placeholder={en.common.date}
           value={date}
           onChangeText={setDate}
         />
@@ -50,17 +51,17 @@ const EventBookingScreen = () => {
       <View style={styles.secondContainer}>
         <FacilitiesIcon
           iconArray={dataArray}
-          text="Categories"
+          text={en.eventBookingScreen.categories}
           onChange={items => setSelected(items)}
         />
       </View>
       <View style={styles.buttonContainer}>
         <PrimaryButton
-          title="Search"
+          title={en.common.search}
           onPress={() =>
             navigation.navigate(Route.BookingStack, {
               screen: Route.Events,
-              params: { selectedEvent },
+              params: { selectedEvent, length: selectedEvent.length },
             })
           }
         />
