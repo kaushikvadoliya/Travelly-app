@@ -3,7 +3,7 @@ import { color } from '../../utils/color';
 
 const styles = StyleSheet.create({
   baseStyle: {
-    width: '92%',
+    width: '100%',
     padding: 20,
     alignItems: 'center',
     justifyContent: 'center',

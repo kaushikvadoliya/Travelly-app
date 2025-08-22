@@ -26,7 +26,7 @@ const TripBooking = () => {
     <Layout>
       <Header text={en.tripBookingScreen.header} back={true} />
 
-      <View style={styles.container}>
+      <View style={styles.firstContainer}>
         <LargeInputField
           value={region}
           placeholder={en.tripBookingScreen.region}

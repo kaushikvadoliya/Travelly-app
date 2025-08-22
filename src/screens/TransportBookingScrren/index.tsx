@@ -119,8 +119,6 @@ const TransportBookingScreen = () => {
             isTransport
           />
         </View>
-      </View>
-      <View style={styles.buttonContainer}>
         <PrimaryButton
           title={en.common.search}
           onPress={() =>

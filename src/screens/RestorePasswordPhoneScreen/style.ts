@@ -1,25 +1,26 @@
 import { StyleSheet } from 'react-native';
 
 const styles = StyleSheet.create({
+  mainContainer: {
+    marginTop: 50,
+    gap: 50,
+  },
   detailsContainer: {
-    marginTop: 70,
-    alignItems: 'center',
-    width: '100%',
     gap: 15,
   },
-  text1: {
+  restore: {
     fontSize: 27,
     fontWeight: '700',
+    textAlign: 'center',
   },
-  text2: {
+  enter: {
     fontSize: 18,
     fontWeight: '700',
+    textAlign: 'center',
   },
-  secondContainer: {
-    marginTop: 50,
-    width: '100%',
-    alignItems: 'center',
+  container: {
     gap: 30,
+    paddingHorizontal: 16,
   },
 });
 

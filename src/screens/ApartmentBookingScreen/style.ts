@@ -10,7 +10,7 @@ const styles = StyleSheet.create({
     marginVertical: 20,
   },
   buttonContainer: {
-    alignItems: 'center',
+    paddingHorizontal: 16,
     marginTop: 25,
   },
   smallFieldContainer: {

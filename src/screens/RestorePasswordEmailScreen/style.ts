@@ -1,27 +1,27 @@
-import { StyleSheet } from "react-native";
+import { StyleSheet } from 'react-native';
 
 const styles = StyleSheet.create({
-    detailsContainer:{
-        marginTop:70,
-        alignItems:'center',
-        width:'100%',
-        gap:15
-    },
-    text1:{
-        fontSize:27,
-        fontWeight:'700'
-    },
-    text2:{
-        fontSize:18,
-        fontWeight:'700'
-    },
-    secondContainer:{
-        marginTop:50,
-        width:'100%',
-        alignItems:'center',
-        gap:30
-    }
+  detailsContainer: {
+    gap: 15,
+  },
+  mainContainer: {
+    marginTop: 50,
+    gap: 30,
+  },
+  restore: {
+    fontSize: 27,
+    fontWeight: '700',
+    textAlign: 'center',
+  },
+  enter: {
+    fontSize: 18,
+    fontWeight: '700',
+    textAlign: 'center',
+  },
+  container: {
+    gap: 30,
+    paddingHorizontal: 16,
+  },
+});
 
-})
-
-export default styles
+export default styles;

@@ -12,11 +12,11 @@ const styles = StyleSheet.create({
     gap: 20,
     marginTop: 45,
   },
-  logoContainer: {
+  iconContainer: {
     marginTop: 25,
     marginBottom: 100,
   },
-  secondContainer: {
+  container: {
     flex: 1,
     alignItems: 'center',
   },
@@ -26,11 +26,11 @@ const styles = StyleSheet.create({
     gap: 5,
     justifyContent: 'center',
   },
-  text1: {
+  createAccount: {
     fontSize: 15,
     fontWeight: '500',
   },
-  text2: {
+  signup: {
     fontSize: 17,
     fontWeight: '500',
     color: color.darkGreen,

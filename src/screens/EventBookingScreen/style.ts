@@ -12,7 +12,7 @@ const styles = StyleSheet.create({
   },
   buttonContainer: {
     marginTop: 35,
-    alignItems: 'center',
+    paddingHorizontal: 16,
   },
 });
 

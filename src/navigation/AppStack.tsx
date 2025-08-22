@@ -14,6 +14,7 @@ import { color } from '../utils/color';
 import AccountStack from './AccountStack';
 import { Text } from 'react-native';
 import HomeStackNavigation from './HomeStackNavigation';
+import en from '../translations/en';
 
 const Tab = createBottomTabNavigator();
 
@@ -22,12 +23,12 @@ const AppStack = () => {
     <Tab.Navigator
       screenOptions={{
         headerShown: false,
-        tabBarInactiveBackgroundColor: 'white',
-        tabBarActiveTintColor: 'black',
-        tabBarInactiveTintColor: 'black',
+        tabBarInactiveBackgroundColor: color.white,
+        tabBarActiveTintColor: color.black,
+        tabBarInactiveTintColor: color.black,
         tabBarItemStyle: {
           backgroundColor: color.yellow,
-          borderColor: 'black',
+          borderColor: color.black,
           borderRadius: 10,
           marginTop: 18,
           height: '60%',
@@ -45,7 +46,7 @@ const AppStack = () => {
           tabBarIcon: () => (
             <FontAwesomeIcon
               icon={faHome as IconProp}
-              color="black"
+              color={color.black}
               size={23}
             />
           ),
@@ -57,7 +58,7 @@ const AppStack = () => {
                   paddingLeft: 5,
                 }}
               >
-                Home
+                {en.common.home}
               </Text>
             ) : undefined,
           tabBarStyle: {
@@ -98,7 +99,6 @@ const AppStack = () => {
             routeName === 'EventTicket' ||
             routeName === 'Confirmation';
           return {
-            title: 'Booking',
             tabBarStyle: hideTabbar
               ? { display: 'none' }
               : {
@@ -112,13 +112,13 @@ const AppStack = () => {
             tabBarLabel: ({ focused }) =>
               focused ? (
                 <Text style={{ fontWeight: '600', paddingLeft: 5 }}>
-                  Booking
+                  {en.common.booking}
                 </Text>
               ) : undefined,
             tabBarIcon: () => (
               <FontAwesomeIcon
                 icon={faTicket as IconProp}
-                color="black"
+                color={color.black}
                 size={23}
               />
             ),
@@ -129,18 +129,17 @@ const AppStack = () => {
         name={Route.Notifications}
         component={NotificationsScreen}
         options={{
-          title: 'Notifications',
           tabBarIcon: () => (
             <FontAwesomeIcon
               icon={faBell as IconProp}
-              color="black"
+              color={color.black}
               size={23}
             />
           ),
           tabBarLabel: ({ focused }) =>
             focused ? (
               <Text style={{ fontWeight: '600', paddingLeft: 5 }}>
-                Notifications
+                {en.common.notifications}
               </Text>
             ) : undefined,
           tabBarStyle: {
@@ -158,17 +157,18 @@ const AppStack = () => {
         name={Route.Account}
         component={AccountStack}
         options={{
-          title: 'Account',
           tabBarIcon: () => (
             <FontAwesomeIcon
               icon={faUser as IconProp}
-              color="black"
+              color={color.black}
               size={23}
             />
           ),
           tabBarLabel: ({ focused }) =>
             focused ? (
-              <Text style={{ fontWeight: '600', paddingLeft: 5 }}>Account</Text>
+              <Text style={{ fontWeight: '600', paddingLeft: 5 }}>
+                {en.accountScreen.header}
+              </Text>
             ) : undefined,
           tabBarStyle: {
             borderTopStartRadius: 20,

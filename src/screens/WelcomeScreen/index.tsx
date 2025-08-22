@@ -2,7 +2,6 @@ import { Image, View } from 'react-native';
 import React from 'react';
 import PrimaryButton from '../../components/PrimaryButton';
 import styles from './style';
-import SecondaryButton from '../../components/SecondaryButton';
 import { NavigationProp, useNavigation } from '@react-navigation/native';
 import { Icon } from '../../utils/Icons';
 import { Route } from '../../navigation/Route';
@@ -20,15 +19,18 @@ const WelcomePage = () => {
   const login = () => {
     navigation.navigate(Route.Login);
   };
-
   return (
     <Layout notScrolled>
-      <View style={styles.logoContainer}>
+      <View style={styles.mainContainer}>
         <Image style={styles.logo} source={Icon.logo} />
-      </View>
-      <View style={styles.buttonContainer}>
-        <PrimaryButton title={en.auth.signUp} onPress={signup} />
-        <SecondaryButton title={en.auth.login} onPress={login} />
+        <View style={styles.buttonContainer}>
+          <PrimaryButton title={en.auth.signUp} onPress={signup} />
+          <PrimaryButton
+            title={en.auth.login}
+            onPress={login}
+            variant="secondary"
+          />
+        </View>
       </View>
     </Layout>
   );

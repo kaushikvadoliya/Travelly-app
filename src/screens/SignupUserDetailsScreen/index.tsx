@@ -22,15 +22,15 @@ const SignupUserDetailsScreen = () => {
       <Layout notScrolled>
         <Header back pagination slide={4} />
         <View style={styles.detailsContainer}>
-          <Text style={styles.text1}>{en.common.greet}</Text>
-          <Text style={styles.text2}>{en.signinForm.subText}</Text>
+          <Text style={styles.greet}>{en.common.greet}</Text>
+          <Text style={styles.signIn}>{en.signinForm.subText}</Text>
         </View>
         <View style={styles.inputFields}>
-          <View style={styles.secondContainer}>
+          <View style={styles.container}>
             <InputField placeHolder={en.signupForm.firstName} />
             <InputField placeHolder={en.signupForm.lastName} />
           </View>
-          <View style={styles.secondContainer}>
+          <View style={styles.container}>
             <InputField placeHolder={en.signupForm.password} />
             <InputField placeHolder={en.signupForm.confirmPassword} />
           </View>

@@ -7,7 +7,7 @@ const styles = StyleSheet.create({
     gap: 20,
   },
   button: {
-    width: '70%',
+    width: '65%',
   },
   priceContainer: {
     width: '30%',

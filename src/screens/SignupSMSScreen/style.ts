@@ -3,41 +3,41 @@ import { color } from '../../utils/color';
 
 const styles = StyleSheet.create({
   detailsContainer: {
-    marginTop: 70,
-    alignItems: 'center',
-    width: '100%',
     gap: 15,
   },
-  text1: {
+  mainContainer: {
+    gap: 30,
+    marginTop: 50,
+  },
+  enterSms: {
     fontSize: 27,
     fontWeight: '700',
+    textAlign: 'center',
   },
-  text2: {
+  weHave: {
     fontSize: 18,
     fontWeight: '700',
+    textAlign: 'center',
   },
   otpInput: {
-    marginTop: 30,
     alignSelf: 'center',
   },
-  secondContainer: {
+  textContainer: {
     alignItems: 'center',
-    marginTop: 25,
     gap: 10,
   },
-  otpText1: {
+  didreceive: {
     fontSize: 15,
     color: color.lightGrey,
     fontWeight: '500',
   },
-  otpText2: {
+  resend: {
     fontSize: 17,
     fontWeight: '500',
     color: color.darkGreen,
   },
   buttonContainer: {
-    alignItems: 'center',
-    marginTop: 30,
+    paddingHorizontal: 16,
   },
 });
 

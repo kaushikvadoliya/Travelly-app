@@ -16,20 +16,21 @@ const SmscodeScreen = () => {
   return (
     <Layout>
       <Header back />
-      <View style={styles.detailsContainer}>
-        <Text style={styles.text1}>{en.phoneVerification.enterCode}</Text>
-        <Text style={styles.text2}>{en.phoneVerification.codeNote}</Text>
-      </View>
-      <View style={styles.otpInput}>
-        <Otp />
-      </View>
-      <View style={styles.secondContainer}>
-        <Text style={styles.otpText1}>{en.phoneVerification.noCode}</Text>
-        <TouchableOpacity>
-          <Text style={styles.otpText2}>{en.common.resend}</Text>
-        </TouchableOpacity>
-      </View>
-      <View style={styles.buttonContainer}>
+      <View style={styles.mainContainer}>
+        <View style={styles.detailsContainer}>
+          <Text style={styles.enterSms}>{en.phoneVerification.enterCode}</Text>
+          <Text style={styles.weHave}>{en.phoneVerification.codeNote}</Text>
+        </View>
+        <View style={styles.otpInput}>
+          <Otp />
+        </View>
+        <View style={styles.resendContainer}>
+          <Text style={styles.didnot}>{en.phoneVerification.noCode}</Text>
+          <TouchableOpacity>
+            <Text style={styles.resend}>{en.common.resend}</Text>
+          </TouchableOpacity>
+        </View>
+
         <PrimaryButton
           title={en.common.send}
           onPress={() => navigation.navigate(Route.NewPassword)}

@@ -32,9 +32,6 @@ const styles = StyleSheet.create({
   fourthContainer: {
     marginVertical: 35,
   },
-  buttonContainer: {
-    alignItems: 'center',
-  },
 });
 
 export default styles;

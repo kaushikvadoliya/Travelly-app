@@ -1,34 +1,34 @@
 import { StyleSheet } from 'react-native';
 
 const styles = StyleSheet.create({
+  mainContainer: {
+    marginTop: 50,
+    paddingHorizontal: 16,
+  },
   detailsContainer: {
-    marginTop: 70,
-    alignItems: 'center',
-    width: '100%',
     gap: 15,
   },
-  text1: {
+  welcome: {
     fontSize: 27,
     fontWeight: '700',
+    textAlign: 'center',
   },
-  text2: {
+  going: {
     fontSize: 18,
     fontWeight: '700',
+    textAlign: 'center',
   },
   inputContainer: {
-    marginTop: '10%',
-    alignItems: 'center',
+    marginTop: '12%',
     gap: 20,
   },
   buttonContainer: {
     marginTop: '10%',
-    alignItems: 'center',
   },
   forgotSignupContainer: {
     marginTop: '5%',
     flexDirection: 'row',
     justifyContent: 'space-between',
-    paddingHorizontal: 16,
   },
   lineContainer: {
     marginTop: '35%',

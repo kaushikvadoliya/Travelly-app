@@ -10,7 +10,7 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
   },
   buttonContainer: {
-    alignItems: 'center',
+    paddingHorizontal: 16,
     marginBottom: 15,
   },
   secondContainer: {

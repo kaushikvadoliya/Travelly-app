@@ -16,16 +16,18 @@ const RestorePasswordPhoneScreen = () => {
   return (
     <Layout>
       <Header back />
-      <View style={styles.detailsContainer}>
-        <Text style={styles.text1}>{en.restorePassword.title}</Text>
-        <Text style={styles.text2}>{en.restorePassword.subTextPhone}</Text>
-      </View>
-      <View style={styles.secondContainer}>
-        <InputField placeHolder={en.auth.phone} />
-        <PrimaryButton
-          title={en.common.send}
-          onPress={() => navigation.navigate(Route.Smscode)}
-        />
+      <View style={styles.mainContainer}>
+        <View style={styles.detailsContainer}>
+          <Text style={styles.restore}>{en.restorePassword.title}</Text>
+          <Text style={styles.enter}>{en.restorePassword.subTextPhone}</Text>
+        </View>
+        <View style={styles.container}>
+          <InputField placeHolder={en.auth.phone} />
+          <PrimaryButton
+            title={en.common.send}
+            onPress={() => navigation.navigate(Route.Smscode)}
+          />
+        </View>
       </View>
     </Layout>
   );

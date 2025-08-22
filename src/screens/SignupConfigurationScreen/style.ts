@@ -1,45 +1,40 @@
 import { StyleSheet } from 'react-native';
+import { color } from '../../utils/color';
 
 const styles = StyleSheet.create({
-  paginationContainer: {
-    gap: 4,
-    flexDirection: 'row',
-    justifyContent: 'center',
+  mainContainer: {
+    marginTop: 50,
+    paddingHorizontal: 16,
+    gap: 35,
   },
   detailsContainer: {
-    marginTop: 70,
-    alignItems: 'center',
-    width: '100%',
     gap: 15,
   },
-  text1: {
+  check: {
     fontSize: 27,
     fontWeight: '700',
     textAlign: 'center',
   },
-  text2: {
+  weHave: {
+    textAlign: 'center',
     fontSize: 18,
     fontWeight: '700',
   },
 
-  buttonContainer: {
-    alignItems: 'center',
-    marginTop: 35,
-  },
-  secondContainer: {
-    alignItems: 'center',
-    marginTop: 25,
+  container: {
     gap: 10,
   },
-  otpText1: {
+  linkText1: {
     fontSize: 15,
-    color: '#797979',
+    color: color.lightGrey,
+    textAlign: 'center',
     fontWeight: '500',
   },
-  otpText2: {
+  resend: {
     fontSize: 17,
     fontWeight: '500',
-    color: '#2c7e78',
+    textAlign: 'center',
+    color: color.darkGreen,
   },
 });
 

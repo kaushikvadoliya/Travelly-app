@@ -3,7 +3,7 @@ import { color } from '../../utils/color';
 
 const styles = StyleSheet.create({
   flatlsitStyle: {
-    paddingBottom: 20,
+    paddingBottom: 10,
     gap: 25,
   },
   flatlistContainer: {

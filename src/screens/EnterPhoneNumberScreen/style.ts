@@ -2,24 +2,25 @@ import { StyleSheet } from 'react-native';
 
 const styles = StyleSheet.create({
   detailsContainer: {
-    marginTop: 70,
-    alignItems: 'center',
-    width: '100%',
     gap: 15,
   },
-  text1: {
+  enter: {
     fontSize: 27,
     fontWeight: '700',
+    textAlign: 'center',
   },
-  text2: {
+  identityVerification: {
     fontSize: 18,
     fontWeight: '700',
+    textAlign: 'center',
   },
-  secondContainer: {
-    marginTop: 50,
-    width: '100%',
-    alignItems: 'center',
+  phoneButtonContainer: {
+    paddingHorizontal: 16,
     gap: 30,
+  },
+  mainContainer: {
+    gap: 50,
+    marginTop: 50,
   },
 });
 

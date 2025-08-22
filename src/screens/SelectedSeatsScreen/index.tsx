@@ -15,7 +15,7 @@ import SelectedSeat from '../../components/SelectedSeat';
 import AvailableSeat from '../../components/AvailableSeat';
 import BookedSeat from '../../components/BookedSeat';
 import { BookingStackParams } from '../../navigation/types';
-import en from '../../translations/en';
+import { en } from '../../translations/en';
 
 const arr = new Array(10).fill(0).map((_, i) => i + 1);
 
@@ -38,13 +38,13 @@ const SelectedSeatsScreen = () => {
               contentContainerStyle={styles.scrollviewContainer}
               showsHorizontalScrollIndicator={false}
             >
-              {arr.map((item, index) => (
+              {arr.map((Item, index) => (
                 <TouchableOpacity
-                  onPress={() => setSelect(item)}
-                  style={select === item ? styles.active : styles.inActive}
+                  onPress={() => setSelect(Item)}
+                  style={select === Item ? styles.active : styles.inActive}
                   key={index}
                 >
-                  <Text style={styles.scrollText}>{item}</Text>
+                  <Text style={styles.scrollText}>{Item}</Text>
                 </TouchableOpacity>
               ))}
             </ScrollView>
@@ -147,19 +147,19 @@ const SelectedSeatsScreen = () => {
             <View style={styles.rowContainer}>
               <View style={styles.twoSeat}>
                 <BookedSeat />
-                <BookedSeat />
+                <AvailableSeat />
               </View>
               <Text style={styles.rowText}>6</Text>
               <View style={styles.twoSeat}>
-                <BookedSeat />
+                <AvailableSeat />
                 <BookedSeat />
               </View>
             </View>
 
             <View style={styles.rowContainer}>
               <View style={styles.twoSeat}>
+                <AvailableSeat />
                 <BookedSeat />
-                <SelectedSeat />
               </View>
               <Text style={styles.rowText}>7</Text>
               <View style={styles.twoSeat}>
@@ -171,11 +171,11 @@ const SelectedSeatsScreen = () => {
             <View style={styles.rowContainer}>
               <View style={styles.twoSeat}>
                 <BookedSeat />
-                <SelectedSeat />
+                <AvailableSeat />
               </View>
               <Text style={styles.rowText}>8</Text>
               <View style={styles.twoSeat}>
-                <SelectedSeat />
+                <AvailableSeat />
                 <BookedSeat />
               </View>
             </View>
@@ -188,13 +188,13 @@ const SelectedSeatsScreen = () => {
               <Text style={styles.rowText}>9</Text>
               <View style={styles.twoSeat}>
                 <AvailableSeat />
-                <SelectedSeat />
+                <BookedSeat />
               </View>
             </View>
 
             <View style={styles.rowContainer}>
               <View style={styles.twoSeat}>
-                <BookedSeat />
+                <AvailableSeat />
                 <BookedSeat />
               </View>
               <Text style={styles.rowText}>10</Text>

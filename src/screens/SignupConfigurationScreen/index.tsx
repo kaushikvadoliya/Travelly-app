@@ -15,21 +15,22 @@ const SignupConfigurationScreen = () => {
   return (
     <Layout>
       <Header back pagination slide={3} />
-      <View style={styles.detailsContainer}>
-        <Text style={styles.text1}>{en.emailVerification.checkEmail}</Text>
-        <Text style={styles.text2}>{en.emailVerification.linkNote}</Text>
-      </View>
-      <View style={styles.buttonContainer}>
+      <View style={styles.mainContainer}>
+        <View style={styles.detailsContainer}>
+          <Text style={styles.check}>{en.emailVerification.checkEmail}</Text>
+          <Text style={styles.weHave}>{en.emailVerification.linkNote}</Text>
+        </View>
+
         <PrimaryButton
           title={en.common.openEmail}
           onPress={() => navigation.navigate(Route.SignupUserDetails)}
         />
-      </View>
-      <View style={styles.secondContainer}>
-        <Text style={styles.otpText1}>{en.emailVerification.noLink}</Text>
-        <TouchableOpacity>
-          <Text style={styles.otpText2}>{en.common.resend}</Text>
-        </TouchableOpacity>
+        <View style={styles.container}>
+          <Text style={styles.linkText1}>{en.emailVerification.noLink}</Text>
+          <TouchableOpacity>
+            <Text style={styles.resend}>{en.common.resend}</Text>
+          </TouchableOpacity>
+        </View>
       </View>
     </Layout>
   );

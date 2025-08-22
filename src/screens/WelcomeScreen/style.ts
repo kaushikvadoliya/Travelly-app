@@ -2,18 +2,18 @@ import { StyleSheet } from 'react-native';
 
 const styles = StyleSheet.create({
   buttonContainer: {
-    alignItems: 'center',
     gap: 20,
+    paddingHorizontal: 16,
     width: '100%',
-    marginTop: 50,
   },
-  logoContainer: {
+  mainContainer: {
     alignItems: 'center',
+    gap: 110,
+    marginTop: 100,
   },
   logo: {
-    height: 200,
-    width: 150,
-    marginTop: 140,
+    height: 170,
+    width: 140,
   },
 });
 

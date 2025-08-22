@@ -72,7 +72,7 @@ export const en = {
     phone: 'Phone',
     email: 'Email',
     haveAccount: 'Have an account?',
-    noAccount: "Haven't account?",
+    noAccount: "Don't have an Account?",
     newUser: 'New?',
     forgotPassword: 'Forgot password?',
   },
@@ -86,7 +86,7 @@ export const en = {
   },
 
   emailVerification: {
-    enterEmail: 'Enter the email address to get link',
+    enterEmail: 'Enter the email address',
     emailNote: 'This is required for identity verification',
     checkEmail: 'Check your email for a configuration link',
     linkNote: 'We have sent the link to your email',

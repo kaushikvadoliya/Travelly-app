@@ -33,7 +33,7 @@ const styles = StyleSheet.create({
     fontWeight: '600',
   },
   buttonContainer: {
-    alignItems: 'center',
+    paddingHorizontal: 16,
     marginBottom: 15,
     backgroundColor: color.backgroudcolor,
   },

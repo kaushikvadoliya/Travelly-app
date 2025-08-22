@@ -4,7 +4,6 @@ import { color } from '../../utils/color';
 const styles = StyleSheet.create({
   container: {
     flexDirection: 'row',
-    // position:'absolute',
     alignItems: 'center',
     gap: 5,
     justifyContent: 'center',
@@ -12,11 +11,12 @@ const styles = StyleSheet.create({
   line: {
     width: '48%',
     height: '2%',
-    backgroundColor: color.black,
+    backgroundColor: color.lightGrey,
   },
   text: {
     fontSize: 15,
-    color: color.black,
+    color: color.lightGrey,
+    fontWeight: '600',
   },
 });
 

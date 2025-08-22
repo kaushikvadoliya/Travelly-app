@@ -18,7 +18,7 @@ const LoginScreen = () => {
   return (
     <Layout>
       <Header back />
-      <View style={styles.secondContainer}>
+      <View style={styles.container}>
         <Text style={styles.text}>{en.auth.chooseLogin}</Text>
 
         <View style={styles.buttonContainer}>
@@ -33,13 +33,13 @@ const LoginScreen = () => {
         </View>
       </View>
       <Orline />
-      <View style={styles.logoContainer}>
+      <View style={styles.iconContainer}>
         <Icons />
       </View>
       <View style={styles.detailsContainer}>
-        <Text style={styles.text1}>{en.auth.noAccount}</Text>
+        <Text style={styles.createAccount}>{en.auth.noAccount}</Text>
         <TouchableOpacity onPress={() => navigation.navigate(Route.Signup)}>
-          <Text style={styles.text2}>{en.auth.signUp}</Text>
+          <Text style={styles.signup}>{en.auth.signUp}</Text>
         </TouchableOpacity>
       </View>
     </Layout>

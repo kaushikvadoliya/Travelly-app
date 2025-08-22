@@ -15,7 +15,7 @@ const styles = StyleSheet.create({
     height: 200,
   },
   buttonContainer: {
-    alignItems: 'center',
+    paddingHorizontal: 16,
     marginBottom: 15,
     backgroundColor: color.backgroudcolor,
   },

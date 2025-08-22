@@ -7,6 +7,7 @@ const styles = StyleSheet.create({
   flatlistStyle: {
     gap: 15,
     paddingTop: 10,
+    paddingBottom: 10,
   },
 });
 

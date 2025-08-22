@@ -16,16 +16,18 @@ const RestorePasswordEmailScreen = () => {
   return (
     <Layout>
       <Header back />
-      <View style={styles.detailsContainer}>
-        <Text style={styles.text1}>{en.restorePassword.title}</Text>
-        <Text style={styles.text2}>{en.emailVerification.enterEmail}</Text>
-      </View>
-      <View style={styles.secondContainer}>
-        <InputField placeHolder={en.auth.email} />
-        <PrimaryButton
-          title={en.common.send}
-          onPress={() => navigation.navigate(Route.ConfigurationLink)}
-        />
+      <View style={styles.mainContainer}>
+        <View style={styles.detailsContainer}>
+          <Text style={styles.restore}>{en.restorePassword.title}</Text>
+          <Text style={styles.enter}>{en.emailVerification.enterEmail}</Text>
+        </View>
+        <View style={styles.container}>
+          <InputField placeHolder={en.auth.email} />
+          <PrimaryButton
+            title={en.common.send}
+            onPress={() => navigation.navigate(Route.ConfigurationLink)}
+          />
+        </View>
       </View>
     </Layout>
   );

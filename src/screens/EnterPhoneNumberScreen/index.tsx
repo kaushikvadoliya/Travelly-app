@@ -17,16 +17,20 @@ const EnterPhoneNumberScreen = () => {
   return (
     <Layout notScrolled>
       <Header slide={2} back pagination />
-      <View style={styles.detailsContainer}>
-        <Text style={styles.text1}>{en.phoneVerification.enterPhone}</Text>
-        <Text style={styles.text2}>{en.phoneVerification.phoneNote}</Text>
-      </View>
-      <View style={styles.secondContainer}>
-        <InputField placeHolder={en.auth.phone} />
-        <PrimaryButton
-          title={en.common.send}
-          onPress={() => navigation.navigate(Route.SignupSMS)}
-        />
+      <View style={styles.mainContainer}>
+        <View style={styles.detailsContainer}>
+          <Text style={styles.enter}>{en.phoneVerification.enterPhone}</Text>
+          <Text style={styles.identityVerification}>
+            {en.phoneVerification.phoneNote}
+          </Text>
+        </View>
+        <View style={styles.phoneButtonContainer}>
+          <InputField placeHolder={en.auth.phone} />
+          <PrimaryButton
+            title={en.common.send}
+            onPress={() => navigation.navigate(Route.SignupSMS)}
+          />
+        </View>
       </View>
     </Layout>
   );

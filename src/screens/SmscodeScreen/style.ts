@@ -2,42 +2,41 @@ import { StyleSheet } from 'react-native';
 import { color } from '../../utils/color';
 
 const styles = StyleSheet.create({
+  mainContainer: {
+    gap: 30,
+    marginTop: 50,
+    paddingHorizontal: 16,
+  },
   detailsContainer: {
-    marginTop: 70,
-    alignItems: 'center',
-    width: '100%',
     gap: 15,
   },
-  text1: {
+  enterSms: {
     fontSize: 27,
     fontWeight: '700',
+    textAlign: 'center',
   },
-  text2: {
+  weHave: {
     fontSize: 18,
     fontWeight: '700',
+    textAlign: 'center',
   },
   otpInput: {
-    marginTop: 30,
     alignSelf: 'center',
   },
-  secondContainer: {
-    alignItems: 'center',
-    marginTop: 25,
+  resendContainer: {
     gap: 10,
   },
-  otpText1: {
+  didnot: {
     fontSize: 15,
     color: color.lightGrey,
     fontWeight: '500',
+    textAlign: 'center',
   },
-  otpText2: {
+  resend: {
     fontSize: 17,
     fontWeight: '500',
     color: color.darkGreen,
-  },
-  buttonContainer: {
-    alignItems: 'center',
-    marginTop: 30,
+    textAlign: 'center',
   },
 });
 

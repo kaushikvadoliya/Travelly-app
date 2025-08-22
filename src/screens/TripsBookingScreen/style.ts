@@ -36,7 +36,7 @@ const styles = StyleSheet.create({
     gap: 25,
   },
   buttonContainer: {
-    alignItems: 'center',
+    paddingHorizontal: 16,
     marginBottom: 36,
     backgroundColor: color.backgroudcolor,
   },

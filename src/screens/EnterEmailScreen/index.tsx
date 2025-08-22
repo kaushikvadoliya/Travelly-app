@@ -16,16 +16,20 @@ const EnterEmailScreen = () => {
   return (
     <Layout>
       <Header slide={2} back pagination />
-      <View style={styles.detailsContainer}>
-        <Text style={styles.text1}>{en.emailVerification.enterEmail}</Text>
-        <Text style={styles.text2}>{en.emailVerification.emailNote}</Text>
-      </View>
-      <View style={styles.secondContainer}>
-        <InputField placeHolder={en.auth.email} />
-        <PrimaryButton
-          title={en.common.send}
-          onPress={() => navigation.navigate(Route.SignupConfiguration)}
-        />
+      <View style={styles.mainContainer}>
+        <View style={styles.detailsContainer}>
+          <Text style={styles.enterEmail}>
+            {en.emailVerification.enterEmail}
+          </Text>
+          <Text style={styles.identify}>{en.emailVerification.emailNote}</Text>
+        </View>
+        <View style={styles.container}>
+          <InputField placeHolder={en.auth.email} />
+          <PrimaryButton
+            title={en.common.send}
+            onPress={() => navigation.navigate(Route.SignupConfiguration)}
+          />
+        </View>
       </View>
     </Layout>
   );

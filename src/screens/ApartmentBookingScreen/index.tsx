@@ -19,8 +19,8 @@ const ApartmentBookingScreen = () => {
   const navigation = useNavigation<NavigationProp<BookingParams>>();
 
   const [location, setLocation] = useState('London');
-  const [arrival, setArrival] = useState(en.common.arrivalTime);
-  const [departure, setDeparture] = useState(en.common.departureTime);
+  const [arrival, setArrival] = useState('Jun 02,2022');
+  const [departure, setDeparture] = useState('Jun 12,2022');
 
   return (
     <Layout notScrolled>

@@ -18,7 +18,7 @@ const SignupScreen = () => {
   return (
     <Layout notScrolled>
       <Header pagination slide={1} back />
-      <View style={styles.secondContainer}>
+      <View style={styles.container}>
         <Text style={styles.text}>{en.auth.chooseMethod}</Text>
 
         <View style={styles.buttonContainer}>
@@ -33,13 +33,13 @@ const SignupScreen = () => {
         </View>
       </View>
       <Orline />
-      <View style={styles.logoContainer}>
+      <View style={styles.iconContainer}>
         <Icons />
       </View>
-      <View style={styles.detailsContainer}>
-        <Text style={styles.text1}>{en.auth.haveAccount}</Text>
+      <View style={styles.textContainer}>
+        <Text style={styles.haveAnAccount}>{en.auth.haveAccount}</Text>
         <TouchableOpacity onPress={() => navigation.navigate(Route.Login)}>
-          <Text style={styles.text2}>{en.auth.signIn}</Text>
+          <Text style={styles.signIn}>{en.auth.signIn}</Text>
         </TouchableOpacity>
       </View>
     </Layout>

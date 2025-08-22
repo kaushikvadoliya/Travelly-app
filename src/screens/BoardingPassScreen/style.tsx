@@ -42,7 +42,7 @@ const styles = StyleSheet.create({
   },
   buttonContainer: {
     marginBottom: 36,
-    alignItems: 'center',
+    paddingHorizontal: 16,
   },
   airlineName: {
     fontSize: 18,

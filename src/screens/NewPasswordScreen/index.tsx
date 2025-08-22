@@ -15,19 +15,23 @@ const NewPasswordScreen = () => {
   return (
     <Layout>
       <Header back />
-      <View style={styles.detailsContainer}>
-        <Text style={styles.text1}>{en.restorePassword.enterNewPassword}</Text>
-        <Text style={styles.text2}>{en.restorePassword.note}</Text>
-      </View>
-      <View style={styles.inputContainer}>
-        <InputField placeHolder={en.restorePassword.newPassword} />
-        <InputField placeHolder={en.restorePassword.confirmNewPassword} />
-      </View>
-      <View style={styles.buttonContainer}>
-        <PrimaryButton
-          title={en.restorePassword.button}
-          onPress={() => navigation.navigate(Route.AppStack)}
-        />
+      <View style={styles.mainContainer}>
+        <View style={styles.detailsContainer}>
+          <Text style={styles.enter}>
+            {en.restorePassword.enterNewPassword}
+          </Text>
+          <Text style={styles.weHave}>{en.restorePassword.note}</Text>
+        </View>
+        <View style={styles.inputContainer}>
+          <InputField placeHolder={en.restorePassword.newPassword} />
+          <InputField placeHolder={en.restorePassword.confirmNewPassword} />
+        </View>
+        <View style={styles.buttonContainer}>
+          <PrimaryButton
+            title={en.restorePassword.button}
+            onPress={() => navigation.navigate(Route.AppStack)}
+          />
+        </View>
       </View>
     </Layout>
   );

@@ -1,7 +1,7 @@
 import { StyleSheet } from 'react-native';
 
 const styles = StyleSheet.create({
-  container: {
+  firstContainer: {
     paddingHorizontal: 16,
     marginTop: 30,
     gap: 18,
@@ -16,7 +16,7 @@ const styles = StyleSheet.create({
   },
   buttonContainer: {
     marginTop: 25,
-    alignItems: 'center',
+    paddingHorizontal: 16,
   },
   smallFieldContainer: {
     flexDirection: 'row',

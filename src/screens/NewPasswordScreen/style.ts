@@ -1,31 +1,29 @@
 import { StyleSheet } from 'react-native';
-import { Dimensions } from 'react-native';
-
-const { height } = Dimensions.get('window');
 
 const styles = StyleSheet.create({
+  mainContainer: {
+    paddingHorizontal: 16,
+    marginTop: 50,
+  },
   detailsContainer: {
-    marginTop: height * 0.08,
-    alignItems: 'center',
-    width: '100%',
     gap: 15,
   },
-  text1: {
+  enter: {
     fontSize: 27,
+    textAlign: 'center',
     fontWeight: '700',
   },
-  text2: {
+  weHave: {
     fontSize: 18,
     fontWeight: '700',
+    textAlign: 'center',
   },
   inputContainer: {
-    marginTop: height * 0.06,
-    alignItems: 'center',
-    gap: height * 0.02,
+    gap: 15,
+    marginTop: 50,
   },
   buttonContainer: {
-    alignItems: 'center',
-    marginTop: height * 0.04,
+    marginTop: 35,
   },
 });
 

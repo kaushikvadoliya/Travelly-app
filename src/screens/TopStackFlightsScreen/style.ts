@@ -6,6 +6,7 @@ const styles = StyleSheet.create({
     backgroundColor: color.backgroudcolor,
     paddingHorizontal: 16,
     paddingTop: 10,
+    paddingBottom: 10,
   },
   flatlist: { gap: 20 },
 });

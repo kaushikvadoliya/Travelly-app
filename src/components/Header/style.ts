@@ -26,7 +26,7 @@ const styles = StyleSheet.create({
   },
   textContainer: {
     alignItems: 'center',
-    width: width * 0.9,
+    width: '90%',
     marginTop: Platform.OS === 'ios' ? 10 : 5,
   },
   icon: {

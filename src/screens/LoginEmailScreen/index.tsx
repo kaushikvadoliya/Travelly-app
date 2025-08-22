@@ -21,25 +21,27 @@ const LoginEmailScreen = () => {
   return (
     <Layout>
       <Header back />
-      <View style={styles.detailsContainer}>
-        <Text style={styles.text1}>{en.signinForm.welcomeBack}</Text>
-        <Text style={styles.text2}>{en.signinForm.subText}</Text>
-      </View>
-      <View style={styles.inputContainer}>
-        <InputField placeHolder={en.signinForm.email} />
-        <InputField placeHolder={en.signinForm.password} />
-      </View>
-      <View style={styles.buttonContainer}>
-        <PrimaryButton
-          title={en.signinForm.button}
-          onPress={() => navigation.navigate(Route.AppStack)}
-        />
-      </View>
-      <View style={styles.forgotSignupContainer}>
-        <SignupButton onPress={() => navigation.navigate(Route.Signup)} />
-        <ForgotPassword
-          onPress={() => navigation.navigate(Route.RestorePasswordEmail)}
-        />
+      <View style={styles.mainContainer}>
+        <View style={styles.detailsContainer}>
+          <Text style={styles.welcome}>{en.signinForm.welcomeBack}</Text>
+          <Text style={styles.going}>{en.signinForm.subText}</Text>
+        </View>
+        <View style={styles.inputContainer}>
+          <InputField placeHolder={en.signinForm.email} />
+          <InputField placeHolder={en.signinForm.password} />
+        </View>
+        <View style={styles.buttonContainer}>
+          <PrimaryButton
+            title={en.signinForm.button}
+            onPress={() => navigation.navigate(Route.AppStack)}
+          />
+        </View>
+        <View style={styles.forgotSignupContainer}>
+          <SignupButton onPress={() => navigation.navigate(Route.Signup)} />
+          <ForgotPassword
+            onPress={() => navigation.navigate(Route.RestorePasswordEmail)}
+          />
+        </View>
       </View>
       <View style={styles.lineContainer}>
         <Orline />
