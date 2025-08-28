@@ -17,7 +17,7 @@ const Sortby = ({ textArray, defaultValue }: SortbyProps) => {
   return (
     <View>
       <Text style={styles.sortText}>Sort By</Text>
-      <ScrollView contentContainerStyle={styles.scroll}>
+      <ScrollView contentContainerStyle={styles.scroll} bounces={false}>
         {textArray?.map(item => (
           <View style={styles.container}>
             <TouchableOpacity

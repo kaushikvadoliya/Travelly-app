@@ -21,9 +21,8 @@ const styles = StyleSheet.create({
   buttonContainer: {
     flex: 1,
     justifyContent: 'flex-end',
-    marginTop: 25,
-    alignItems: 'center',
     marginBottom: 30,
+    paddingHorizontal: 16,
   },
 });
 

@@ -4,6 +4,7 @@ import { color } from '../../utils/color';
 const styles = StyleSheet.create({
   container: {
     flexDirection: 'row',
+    alignItems: 'center',
   },
   button: {
     borderColor: color.secondary,

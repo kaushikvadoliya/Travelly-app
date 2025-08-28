@@ -9,16 +9,15 @@ type SliderProps = {
 };
 
 const Slider = ({ text }: SliderProps) => {
-  const [range, setRange] = useState([250, 1700]);
+  const [range, setRange] = useState([50, 250]);
 
   return (
     <View>
       <Text style={styles.label}>{text}</Text>
-
       <MultiSlider
         values={range}
         min={0}
-        max={2000}
+        max={300}
         step={10}
         onValuesChange={setRange}
         selectedStyle={{ backgroundColor: color.secondary }}

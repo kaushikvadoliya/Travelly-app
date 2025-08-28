@@ -3,6 +3,7 @@ import React from 'react';
 import { GestureHandlerRootView } from 'react-native-gesture-handler';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 import { ToastProvider } from 'react-native-toast-notifications';
+// import Formik from './src/api/Formik/Formik';
 
 const App = () => {
   return (
@@ -10,6 +11,7 @@ const App = () => {
       <ToastProvider>
         <SafeAreaProvider>
           <AppNavigator />
+          {/* <Formik /> */}
         </SafeAreaProvider>
       </ToastProvider>
     </GestureHandlerRootView>

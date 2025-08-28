@@ -12,11 +12,10 @@ const styles = StyleSheet.create({
     borderRadius: 20,
   },
   buttonContainer: {
-    marginTop: 25,
-    alignItems: 'center',
     marginBottom: 30,
     flex: 1,
     justifyContent: 'flex-end',
+    paddingHorizontal: 16,
   },
   text: {
     fontSize: 20,

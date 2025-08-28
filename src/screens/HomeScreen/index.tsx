@@ -72,66 +72,75 @@ const HomeScreen = () => {
           <ServiceIcons />
         </View>
       </>
-      {filteredData1.length > 0 ? (
-        <View style={styles.flatlistContainer}>
-          <Text style={styles.flatlistText}>{en.common.all}</Text>
-          <FlatList
-            data={filteredData1}
-            renderItem={({ item }) => (
-              <CardItem
-                Data={item}
-                onPress={() =>
-                  navigation.navigate(Route.BookingStack, {
-                    screen: Route.CulturalParis,
-                    params: { item },
-                  })
-                }
-              />
-            )}
-            contentContainerStyle={styles.flatlist}
-            showsHorizontalScrollIndicator={false}
-            horizontal
-          />
-          <Text style={styles.flatlistText}>{en.common.recommended}</Text>
-          <FlatList
-            data={filteredData2}
-            renderItem={({ item }) => (
-              <CardItem
-                Data={item}
-                onPress={() =>
-                  navigation.navigate(Route.BookingStack, {
-                    screen: Route.CulturalParis,
-                    params: { item },
-                  })
-                }
-              />
-            )}
-            contentContainerStyle={styles.flatlist}
-            showsHorizontalScrollIndicator={false}
-            horizontal
-          />
-          <Text style={styles.flatlistText}>{en.common.hot_offers}</Text>
-          <FlatList
-            data={filteredData1}
-            renderItem={({ item }) => (
-              <CardItem
-                Data={item}
-                onPress={() =>
-                  navigation.navigate(Route.BookingStack, {
-                    screen: Route.CulturalParis,
-                    params: { item },
-                  })
-                }
-              />
-            )}
-            contentContainerStyle={styles.flatlist}
-            showsHorizontalScrollIndicator={false}
-            horizontal
-          />
-        </View>
-      ) : (
-        <Text style={styles.Nodata}>{en.homeScreen.noFound}</Text>
-      )}
+
+      <View style={styles.flatlistContainer}>
+        {filteredData1.length > 0 && (
+          <>
+            <Text style={styles.flatlistText}>{en.common.all}</Text>
+            <FlatList
+              data={filteredData1}
+              renderItem={({ item }) => (
+                <CardItem
+                  Data={item}
+                  onPress={() =>
+                    navigation.navigate(Route.BookingStack, {
+                      screen: Route.CulturalParis,
+                      params: { item },
+                    })
+                  }
+                />
+              )}
+              contentContainerStyle={styles.flatlist}
+              showsHorizontalScrollIndicator={false}
+              horizontal
+            />
+          </>
+        )}
+        {filteredData2.length > 0 && (
+          <>
+            <Text style={styles.flatlistText}>{en.common.recommended}</Text>
+            <FlatList
+              data={filteredData2}
+              renderItem={({ item }) => (
+                <CardItem
+                  Data={item}
+                  onPress={() =>
+                    navigation.navigate(Route.BookingStack, {
+                      screen: Route.CulturalParis,
+                      params: { item },
+                    })
+                  }
+                />
+              )}
+              contentContainerStyle={styles.flatlist}
+              showsHorizontalScrollIndicator={false}
+              horizontal
+            />
+          </>
+        )}
+        {filteredData1.length > 0 && (
+          <>
+            <Text style={styles.flatlistText}>{en.common.hot_offers}</Text>
+            <FlatList
+              data={filteredData1}
+              renderItem={({ item }) => (
+                <CardItem
+                  Data={item}
+                  onPress={() =>
+                    navigation.navigate(Route.BookingStack, {
+                      screen: Route.CulturalParis,
+                      params: { item },
+                    })
+                  }
+                />
+              )}
+              contentContainerStyle={styles.flatlist}
+              showsHorizontalScrollIndicator={false}
+              horizontal
+            />
+          </>
+        )}
+      </View>
     </Layout>
   );
 };
